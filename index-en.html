@@ -24,71 +24,49 @@
     <div id="page">
         <header>
             <h1 class="logo" aria-label="dim7.jp"><span>d</span><span>i</span><span>m</span><span>7</span><span>.</span><span>j</span><span>p</span></h1>
-            <p class="tagline">~ A Lab of Music and Code ~</p>
             <p class="since">Since 2025.09.12</p>
         </header>
 
-        <p class="welcome">Welcome! This is the personal homepage of <b>1984dim7</b>.<br>Clocks, the night sky, jazz, the Beatles... I try turning everything into music.</p>
+        <p class="welcome">Welcome! This is the personal homepage of <b>1984dim7</b>.</p>
 
-        <p class="counter">You are visitor number <span class="digits" id="counter">000001</span><br><small>(counted in this browser)</small></p>
+        <p class="counter">You are visitor number <span class="digits" id="counter">000001</span></p>
         <p id="kiriban" class="kiriban" hidden></p>
 
         <hr class="rainbow">
 
-        <div class="layout">
-            <nav class="menu box" aria-label="Menu">
-                <h2>MENU</h2>
-                <ul>
-                    <li><a href="#works">Works</a></li>
-                    <li><a href="#news">What's New</a></li>
-                    <li><a href="#app">App</a></li>
-                    <li><a href="/about.html">About</a></li>
-                    <li><a href="/contact.html">E-mail me</a></li>
-                    <li><a href="/privacy.html">Privacy</a></li>
-                    <li><a href="/" data-lang="ja">日本語</a></li>
-                </ul>
-                <div class="bgm">
-                    <p>♪ BGM</p>
-                    <button id="bgm-toggle" type="button" aria-pressed="false">Play</button>
-                    <small>* plays sound</small>
-                </div>
-            </nav>
+        <main>
+            <section id="news" class="box">
+                <h2>What's New</h2>
+                <dl class="news" id="news-list"></dl>
+            </section>
 
-            <main>
-                <section id="news" class="box">
-                    <h2>What's New</h2>
-                    <dl class="news" id="news-list"></dl>
-                </section>
+            <section id="works" class="box">
+                <h2>Works</h2>
+                <p class="note">Click anything that looks interesting. Newest first.</p>
+                <table class="works">
+                    <thead><tr><th>Title</th><th>Description</th><th>Date</th></tr></thead>
+                    <tbody id="works-list"></tbody>
+                </table>
+                <noscript><p>* The list of works needs JavaScript. Please turn it on.</p></noscript>
+            </section>
 
-                <section id="works" class="box">
-                    <h2>Works</h2>
-                    <p class="note">Click anything that looks interesting. Newest first.</p>
-                    <table class="works">
-                        <thead><tr><th>Title</th><th>Description</th><th>Date</th></tr></thead>
-                        <tbody id="works-list"></tbody>
-                    </table>
-                    <noscript><p>* The list of works needs JavaScript. Please turn it on.</p></noscript>
-                </section>
+            <section id="app" class="box">
+                <h2>App</h2>
+                <p><b>MusicBlueprint</b> - a phone app that turns chord progressions and recordings into music visualization videos.<br>
+                Videos are posted on Instagram at <a href="https://www.instagram.com/music_blue_print/" target="_blank" rel="noopener">@music_blue_print</a>.<br>
+                * <a href="/musicblueprint/support">Support</a> &nbsp;* <a href="/musicblueprint/privacy">Privacy Policy</a></p>
+            </section>
 
-                <section id="app" class="box">
-                    <h2>App</h2>
-                    <p><b>MusicBlueprint</b> - a phone app that turns chord progressions and recordings into music visualization videos.<br>
-                    Videos are posted on Instagram at <a href="https://www.instagram.com/music_blue_print/" target="_blank" rel="noopener">@music_blue_print</a>.<br>
-                    * <a href="/musicblueprint/support">Support</a> &nbsp;* <a href="/musicblueprint/privacy">Privacy Policy</a></p>
-                </section>
-
-                <section id="link" class="box">
-                    <h2>Link</h2>
-                    <p>Feel free to link to this site. No need to ask, but I'd love to hear about it.<br>
-                    <a class="banner" href="https://dim7.jp/">dim7.jp</a>URL: https://dim7.jp/</p>
-                </section>
-            </main>
-        </div>
+            <section id="link" class="box">
+                <h2>Link</h2>
+                <p><a class="banner" href="https://dim7.jp/">dim7.jp</a>URL: https://dim7.jp/</p>
+            </section>
+        </main>
 
         <div class="construction"><span>This homepage is forever under construction</span></div>
 
         <footer>
-            <p>Best viewed at 800x600 or larger<br>Probably works on your phone too</p>
+            <p class="footer-links"><a href="/about.html">About</a> ｜ <a href="/contact.html">E-mail me</a> ｜ <a href="/privacy.html">Privacy</a> ｜ <a href="/" data-lang="ja">日本語</a></p>
             <p>Copyright (C) 2025-2026 1984dim7 All Rights Reserved.</p>
         </footer>
     </div>

@@ -34,72 +34,50 @@
     <div id="page">
         <header>
             <h1 class="logo" aria-label="dim7.jp"><span>d</span><span>i</span><span>m</span><span>7</span><span>.</span><span>j</span><span>p</span></h1>
-            <p class="tagline">～ 音楽とプログラムの実験室 ～</p>
             <p class="since">Since 2025.09.12</p>
         </header>
 
-        <p class="welcome">ようこそ！ここは <b>1984dim7</b> の個人ホームページです。<br>時計、星空、ジャズ、ビートルズ…なんでも音楽にしてみる実験をしています。</p>
+        <p class="welcome">ようこそ！ここは <b>1984dim7</b> の個人ホームページです。</p>
 
-        <p class="counter">あなたは <span class="digits" id="counter">000001</span> 回目のご訪問です<br><small>（このブラウザで数えています）</small></p>
+        <p class="counter">あなたは <span class="digits" id="counter">000001</span> 回目のご訪問です</p>
         <p id="kiriban" class="kiriban" hidden></p>
 
         <hr class="rainbow">
 
-        <div class="layout">
-            <nav class="menu box" aria-label="メニュー">
-                <h2>MENU</h2>
-                <ul>
-                    <li><a href="#works">作品コーナー</a></li>
-                    <li><a href="#news">更新履歴</a></li>
-                    <li><a href="#app">アプリ</a></li>
-                    <li><a href="/about-ja.html">このサイトについて</a></li>
-                    <li><a href="/contact.html">管理人にメール</a></li>
-                    <li><a href="/privacy.html">プライバシー</a></li>
-                    <li><a href="/index-en.html" data-lang="en">English</a></li>
-                </ul>
-                <div class="bgm">
-                    <p>♪ BGM</p>
-                    <button id="bgm-toggle" type="button" aria-pressed="false">再生</button>
-                    <small>※音が出ます</small>
-                </div>
-            </nav>
+        <main>
+            <section id="news" class="box">
+                <h2>更新履歴</h2>
+                <dl class="news" id="news-list"></dl>
+            </section>
 
-            <main>
-                <section id="news" class="box">
-                    <h2>更新履歴</h2>
-                    <dl class="news" id="news-list"></dl>
-                </section>
+            <section id="works" class="box">
+                <h2>作品コーナー</h2>
+                <p class="note">気になるものをクリックしてね。新しい順に並んでいます。</p>
+                <table class="works">
+                    <thead><tr><th>作品名</th><th>説明</th><th>公開日</th></tr></thead>
+                    <tbody id="works-list"></tbody>
+                </table>
+                <noscript><p>※作品一覧の表示には JavaScript を使っています。JavaScript をオンにしてご覧ください。</p></noscript>
+            </section>
 
-                <section id="works" class="box">
-                    <h2>作品コーナー</h2>
-                    <p class="note">気になるものをクリックしてね。新しい順に並んでいます。</p>
-                    <table class="works">
-                        <thead><tr><th>作品名</th><th>説明</th><th>公開日</th></tr></thead>
-                        <tbody id="works-list"></tbody>
-                    </table>
-                    <noscript><p>※作品一覧の表示には JavaScript を使っています。JavaScript をオンにしてご覧ください。</p></noscript>
-                </section>
+            <section id="app" class="box">
+                <h2>アプリ</h2>
+                <p><b>MusicBlueprint</b> ― コード進行や音源から、音楽を可視化した動画を作るスマホアプリです。<br>
+                作った動画は Instagram <a href="https://www.instagram.com/music_blue_print/" target="_blank" rel="noopener">@music_blue_print</a> で公開中。<br>
+                ◆ <a href="/musicblueprint/support">サポート</a>　◆ <a href="/musicblueprint/privacy">プライバシーポリシー</a></p>
+            </section>
 
-                <section id="app" class="box">
-                    <h2>アプリ</h2>
-                    <p><b>MusicBlueprint</b> ― コード進行や音源から、音楽を可視化した動画を作るスマホアプリです。<br>
-                    作った動画は Instagram <a href="https://www.instagram.com/music_blue_print/" target="_blank" rel="noopener">@music_blue_print</a> で公開中。<br>
-                    ◆ <a href="/musicblueprint/support">サポート</a>　◆ <a href="/musicblueprint/privacy">プライバシーポリシー</a></p>
-                </section>
-
-                <section id="link" class="box">
-                    <h2>リンク</h2>
-                    <p>当サイトはリンクフリーです。報告は不要ですが、教えてもらえるとうれしいです。<br>
-                    <a class="banner" href="https://dim7.jp/">dim7.jp</a>URL：https://dim7.jp/</p>
-                </section>
-            </main>
-        </div>
+            <section id="link" class="box">
+                <h2>リンク</h2>
+                <p><a class="banner" href="https://dim7.jp/">dim7.jp</a>URL：https://dim7.jp/</p>
+            </section>
+        </main>
 
         <div class="construction"><span>このホームページは永遠に工事中です</span></div>
 
         <footer>
-            <p>推奨環境：800×600 以上 ／ フォントサイズ「中」<br>スマホでもたぶん見られます</p>
-            <p>Copyright (C) 2025-2026 1984dim7 All Rights Reserved.<br>無断転載禁止</p>
+            <p class="footer-links"><a href="/about-ja.html">このサイトについて</a> ｜ <a href="/contact.html">管理人にメール</a> ｜ <a href="/privacy.html">プライバシー</a> ｜ <a href="/index-en.html" data-lang="en">English</a></p>
+            <p>Copyright (C) 2025-2026 1984dim7 All Rights Reserved.</p>
         </footer>
     </div>
 
