@@ -1,6 +1,20 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+<script>
+// FormantForge lives at /FormantForge/ and its friends' trial at /FF/ (their own GitHub Pages projects).
+// Paths are case-sensitive there, so send any other spelling of either to the real page.
+(function () {
+  var p = location.pathname, low = p.toLowerCase(), rest;
+  if ((low === '/ff' || low.indexOf('/ff/') === 0) && p.indexOf('/FF') !== 0) {
+    rest = p.slice(3);
+    location.replace('/FF' + (rest || '/') + location.search + location.hash);
+  } else if ((low === '/formantforge' || low.indexOf('/formantforge/') === 0) && p.indexOf('/FormantForge') !== 0) {
+    rest = p.slice('/formantforge'.length);
+    location.replace('/FormantForge' + (rest || '/') + location.search + location.hash);
+  }
+})();
+</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>404 - ページが見つかりません | dim7.jp</title>
