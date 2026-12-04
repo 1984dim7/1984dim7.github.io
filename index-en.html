@@ -1,291 +1,99 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
-
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6469478872018956"
-     crossorigin="anonymous"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome - dim7.jp</title>
-    <meta name="description" content="dim7.jp - Experimental content born at the intersection of music theory and web technology.">
-    <meta property="og:title" content="dim7.jp - Welcome">
-    <meta property="og:description" content="Experimental content at the intersection of music theory and web technology">
+    <title>dim7.jp ~ A Lab of Music and Code ~</title>
+    <meta name="description" content="The personal homepage of 1984dim7: experiments that turn clocks, the night sky, jazz and the Beatles into music.">
+    <meta property="og:title" content="dim7.jp ~ A Lab of Music and Code ~">
+    <meta property="og:description" content="The personal homepage of 1984dim7: experiments in music and code.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://dim7.jp/index-en.html">
     <meta name="twitter:card" content="summary">
-    <link rel="icon" href="images/favicon_xp.png">
-  <style>
-    @font-face {
-        font-family: 'PixelMplus12';
-        src: url('fonts/PixelMplus12-Regular.ttf') format('truetype');
-        font-display: swap;
-    }
-
-    body, html {
-        height: 100%;
-        margin: 0;
-        font-family: 'PixelMplus12', 'MS UI Gothic', 'Meiryo', sans-serif;
-        -webkit-font-smoothing: none;
-        -moz-osx-font-smoothing: grayscale;
-        text-rendering: optimizeSpeed; 
-    }
-
-    body {
-        /* Main background gradient */
-        background: radial-gradient(circle at 0% 0%, #3a7bd5, #004e92);
-        color: white;
-        box-sizing: border-box;
-        display: flex;
-        flex-direction: column; 
-        min-height: 100vh;
-        position: relative;
-    }
-    
-    /* White glow effect in top-left */
-    body::after {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: radial-gradient(ellipse at top left, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0) 60%);
-        pointer-events: none;
-        z-index: 0;
-    }
-
-    a { color: white; }
-    a.user-link { text-decoration: none; color: inherit; display: block; }
-
-    .login-container {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 80px;
-        width: 100%;
-        padding: 40px 20px;
-        box-sizing: border-box;
-        flex-grow: 1; 
-        z-index: 1;
-    }
-
-    .welcome-panel {
-        text-align: right;
-        width: 40%;
-        padding-right: 40px;
-        animation: fadeInUp 0.6s ease-out both;
-        border-right: 1px solid rgba(255, 255, 255, 0.2);
-    }
-    .welcome-panel h1 { 
-        font-family: 'Meiryo', 'メイリオ', 'Hiragino Kaku Gothic ProN', sans-serif;
-        font-size: clamp(2.5rem, 8vw, 4rem); 
-        font-weight: bold; 
-        margin: 0 0 10px; 
-        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6); 
-        font-style: normal; 
-        transform: skewX(-12deg); 
-        display: inline-block;
-        letter-spacing: -0.05em;
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-        text-rendering: auto;
-    }
-    .welcome-panel p { 
-        font-size: clamp(0.9rem, 2.5vw, 1.1rem); 
-        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4); 
-        line-height: 1.6;
-    }
-
-    .user-list { display: flex; flex-direction: column; gap: 12px; width: 450px; }
-
-    @keyframes fadeInUp {
-        from { opacity: 0; transform: translateY(20px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
-    .list-item-wrapper { animation: fadeInUp 0.5s ease-out both; position: relative; }
-    .list-item-wrapper:nth-child(1) { animation-delay: 0.05s; }
-    .list-item-wrapper:nth-child(2) { animation-delay: 0.1s; }
-    .list-item-wrapper:nth-child(3) { animation-delay: 0.15s; }
-    .list-item-wrapper:nth-child(4) { animation-delay: 0.2s; }
-    .list-item-wrapper:nth-child(5) { animation-delay: 0.25s; }
-    .list-item-wrapper:nth-child(6) { animation-delay: 0.3s; }
-    .list-item-wrapper:nth-child(7) { animation-delay: 0.35s; }
-
-    .user-account { display: flex; align-items: center; padding: 10px 14px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 6px; cursor: pointer; transition: background 0.2s ease, transform 0.2s ease; }
-    a.user-link:hover .user-account { background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.3); transform: translateX(5px); }
-    .avatar { width: 48px; height: 48px; border-radius: 4px; margin-right: 18px; border: 2px solid white; object-fit: cover; background-color: #fff; flex-shrink: 0; box-shadow: 0 2px 5px rgba(0,0,0,0.15); }
-    .user-info .username { 
-        font-size: clamp(1.1rem, 4vw, 1.35rem); 
-        letter-spacing: 0px; 
-        font-weight: bold;
-        text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
-    }
-
-    .footer {
-        width: 100%;
-        background: #163666;
-        display: flex;
-        justify-content: right;
-        align-items: center;
-        gap: 20px;
-        padding: 12px 24px;
-        font-size: 0.75rem;
-        box-sizing: border-box;
-        flex-shrink: 0; 
-        z-index: 1;
-        border-top: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    
-    .password-form { margin-top: 20px; display: flex; align-items: center; justify-content: flex-end; }
-    .input-wrapper { position: relative; display: flex; align-items: center; }
-    .fake-placeholder { position: absolute; left: 9px; top: 50%; transform: translateY(-50%); color: #555; font-size: clamp(0.9rem, 3.5vw, 1.1rem); pointer-events: none; transition: opacity 0.2s ease; white-space: nowrap; }
-    .password-input:not(:placeholder-shown) + .fake-placeholder { opacity: 0; }
-    .password-input { 
-        border: 1px solid #7F9DB9; 
-        border-radius: 3px; 
-        padding: 8px; 
-        font-size: 1.1em; 
-        font-family: 'PixelMplus12', 'MS UI Gothic', sans-serif; 
-        width: 220px; 
-        color: #333;
-    }
-    .submit-arrow { width: 36px; height: 36px; border: none; border-radius: 50%; background: url('images/arrow.png') center center / 100% no-repeat #4CAF50; cursor: pointer; margin-left: 10px; flex-shrink: 0; }
-    .hint-button { 
-        display: inline-flex; justify-content: center; align-items: center; width: 36px; height: 36px; background: linear-gradient(to bottom, #72aeee, #4a8fdf); border: 1px solid #2a58ad; border-radius: 4px; margin-left: 8px; color: white; 
-        font-family: 'PixelMplus12', sans-serif; 
-        font-size: 1.4em; font-weight: bold; text-decoration: none; cursor: pointer; transition: all 0.2s ease; 
-    }
-    .hint-button:hover { background: linear-gradient(to bottom, #82baff, #5a9fff); }
-
-    @media (max-width: 900px) {
-        .login-container { flex-direction: column; gap: 40px; }
-        .welcome-panel { text-align: center; width: 90%; padding-right: 0; border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 20px; }
-        .user-list { width: 90%; max-width: 450px; margin-bottom: 50px; } 
-        .user-account { width: 100%; }
-        .footer { flex-direction: column; gap: 12px; padding: 15px 10px; font-size: 0.8em; text-align: center; }
-        .password-form { justify-content: center; }
-    }
-
-    @media (max-width: 400px) {
-        .login-container { gap: 30px; }
-        .user-account { padding: 8px; }
-        .avatar { width: 40px; height: 40px; margin-right: 12px; }
-        .footer { font-size: 0.7em; }
-    }
-</style>
+    <link rel="canonical" href="https://dim7.jp/index-en.html">
+    <link rel="alternate" hreflang="ja" href="https://dim7.jp/">
+    <link rel="alternate" hreflang="en" href="https://dim7.jp/index-en.html">
+    <link rel="icon" href="/images/favicon_xp.png">
+    <link rel="preload" href="/fonts/PixelMplus12-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/home.css">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6469478872018956" crossorigin="anonymous"></script>
 </head>
-
 <body>
-    <div class="login-container">
-        <div class="welcome-panel">
-            <h1>Welcome</h1>
-            <p style="font-size:0.85em; opacity:0.8; margin-top:10px;">Click a content name below, or enter a Pathword.</p>
-            <form id="redirect-form" class="password-form">
-                <div class="input-wrapper">
-                    <input type="text" id="directory-input" class="password-input" placeholder=" ">
-                    <span class="fake-placeholder"> ...or enter <strong>Path</strong>word</span>
+    <div class="marquee" aria-hidden="true"><span>*** Welcome to dim7.jp! A lab of music and code *** Last updated: <span data-last-updated></span> *** Comments and bug reports welcome by e-mail ***</span></div>
+
+    <div id="page">
+        <header>
+            <h1 class="logo" aria-label="dim7.jp"><span>d</span><span>i</span><span>m</span><span>7</span><span>.</span><span>j</span><span>p</span></h1>
+            <p class="tagline">~ A Lab of Music and Code ~</p>
+            <p class="since">Since 2025.09.12</p>
+        </header>
+
+        <p class="welcome">Welcome! This is the personal homepage of <b>1984dim7</b>.<br>Clocks, the night sky, jazz, the Beatles... I try turning everything into music.</p>
+
+        <p class="counter">You are visitor number <span class="digits" id="counter">000001</span><br><small>(counted in this browser)</small></p>
+        <p id="kiriban" class="kiriban" hidden></p>
+
+        <hr class="rainbow">
+
+        <div class="layout">
+            <nav class="menu box" aria-label="Menu">
+                <h2>MENU</h2>
+                <ul>
+                    <li><a href="#works">Works</a></li>
+                    <li><a href="#news">What's New</a></li>
+                    <li><a href="#app">App</a></li>
+                    <li><a href="/about.html">About</a></li>
+                    <li><a href="/contact.html">E-mail me</a></li>
+                    <li><a href="/privacy.html">Privacy</a></li>
+                    <li><a href="/" data-lang="ja">日本語</a></li>
+                </ul>
+                <div class="bgm">
+                    <p>♪ BGM</p>
+                    <button id="bgm-toggle" type="button" aria-pressed="false">Play</button>
+                    <small>* plays sound</small>
                 </div>
-                <button type="submit" class="submit-arrow"></button>
-                <a href="/hint/" class="hint-button">?</a>
-            </form>
+            </nav>
+
+            <main>
+                <section id="news" class="box">
+                    <h2>What's New</h2>
+                    <dl class="news" id="news-list"></dl>
+                </section>
+
+                <section id="works" class="box">
+                    <h2>Works</h2>
+                    <p class="note">Click anything that looks interesting. Newest first.</p>
+                    <table class="works">
+                        <thead><tr><th>Title</th><th>Description</th><th>Date</th></tr></thead>
+                        <tbody id="works-list"></tbody>
+                    </table>
+                    <noscript><p>* The list of works needs JavaScript. Please turn it on.</p></noscript>
+                </section>
+
+                <section id="app" class="box">
+                    <h2>App</h2>
+                    <p><b>MusicBlueprint</b> - a phone app that turns chord progressions and recordings into music visualization videos.<br>
+                    Videos are posted on Instagram at <a href="https://www.instagram.com/music_blue_print/" target="_blank" rel="noopener">@music_blue_print</a>.<br>
+                    * <a href="/musicblueprint/support">Support</a> &nbsp;* <a href="/musicblueprint/privacy">Privacy Policy</a></p>
+                </section>
+
+                <section id="link" class="box">
+                    <h2>Link</h2>
+                    <p>Feel free to link to this site. No need to ask, but I'd love to hear about it.<br>
+                    <a class="banner" href="https://dim7.jp/">dim7.jp</a>URL: https://dim7.jp/</p>
+                </section>
+            </main>
         </div>
-  
-        <div class="user-list">
-            <!-- Instagram -->
-            <div class="list-item-wrapper">
-                <a href="https://www.instagram.com/music_blue_print/" class="user-link" target="_blank" rel="noopener">
-                    <div class="user-account">
-                        <img class="avatar" src="images/favicon_xp.png" alt="Instagram">
-                        <div class="user-info">
-                            <span class="username">Instagram @music_blue_print</span>
-                        </div>
-                    </div>
-                </a>
-            </div>
 
-            <!-- Clock Harmonizer -->
-            <div class="list-item-wrapper">
-                <a href="https://dim7.jp/clock/" class="user-link" target="_blank" rel="noopener">
-                    <div class="user-account">
-                        <img class="avatar" src="images/icon_clock.png" alt="Clock Harmonizer">
-                        <div class="user-info">
-                            <span class="username">Clock Harmonizer</span>
-                        </div>
-                    </div>
-                </a>
-            </div>
+        <div class="construction"><span>This homepage is forever under construction</span></div>
 
-            <!-- Digital Clock Synthesizer -->
-            <div class="list-item-wrapper">
-                <a href="https://dim7.jp/Digital/" class="user-link" target="_blank" rel="noopener">
-                    <div class="user-account">
-                        <img class="avatar" src="images/icon_digital.png" alt="Digital Clock Synthesizer">
-                        <div class="user-info">
-                            <span class="username">Digital Clock Synthesizer</span>
-                        </div>
-                    </div>
-                </a>
-            </div>
-
-            <!-- Circle of Fifths Visualizer -->
-            <div class="list-item-wrapper">
-                <a href="https://dim7.jp/c5vis/" class="user-link" target="_blank" rel="noopener">
-                    <div class="user-account">
-                        <img class="avatar" src="images/icon_c5vis.png" alt="Circle of Fifths Visualizer">
-                        <div class="user-info">
-                            <span class="username">Circle of Fifths Visualizer</span>
-                        </div>
-                    </div>
-                </a>
-            </div>
-
-            <!-- Humor 16 Type Test -->
-            <div class="list-item-wrapper">
-                <a href="https://dim7.jp/owarai/" class="user-link" target="_blank" rel="noopener">
-                    <div class="user-account">
-                        <img class="avatar" src="images/icon_humor.png" alt="Humor 16 Type Test">
-                        <div class="user-info">
-                            <span class="username">Humor 16 Type Test</span>
-                        </div>
-                    </div>
-                </a>
-            </div>
-
-            <!-- Tonality & Key Color -->
-            <div class="list-item-wrapper">
-                <a href="https://dim7.jp/key-image/" class="user-link" target="_blank" rel="noopener">
-                    <div class="user-account">
-                        <img class="avatar" src="images/icon_theory.png" alt="Tonality & Key Color">
-                        <div class="user-info">
-                            <span class="username">Tonality & Key Color</span>
-                        </div>
-                    </div>
-                </a>
-            </div>
-        </div>
+        <footer>
+            <p>Best viewed at 800x600 or larger<br>Probably works on your phone too</p>
+            <p>Copyright (C) 2025-2026 1984dim7 All Rights Reserved.</p>
+        </footer>
     </div>
 
-    <div class="footer">
-            <a href="/index.html">Japanese</a>
-            <a href="/about.html" target="_blank">about</a>
-            <a href="/contact.html" target="_blank">contact</a>
-            <a href="/privacy.html" target="_blank">privacy policy</a>
-    </div>
-    
-    <script>
-        const form = document.getElementById('redirect-form');
-        form.addEventListener('submit', function(event) {
-            event.preventDefault(); 
-            const input = document.getElementById('directory-input');
-            const directoryName = input.value.trim();
-            if (directoryName) {
-                const destinationUrl = window.location.origin + '/' + directoryName + '/';
-                window.location.href = destinationUrl;
-            }
-        });
-    </script>
+    <script src="/assets/js/works.js" defer></script>
+    <script src="/assets/js/home.js" defer></script>
 </body>
 </html>
