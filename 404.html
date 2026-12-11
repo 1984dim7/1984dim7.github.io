@@ -12,6 +12,10 @@
   } else if ((low === '/formantforge' || low.indexOf('/formantforge/') === 0) && p.indexOf('/FormantForge') !== 0) {
     rest = p.slice('/formantforge'.length);
     location.replace('/FormantForge' + (rest || '/') + location.search + location.hash);
+  } else if ((low === '/choirprint' || low.indexOf('/choirprint/') === 0) && p.indexOf('/choirprint') !== 0) {
+    // Choirprint lives in this repository at /choirprint/.
+    rest = p.slice('/choirprint'.length);
+    location.replace('/choirprint' + (rest || '/') + location.search + location.hash);
   }
 })();
 </script>

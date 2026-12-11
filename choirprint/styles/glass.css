@@ -1,0 +1,82 @@
+/* ==========================================================================
+   Choirprint — Obsidian Studio Design Tokens
+   Stoic hardware-instrument palette: dark stepped surfaces + 7-voice chroma.
+   ========================================================================== */
+
+:root {
+  /* Stepped Obsidian Surfaces (structural contrast without neon orbs) */
+  --bg-void: #080a0e;
+  --bg-canvas: #0b0d11;
+  --bg-surface: #10131a;
+  --bg-elevated: #161a24;
+  --bg-hover: #1c2230;
+
+  /* Hardware Hairline Borders & Top-Edge Bevel */
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-default: rgba(255, 255, 255, 0.13);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --bevel-top: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  /* Typography */
+  --text-primary: rgba(247, 249, 252, 0.96);
+  --text-secondary: rgba(206, 214, 228, 0.74);
+  --text-tertiary: rgba(176, 186, 204, 0.50);
+
+  /* Solid Instrument Accents */
+  --action-bg: #f2f4f8;
+  --action-bg-hover: #ffffff;
+  --action-text: #0b0d11;
+  --accent-blue: #0a84ff;
+  --accent-blue-soft: rgba(10, 132, 255, 0.18);
+  --accent-green: #30d158;
+  --accent-amber: #fbbf24;
+  --accent-red: #ff453a;
+
+  /* Choirprint Voice Palette (voices own the chroma) */
+  --v1-hex: #ff5e7e;
+  --v2-hex: #38bdf8;
+  --v3-hex: #34d399;
+  --v4-hex: #fbbf24;
+  --v5-hex: #a78bfa;
+  --v6-hex: #fb7185;
+  --v7-hex: #60a5fa;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  /* Typography Stacks */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+  --font-ja: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+/* Header-only restrained frosted surface */
+.studio-nav-surface {
+  background: rgba(10, 12, 17, 0.88);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Crisp hardware-bevel pill readout */
+.studio-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(11, 13, 17, 0.86);
+  border: 1px solid var(--border-default);
+  box-shadow: var(--bevel-top);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
