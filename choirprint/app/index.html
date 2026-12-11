@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Choirprint editor demo</title>
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="fonts.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="demo.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Unified macOS Toolbar (Single Row, Clean Surface) -->
+    <header class="toolbar">
+      <div class="tb-left">
+        <button id="brandAboutBtn" class="brand-lockup" type="button" title="About Choirprint, Shortcuts &amp; License" aria-label="About Choirprint">
+          <svg class="brand-mark" viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="cpGold" x1="4" y1="3" x2="20" y2="11" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#feeaa5"/>
+                <stop offset="55%" stop-color="#eab354"/>
+                <stop offset="100%" stop-color="#b8832c"/>
+              </linearGradient>
+            </defs>
+            <!-- Residual dashed base -->
+            <path d="M4.5 18.2L12 22L19.5 18.2" stroke="rgba(255,255,255,0.26)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.8 2.2"/>
+            <!-- Voice 3 (Sky Blue) -->
+            <path d="M4 15.1L12 19L20 15.1" stroke="#38bdf8" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Voice 2 (Mint Green) -->
+            <path d="M4 12.1L12 16L20 12.1" stroke="#34d399" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Voice 1 (Rose Pink) -->
+            <path d="M4 9.1L12 13L20 9.1" stroke="#fb7185" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Top Gold Plate -->
+            <path d="M12 2.4L20.2 6.4L12 10.4L3.8 6.4Z" fill="url(#cpGold)" stroke="#fff4cc" stroke-opacity="0.55" stroke-width="0.7" stroke-linejoin="round"/>
+          </svg>
+          <span class="brand-wordmark">Choirprint</span>
+        </button>
+
+        <div class="tb-sep"></div>
+
+        <button id="sidebarToggleBtn" class="tb-icon-btn is-active" title="Toggle Voices Inspector (B)" aria-label="Toggle Voices Inspector">
+          <svg viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2.25" y="3" width="13.5" height="12" rx="2.2"/>
+            <line x1="6.75" y1="3" x2="6.75" y2="15"/>
+          </svg>
+        </button>
+
+        <div class="tb-group">
+          <button id="transferBtn" class="tb-btn tb-btn-rec" title="Transfer audio from DAW track (arms while stopped, starts immediately while playing)">
+            <span class="rec-dot"></span>
+            <span id="transferLabel">Transfer</span>
+          </button>
+          <button id="loadBtn" class="tb-btn" title="Load audio file (WAV, AIFF, FLAC, MP3)">
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2.5 5.5v6.5a1.5 1.5 0 0 0 1.5 1.5h8a1.5 1.5 0 0 0 1.5-1.5V6.5a1.5 1.5 0 0 0-1.5-1.5H8.5L7 3.5H4a1.5 1.5 0 0 0-1.5 1.5z"/>
+            </svg>
+            <span>Load</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Center: custom icon tools, graduated brush size dots and display toggles -->
+      <div class="tb-center">
+        <div id="toolBar" class="tool-segmented" role="toolbar" aria-label="Editing Tools">
+          <div id="toolIndicator" class="tool-indicator" aria-hidden="true"></div>
+          <button class="tool-btn is-active" data-tool="select" aria-label="Select (V)" title="Select (V): click a line to focus and solo it, drag to marquee-select">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3.5 2.4L12.6 8.2L8.3 9.2L6.2 13.4Z"/>
+            </svg>
+            <kbd>V</kbd>
+          </button>
+          <button class="tool-btn" data-tool="marker" aria-label="Marker (M)" title="Marker (M): brush over frames to recolor them to the target voice">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9.6 2.5L13.5 6.4L7.2 12.7L3.8 13.2L4.3 9.8Z"/>
+              <path d="M8.1 4L12 7.9"/>
+              <path d="M2.6 13.6H9.8" stroke-opacity="0.7"/>
+            </svg>
+            <kbd>M</kbd>
+          </button>
+          <button class="tool-btn" data-tool="pen" aria-label="Pen (P)" title="Pen (P): draw a new pitch line snapped to the spectrogram. Hold Shift for freehand">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11.6 2.4L13.6 4.4L6.2 11.8L3.1 12.9L4.2 9.8Z"/>
+            </svg>
+            <kbd>P</kbd>
+          </button>
+          <button class="tool-btn" data-tool="octave" aria-label="Octave Shift 8va (O)" title="8va (O): click a contour to shift -1 octave, Shift+click for +1 octave">
+            <svg viewBox="0 0 20 16" width="17" height="14" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="5.2" cy="5.7" r="2.1"/>
+              <circle cx="5.2" cy="10.4" r="2.4"/>
+              <path d="M11.5 3.6V12.4"/>
+              <path d="M9.7 5.4L11.5 3.6L13.3 5.4"/>
+              <path d="M16.2 12.4V3.6"/>
+              <path d="M14.4 10.6L16.2 12.4L18 10.6"/>
+            </svg>
+            <kbd>O</kbd>
+          </button>
+          <button class="tool-btn" data-tool="erase" aria-label="Erase (E)" title="Erase (E): brush over frames to remove them">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6.4 13.2H13.4"/>
+              <path d="M9.4 3.1L13.3 7L7.9 12.4C7.5 12.8 6.9 13 6.3 13H4.8L2.6 10.8C2.1 10.3 2.1 9.5 2.6 9Z"/>
+              <path d="M6.5 6L10.4 9.9"/>
+            </svg>
+            <kbd>E</kbd>
+          </button>
+        </div>
+
+        <div id="brushSeg" class="mini-seg" role="group" aria-label="Brush size" title="Brush size ([ / ])">
+          <button class="mini-seg-btn" data-brush="0" aria-label="Small brush" title="Small brush ([)">
+            <svg viewBox="0 0 14 14" width="12" height="12" aria-hidden="true"><circle cx="7" cy="7" r="2.1" fill="currentColor"/></svg>
+          </button>
+          <button class="mini-seg-btn is-active" data-brush="1" aria-label="Medium brush" title="Medium brush">
+            <svg viewBox="0 0 14 14" width="12" height="12" aria-hidden="true"><circle cx="7" cy="7" r="3.4" fill="currentColor"/></svg>
+          </button>
+          <button class="mini-seg-btn" data-brush="2" aria-label="Large brush" title="Large brush (])">
+            <svg viewBox="0 0 14 14" width="12" height="12" aria-hidden="true"><circle cx="7" cy="7" r="4.8" fill="currentColor"/></svg>
+          </button>
+        </div>
+
+        <div class="tb-group-tight">
+          <button id="toggleMidiBtn" class="tb-toggle is-active" title="Show MIDI notes" aria-pressed="true">MIDI</button>
+          <button id="toggleSpecBtn" class="tb-toggle is-active" title="Show spectrogram" aria-pressed="true">Spec</button>
+        </div>
+      </div>
+
+      <!-- Right: Analysis, status, View Popover, Undo/Redo -->
+      <div class="tb-right">
+        <div class="tb-group">
+          <label class="tb-label" for="voicesSelect">Voices</label>
+          <select id="voicesSelect" class="mac-select" title="Number of voices to extract (Auto detects automatically)">
+            <option value="0" selected>Auto</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+          </select>
+          <button id="reanalyzeBtn" class="tb-btn" title="Re-run pitch tracking with current Voices / Sensitivity">Analyze</button>
+        </div>
+
+        <!-- Progress Pill: lights up with Liquid Gold ring during AI analysis/separation -->
+        <div id="progressWrap" class="progress-pill gold-ring-wrap is-gold-active hidden">
+          <div class="gold-glow"></div>
+          <div class="gold-clip"><div class="gold-conic"></div></div>
+          <div class="gold-plate progress-inner">
+            <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+            <span id="progressText" class="mono-num progress-text">0%</span>
+            <button id="cancelBtn" class="tb-btn-xs tb-btn-danger" title="Cancel">Stop</button>
+          </div>
+        </div>
+
+        <div id="statusBadge" class="status-text">Ready</div>
+        <button id="trialPill" class="trial-pill mono-num hidden" type="button" title="15-minute demo - Click to activate license">Demo ready</button>
+
+        <div class="tb-sep"></div>
+
+        <div class="popover-anchor">
+          <button id="viewBtn" class="tb-icon-btn" title="Display Options &amp; Voice Tools" aria-label="Display Options">
+            <svg viewBox="0 0 18 18" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+              <line x1="3" y1="5" x2="15" y2="5"/>
+              <circle cx="6.5" cy="5" r="1.6" fill="var(--bg-toolbar)"/>
+              <line x1="3" y1="9" x2="15" y2="9"/>
+              <circle cx="11.5" cy="9" r="1.6" fill="var(--bg-toolbar)"/>
+              <line x1="3" y1="13" x2="15" y2="13"/>
+              <circle cx="8" cy="13" r="1.6" fill="var(--bg-toolbar)"/>
+            </svg>
+          </button>
+          <div id="viewPopover" class="mac-popover hidden">
+            <div class="pop-section-title">Display Layers</div>
+            <label class="check-row"><input type="checkbox" id="chkPitch" checked /> Pitch Contours (f0)</label>
+            <div class="pop-divider"></div>
+            <div class="pop-section-title">Actions</div>
+            <button id="sepAllBtn" class="pop-action-btn">Re-separate Full Clip</button>
+            <div class="pop-divider"></div>
+            <div class="pop-section-title">Swap Voices (View / Selection)</div>
+            <div class="pop-swap-row">
+              <select id="swapA" class="mac-select mac-select-sm"></select>
+              <span class="swap-arrow">&lt;-&gt;</span>
+              <select id="swapB" class="mac-select mac-select-sm"></select>
+              <button id="swapApplyBtn" class="tb-btn-xs">Swap</button>
+            </div>
+            <div id="noteCountLabel" class="pop-meta mono-num">0 notes</div>
+          </div>
+        </div>
+
+        <div class="tb-group-tight">
+          <button id="undoBtn" class="tb-icon-btn" title="Undo (Cmd+Z)" disabled aria-label="Undo">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6.2 3.8L2.2 7.8l4 4"/>
+              <path d="M2.5 7.8h6.8a3.8 3.8 0 0 1 0 7.6H7.5"/>
+            </svg>
+          </button>
+          <button id="redoBtn" class="tb-icon-btn" title="Redo (Cmd+Shift+Z)" disabled aria-label="Redo">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9.8 3.8l4 4-4 4"/>
+              <path d="M13.5 7.8H6.7a3.8 3.8 0 0 0 0 7.6h1.8"/>
+            </svg>
+          </button>
+          <button id="helpBtn" class="tb-icon-btn" title="Shortcuts, About &amp; License (?)" aria-label="Help and About">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="8" cy="8" r="6.2"/>
+              <path d="M6.3 6.2a1.8 1.8 0 0 1 3.4.6c0 1.2-1.7 1.5-1.7 2.6"/>
+              <circle cx="8" cy="11.7" r="0.55" fill="currentColor" stroke="none"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace: Collapsible Left Voice Sidebar + 2-Layer Canvas Stage -->
+    <div class="workspace">
+      <aside id="voiceSidebar" class="sidebar">
+        <div class="sidebar-header">
+          <span class="sidebar-title">VOICES</span>
+          <span id="sidebarVoiceCount" class="sidebar-badge mono-num">0</span>
+          <button id="focusAllBtn" class="tb-btn-xs sidebar-all-btn" title="Show and play all voices (Esc)">All</button>
+        </div>
+
+        <div id="voiceCapsules" class="voice-list"></div>
+
+        <!-- Residual Track pinned at bottom of sidebar -->
+        <div class="residual-wrap">
+          <div id="residualCapsule" class="voice-row residual-row">
+            <div class="v-plate">
+              <div class="v-top">
+                <span class="v-id mono-num">R</span>
+                <span class="v-name">Residual</span>
+                <span class="v-sub">Breath &amp; Air</span>
+                <div class="v-drags v-drags-inline">
+                  <span id="resDragWav" class="drag-chip drag-wav" title="Drag Residual WAV to DAW, or click to save">WAV</span>
+                </div>
+              </div>
+              <div class="v-controls">
+                <div class="sm-well">
+                  <button id="resSoloBtn" class="sm-toggle" title="Solo residual">S</button>
+                  <button id="resMuteBtn" class="sm-toggle" title="Mute residual">M</button>
+                </div>
+                <input id="resGainSlider" class="mac-slider v-slider" type="range" min="0" max="1.5" step="0.02" value="1" title="Residual level" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Full-bleed 2-Layer Canvas Stage -->
+      <main id="stageWrap" class="stage-wrap">
+        <canvas id="stageBase" class="stage-canvas"></canvas>
+        <canvas id="stageOverlay" class="stage-canvas stage-overlay"></canvas>
+
+
+        <!-- Contextual Floating Selection Action Pill (Liquid Glass, only visible when range selected) -->
+        <div id="selectionPill" class="floating-glass selection-pill hidden">
+          <span id="selRangeLabel" class="mono-num sel-label">0.00s - 0.00s</span>
+          <div class="pill-sep"></div>
+          <span class="pill-hint">Press 1-7 to assign</span>
+          <button id="selEraseBtn" class="pill-btn" title="Erase selected frames (Delete)">Erase</button>
+          <button id="selClearBtn" class="pill-btn pill-btn-dim" title="Clear selection (Esc)">Clear</button>
+        </div>
+
+        <!-- Compact 2-Axis Floating Zoom Controls -->
+        <div class="floating-glass zoom-pill" role="group" aria-label="Zoom controls">
+          <div class="zoom-group" title="Time zoom (Cmd+Scroll)">
+            <svg class="zoom-axis-icon" viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2.2 7h9.6M4.4 4.8L2.2 7l2.2 2.2M9.6 4.8L11.8 7l-2.2 2.2"/>
+            </svg>
+            <button id="zoomXOut" class="zoom-btn" title="Zoom time out" aria-label="Zoom time out">
+              <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2.5 6h7"/></svg>
+            </button>
+            <button id="zoomXIn" class="zoom-btn" title="Zoom time in" aria-label="Zoom time in">
+              <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2.5 6h7M6 2.5v7"/></svg>
+            </button>
+          </div>
+          <div class="zoom-sep"></div>
+          <div class="zoom-group" title="Pitch zoom (Opt+Scroll)">
+            <svg class="zoom-axis-icon" viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 2.2v9.6M4.8 4.4L7 2.2l2.2 2.2M4.8 9.6L7 11.8l2.2-2.2"/>
+            </svg>
+            <button id="zoomYOut" class="zoom-btn" title="Zoom pitch out" aria-label="Zoom pitch out">
+              <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2.5 6h7"/></svg>
+            </button>
+            <button id="zoomYIn" class="zoom-btn" title="Zoom pitch in" aria-label="Zoom pitch in">
+              <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2.5 6h7M6 2.5v7"/></svg>
+            </button>
+          </div>
+          <div class="zoom-sep"></div>
+          <button id="zoomFit" class="zoom-btn zoom-fit" title="Fit pitch &amp; time" aria-label="Fit pitch and time">
+            <svg viewBox="0 0 14 14" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2.5 5V3a.5.5 0 0 1 .5-.5h2M9 2.5h2a.5.5 0 0 1 .5.5v2M11.5 9v2a.5.5 0 0 1-.5.5H9M5 11.5H3a.5.5 0 0 1-.5-.5V9"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Independent Stage Feedback Banner (errors, trim notices, re-separation retry) -->
+        <div id="stageFeedbackBanner" class="stage-banner floating-glass hidden" role="status" aria-live="polite">
+          <div class="stage-banner-body">
+            <span id="stageBannerTag" class="stage-banner-tag">Notice</span>
+            <span id="stageBannerMsg" class="stage-banner-msg"></span>
+          </div>
+          <div id="stageBannerActions" class="stage-banner-actions"></div>
+        </div>
+
+        <!-- Stage Right-Click Quick Palette -->
+        <div id="quickPalette" class="quick-palette floating-glass hidden" role="menu" aria-label="Quick voice and tool palette"></div>
+
+        <!-- Empty State (Drop-First Welcome) -->
+        <div id="emptyState" class="empty-state">
+          <div class="empty-card floating-glass">
+            <div class="empty-eyebrow">ALTVIEW AUDIO</div>
+            <h1>Choirprint</h1>
+            <p>Press Transfer and play your DAW track to capture vocal harmony, or drop an audio file here.</p>
+            <div class="empty-actions">
+              <button id="emptyTransferBtn" class="empty-btn empty-btn-primary">Transfer from DAW</button>
+              <button id="emptyLoadBtn" class="empty-btn">Load Audio File</button>
+            </div>
+            <div class="empty-hint">Vocal-only stems or a cappella tracks recommended<br/>WAV, AIFF, FLAC, MP3, M4A &middot; Up to 5 minutes &middot; 100% on-device</div>
+          </div>
+        </div>
+
+        <!-- File Drag-Over Overlay (Liquid Gold Highlight) -->
+        <div id="dropOverlay" class="drop-overlay hidden">
+          <div class="drop-card gold-ring-wrap is-gold-active">
+            <div class="gold-glow"></div>
+            <div class="gold-clip"><div class="gold-conic"></div></div>
+            <div class="gold-plate drop-plate">
+              <div class="drop-title">Drop Audio to Separate</div>
+              <div class="drop-sub">Phase-coherent vocal stems + multi-voice MIDI</div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Bottom Dock: Minimap + Transport, Post-Processing & Export -->
+    <footer class="bottom-dock">
+      <div class="minimap-strip">
+        <canvas id="minimap" class="minimap-canvas"></canvas>
+      </div>
+
+      <div class="bottom-bar">
+        <div class="bb-left">
+          <button id="playBtn" class="play-btn" title="Play / Stop preview (Space)">
+            <svg id="playIcon" viewBox="0 0 16 16" width="11" height="11"><path d="M4.2 2.5l9.3 5.5-9.3 5.5z" fill="currentColor"/></svg>
+            <span id="playLabel">Play</span>
+          </button>
+
+          <div class="time-readout mono-num">
+            <span id="barReadout" class="time-primary">001.1.00</span>
+            <span id="secReadout" class="time-secondary">0.00s</span>
+            <span id="bpmReadout" class="time-secondary">120 BPM</span>
+          </div>
+          <span id="routeBadge" class="route-badge hidden" title="Direct preview audio output (bypasses DAW bus)"></span>
+        </div>
+
+        <div class="tb-sep"></div>
+
+        <div class="bb-center">
+          <div class="mac-segmented" title="Switch between Separated Harmony Mix and Original Audio">
+            <button id="modeSepBtn" class="seg-btn is-active">Separated</button>
+            <button id="modeOrigBtn" class="seg-btn">Original</button>
+          </div>
+
+          <div class="param-slider" title="Soft synth audition tone level">
+            <div class="param-head">
+              <span class="param-name">Tone</span>
+              <span id="toneVal" class="param-val mono-num">0%</span>
+            </div>
+            <input id="toneSlider" class="mac-slider" type="range" min="0" max="1" step="0.02" value="0" />
+          </div>
+
+          <div class="param-slider" title="Pitch detection sensitivity (click Analyze to apply)">
+            <div class="param-head">
+              <span class="param-name">Sens</span>
+              <span id="sensVal" class="param-val mono-num">50%</span>
+            </div>
+            <input id="sensSlider" class="mac-slider" type="range" min="0" max="1" step="0.01" value="0.5" />
+          </div>
+
+          <div class="param-slider" title="Minimum MIDI note length (instant update)">
+            <div class="param-head">
+              <span class="param-name">Min</span>
+              <span id="minVal" class="param-val mono-num">46ms</span>
+            </div>
+            <input id="minSlider" class="mac-slider" type="range" min="20" max="150" step="1" value="46" />
+          </div>
+
+          <div class="quant-group">
+            <label class="tb-label" for="quantSelect">Quant</label>
+            <select id="quantSelect" class="mac-select mac-select-sm">
+              <option value="0">Off</option>
+              <option value="1">1/8</option>
+              <option value="2">1/16</option>
+              <option value="3">1/16T</option>
+              <option value="4">1/32</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="spacer"></div>
+
+        <!-- Unified Export Popover: lights up briefly with Liquid Gold ring right after separation completes -->
+        <div class="popover-anchor export-popover-anchor">
+          <div id="exportWrap" class="export-group gold-ring-wrap">
+            <div class="gold-glow"></div>
+            <div class="gold-clip"><div class="gold-conic"></div></div>
+            <div class="gold-plate export-inner">
+              <button id="exportBtn" class="export-trigger" title="Export WAV stems or MIDI">
+                <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M8 2.5v7.5"/>
+                  <path d="M5 5.5L8 2.5l3 3"/>
+                  <path d="M2.5 10.5v2a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-2"/>
+                </svg>
+                <span>Export</span>
+              </button>
+            </div>
+          </div>
+          <div id="exportPopover" class="mac-popover export-popover hidden">
+            <div class="pop-header-row">
+              <span class="pop-section-title">Export</span>
+              <span class="pop-hint">Drag to DAW or click</span>
+            </div>
+            <div id="exportRangeMeta" class="export-range-meta mono-num">MIDI scope: Full clip</div>
+            <div class="export-all-row">
+              <button id="expAllStemsBtn" class="export-chip export-wav" title="Drag all WAV stems to DAW, or click to save folder">All WAV Stems</button>
+              <button id="expAllMidiBtn" class="export-chip export-mid" title="Drag all voices MIDI to DAW, or click to save file">All MIDI</button>
+            </div>
+            <div class="pop-divider"></div>
+            <div class="pop-section-title">Individual Voices</div>
+            <div id="exportVoiceList" class="export-voice-list"></div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Help, Shortcuts, About & License Modal -->
+  <div id="infoModal" class="info-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+    <div class="info-modal floating-glass">
+      <div class="info-modal-header">
+        <div class="info-modal-brand">
+          <span id="infoModalTitle" class="info-modal-title">Choirprint</span>
+          <span id="aboutVersionBadge" class="info-version-badge mono-num">v1.0.0</span>
+        </div>
+        <div class="mac-segmented info-tabs" role="tablist">
+          <button class="seg-btn is-active" data-info-tab="shortcuts" role="tab">Shortcuts</button>
+          <button class="seg-btn" data-info-tab="about" role="tab">About</button>
+          <button class="seg-btn" data-info-tab="license" role="tab">License</button>
+        </div>
+        <button id="infoModalClose" class="tb-icon-btn" title="Close (Esc)" aria-label="Close">
+          <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path d="M4 4l8 8M12 4l-8 8"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="info-modal-body">
+        <div class="info-pane" data-info-pane="shortcuts">
+          <div class="shortcut-grid">
+            <div class="shortcut-group">
+              <div class="pop-section-title">Editing Tools</div>
+              <div class="sc-row"><kbd>V</kbd><span>Select / Solo voice / Marquee</span></div>
+              <div class="sc-row"><kbd>M</kbd><span>Marker (recolor voice)</span></div>
+              <div class="sc-row"><kbd>P</kbd><span>Pen (draw new line; Shift = freehand)</span></div>
+              <div class="sc-row"><kbd>O</kbd><span>8va (-1 oct; Shift = +1 oct)</span></div>
+              <div class="sc-row"><kbd>E</kbd><span>Erase pitch frames</span></div>
+              <div class="sc-row"><kbd>[</kbd><kbd>]</kbd><span>Brush size smaller / larger</span></div>
+              <div class="sc-row"><kbd>1</kbd>-<kbd>7</kbd><span>Pick voice / assign marquee</span></div>
+            </div>
+            <div class="shortcut-group">
+              <div class="pop-section-title">Navigation &amp; Transport</div>
+              <div class="sc-row"><kbd>Space</kbd><span>Play / Stop preview</span></div>
+              <div class="sc-row"><kbd>C</kbd><span>Toggle ruler loop cycle</span></div>
+              <div class="sc-row"><kbd>B</kbd><span>Toggle Voices sidebar</span></div>
+              <div class="sc-row"><kbd>Esc</kbd><span>Clear selection &amp; solo focus</span></div>
+              <div class="sc-row"><kbd>Cmd+Z</kbd><span>Undo / Shift+Cmd+Z Redo</span></div>
+              <div class="sc-row"><kbd>Cmd+Scroll</kbd><span>Zoom time (Pinch supported)</span></div>
+              <div class="sc-row"><kbd>Opt+Scroll</kbd><span>Zoom pitch axis</span></div>
+            </div>
+          </div>
+          <div class="info-note">
+            <strong>Transfer vs. Load:</strong> Use <strong>Transfer</strong> to capture from your DAW track with sample-accurate DAW Sync playback. Dropped/loaded audio files play via the built-in preview transport (File Mode) while DAW track audio passes through untouched. Vocal-only stems give the cleanest separation.
+          </div>
+        </div>
+
+        <div class="info-pane hidden" data-info-pane="about">
+          <div class="about-summary">
+            <div class="about-row"><span>Product</span><strong>Altview Audio Choirprint</strong></div>
+            <div class="about-row"><span>Version</span><strong id="aboutVersionText" class="mono-num">1.0.0</strong></div>
+            <div class="about-row"><span>Format</span><strong id="aboutFormatText">Audio Unit / VST3</strong></div>
+            <div class="about-row"><span>Processing</span><strong>100% On-Device (No Cloud)</strong></div>
+          </div>
+          <div class="pop-divider"></div>
+          <div class="pop-section-title">Open-Source &amp; Model Credits</div>
+          <div class="credits-box">
+            <p><strong>ONNX Runtime</strong> &mdash; MIT License, Microsoft Corporation. Bundled inside the plugin package.</p>
+            <p><strong>JUCE</strong> &mdash; JUCE 8 Audio Plugin Framework.</p>
+            <p><strong>Pitch Model</strong> &mdash; Trained on Creative Commons Attribution (CC BY) vocal datasets and original recordings.</p>
+          </div>
+        </div>
+
+        <div class="info-pane hidden" data-info-pane="license">
+          <div class="license-card">
+            <div class="license-status-row">
+              <span class="pop-section-title">Status</span>
+              <span id="licStatusPill" class="lic-pill">Checking...</span>
+            </div>
+            <div id="licDetails" class="license-details"></div>
+          </div>
+          <div id="licActivateBox" class="lic-form">
+            <label class="tb-label" for="licKeyInput">License Key</label>
+            <div class="lic-input-row">
+              <input id="licKeyInput" class="lic-input mono-num" type="text" placeholder="AA1-..." autocomplete="off" spellcheck="false" />
+              <button id="licActivateBtn" class="tb-btn">Activate</button>
+            </div>
+            <div id="licErrorMsg" class="lic-error"></div>
+          </div>
+          <div class="lic-actions-row">
+            <button id="licBuyBtn" class="tb-btn">Get License</button>
+            <button id="licDeactivateBtn" class="tb-btn tb-btn-danger hidden">Deactivate</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="demo-host.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

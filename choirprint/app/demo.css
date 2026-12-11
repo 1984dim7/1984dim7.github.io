@@ -1,0 +1,4 @@
+/* Web demo only (see demo-host.js): hide what has no meaning outside the plugin. */
+#trialPill,
+[data-info-tab="license"],
+[data-info-pane="license"] { display: none !important; }

@@ -10,14 +10,12 @@ const ANAGRAM_DATA = {
   voices: [
     {
       id: 'v1',
-      label: 'V1',
       hex: '#E85D4A',
       rgb: [232, 93, 74],
       text: 'Hear inner voices.',
     },
     {
       id: 'v2',
-      label: 'V2',
       hex: '#7EB6D9',
       rgb: [126, 182, 217],
       text: 'Solo any single stem.',
@@ -122,9 +120,6 @@ export class HeroAnagram {
     this.splitRef = document.getElementById('heroAnagramSplitRef');
     this.scanline = document.getElementById('heroAnagramScanline');
     this.glyphLayer = document.getElementById('heroAnagramGlyphs');
-    this.scrubFill = document.getElementById('heroAnagramScrubFill');
-    this.btnFull = document.getElementById('agModeFullBtn');
-    this.btnSplit = document.getElementById('agModeSplitBtn');
 
     this.progress = 0;
     this.stageWidth = 360;
@@ -148,7 +143,6 @@ export class HeroAnagram {
     this.splitRef.innerHTML = '';
     this.voiceSlots = [];
     this.laneBars = [];
-    this.laneTags = [];
 
     ANAGRAM_DATA.voices.forEach((voice, vIdx) => {
       const lane = document.createElement('div');
@@ -159,17 +153,12 @@ export class HeroAnagram {
       bar.className = 'ag-lane-bar';
       this.laneBars.push(bar);
 
-      const tag = document.createElement('span');
-      tag.className = 'ag-lane-tag mono';
-      tag.textContent = voice.label;
-      this.laneTags.push(tag);
-
       const textWrap = document.createElement('span');
       textWrap.className = 'ag-lane-text';
       const slots = renderSlots(textWrap, voice.text, `v${vIdx}`);
       this.voiceSlots.push(slots);
 
-      lane.append(bar, tag, textWrap);
+      lane.append(bar, textWrap);
       this.splitRef.appendChild(lane);
     });
 
@@ -197,12 +186,6 @@ export class HeroAnagram {
   }
 
   bindEvents() {
-    if (this.btnFull) {
-      this.btnFull.addEventListener('click', () => this.jumpTo(0));
-    }
-    if (this.btnSplit) {
-      this.btnSplit.addEventListener('click', () => this.jumpTo(1));
-    }
     if (this.stage) {
       this.stage.addEventListener('click', () => {
         this.jumpTo(this.progress > 0.5 ? 0 : 1);
@@ -301,15 +284,6 @@ export class HeroAnagram {
     const isSplit = this.progress >= 0.5;
     this.root.dataset.agState = isSplit ? 'split' : 'full';
 
-    if (this.btnFull && this.btnSplit) {
-      this.btnFull.classList.toggle('is-active', !isSplit);
-      this.btnSplit.classList.toggle('is-active', isSplit);
-    }
-
-    if (this.scrubFill) {
-      this.scrubFill.style.width = `${(this.progress * 100).toFixed(1)}%`;
-    }
-
     // Punctuation & lane chrome
     const punctFadeOut = 1 - smoothstep(0.18, 0.36, this.progress);
     const punctFadeIn = smoothstep(0.76, 0.96, this.progress);
@@ -320,10 +294,6 @@ export class HeroAnagram {
     this.laneBars.forEach((bar) => {
       bar.style.opacity = chromeT.toFixed(3);
       bar.style.transform = `scaleY(${(0.2 + 0.8 * chromeT).toFixed(3)})`;
-    });
-    this.laneTags.forEach((tag) => {
-      tag.style.opacity = (0.92 * chromeT).toFixed(3);
-      tag.style.transform = `translateX(${(-6 * (1 - chromeT)).toFixed(2)}px)`;
     });
 
     // Pattern C: Studio Playhead Scanline

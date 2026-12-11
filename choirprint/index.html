@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles/main.css?v=20261215" />
+  <link rel="stylesheet" href="./styles/main.css?v=20261217" />
 
   <!-- Structured Data (SoftwareApplication + FAQPage) -->
   <script type="application/ld+json">
@@ -78,7 +78,7 @@
             "name": "How does the offline license key work, and how many computers can I install it on?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Immediately after checkout, Stripe emails your download link and an offline signed license key (AA1-...). One personal license covers up to 2 of your own computers at a time. No internet connection, account login, iLok, or background daemon is required."
+              "text": "Right after checkout, the confirmation page shows your offline license key (AA1-...) and the installer downloads. One personal license covers up to 2 of your own computers at a time. No internet connection, account login, iLok, or background daemon is required."
             }
           },
           {
@@ -106,30 +106,29 @@
       </a>
 
       <div class="nav-links mono">
-        <a href="#demo" class="nav-link">01 <span data-i18n="nav_demo">Demo</span></a>
-        <a href="#workflow" class="nav-link">02 <span data-i18n="nav_workflow">DAW Workflow</span></a>
-        <a href="#specs" class="nav-link">03 <span data-i18n="nav_specs">Specs</span></a>
+        <a href="#demo" class="nav-link">Demo</a>
+        <a href="#specs" class="nav-link">Specs</a>
+        <a href="#pricing" class="nav-link">Pricing</a>
+        <a href="#faq" class="nav-link">FAQ</a>
       </div>
 
       <div class="nav-actions">
-        <a href="#pricing" class="nav-buy-btn mono" data-i18n="nav_buy">Buy — $29</a>
+        <a href="#try" class="nav-try-btn mono">Try free</a>
+        <a href="#pricing" class="nav-buy-btn mono">Buy — $29</a>
       </div>
     </nav>
   </header>
 
   <main id="top">
-    <!-- 1. Industrial Hardware Hero (Scroll-Driven Playhead Scan Anagram) -->
+    <!-- 1. Hero (scroll-driven anagram headline) -->
     <section id="heroScrollTrack" class="hero hero-scroll-track">
       <div class="hero-sticky">
         <div class="container">
           <div class="hero-grid">
             <div>
-              <div class="hero-spec-line mono" data-i18n="hero_spec">
-                VST3 · AU · Standalone | macOS 14+ · Windows 10/11 x64 | 100% Offline
-              </div>
               <div id="heroAnagram" class="hero-anagram" data-ag-state="full">
                 <h1 class="hero-title">
-                  <span class="sr-only" data-i18n="hero_title">Isolate singers even in close harmony.</span>
+                  <span class="sr-only">Isolate singers even in close harmony.</span>
                   <span id="heroAnagramStage" class="ag-stage" aria-hidden="true">
                     <span id="heroAnagramFullRef" class="ag-ref ag-ref-full"></span>
                     <span id="heroAnagramSplitRef" class="ag-ref ag-ref-split"></span>
@@ -137,368 +136,106 @@
                     <span id="heroAnagramGlyphs" class="ag-glyph-layer"></span>
                   </span>
                 </h1>
-                <div id="heroAnagramControls" class="hero-anagram-controls mono">
-                  <div class="ag-toggle" role="group" aria-label="Headline separation mode">
-                    <button type="button" id="agModeFullBtn" class="ag-toggle-btn is-active">Full Mix</button>
-                    <button type="button" id="agModeSplitBtn" class="ag-toggle-btn">Isolated</button>
-                  </div>
-                  <div class="ag-scrub-track" aria-hidden="true">
-                    <div id="heroAnagramScrubFill" class="ag-scrub-fill"></div>
-                  </div>
-                  <span class="ag-meta">Scroll to isolate</span>
-                </div>
               </div>
-              <p class="hero-sub" data-i18n="hero_sub">
-                Drop an a cappella recording or backing-vocal bus into Choirprint. Isolate up to 7 individual singers locally on your computer with sample-accurate breath residual and multi-track MIDI.
+              <p class="hero-sub">
+                Drop an a cappella recording or a backing-vocal bus into Choirprint. It splits up to 7 singers into their own WAV stems and MIDI tracks, on your computer.
               </p>
-            </div>
-
-            <div class="hero-index-meta mono">
-              <span class="hero-meta-k">Model</span>
-              <span class="hero-meta-v">CP-01 / v1.0</span>
-              <span class="hero-meta-k">Engine</span>
-              <span class="hero-meta-v">Local ONNX · 0 Network</span>
-              <span class="hero-meta-k">Output</span>
-              <span class="hero-meta-v">7 Voices + Residual + SMF1</span>
-              <span class="hero-meta-k">License</span>
-              <span class="hero-meta-v">$29 USD · Offline Key (2 Computers)</span>
+              <div class="hero-ctas">
+                <a href="#try" class="hero-btn hero-btn-primary mono">Try free for 15 minutes</a>
+                <a href="#pricing" class="hero-btn mono">Buy <s class="price-was-inline">$59</s> $29 launch price</a>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. Flush 0px Technical Instrument Demo -->
+    <!-- 2. The plugin's own editor on pre-analysed clips (site/app, built by tools/build_site_demo.sh) -->
     <section id="demo" class="demo-section">
       <div class="container">
+        <div class="demo-head">
+          <h2 class="section-title">This is the plugin's editor. Press Play.</h2>
+          <p class="section-desc">
+            Two vocal clips, analyzed by Choirprint ahead of time. Solo a voice, switch to Original to compare, drag the mixer, or export the MIDI. In your DAW you get the same screen for your own vocals.
+          </p>
+        </div>
+
         <div class="demo-controls-top">
-          <div class="preset-tabs" role="tablist" aria-label="Demo presets">
-            <button type="button" class="preset-tab is-active" data-preset="0" role="tab">
-              <span data-i18n="preset_1_label">Silent Night</span>
-              <span class="preset-badge mono" data-i18n="preset_1_badge">Choral TTBB</span>
+          <div class="preset-tabs" role="tablist" aria-label="Demo clips">
+            <button type="button" class="preset-tab is-active" data-preset="silent-night" role="tab" aria-selected="true">
+              <span>Silent Night</span>
+              <span class="preset-badge mono">Choir · 4 voices</span>
             </button>
-            <button type="button" class="preset-tab" data-preset="1" role="tab">
-              <span data-i18n="preset_2_label">Harmony</span>
-              <span class="preset-badge mono" data-i18n="preset_2_badge">Rock Chorus</span>
+            <button type="button" class="preset-tab" data-preset="not-dreaming" role="tab" aria-selected="false">
+              <span>I'm Not Dreaming</span>
+              <span class="preset-badge mono">Rock · 3 voices</span>
             </button>
           </div>
-
-          <div class="ab-compare-wrap">
-            <span class="ab-label mono" data-i18n="ab_label">Compare</span>
-            <div class="mode-segmented" role="group" aria-label="Audition mode">
-              <button type="button" id="modeOrigBtn" class="mode-btn mono" data-i18n="mode_orig">Full Mix (Original)</button>
-              <button type="button" id="modeSepBtn" class="mode-btn mono is-active" data-i18n="mode_sep">Isolated Voices</button>
-            </div>
-          </div>
+          <a id="editorOpenLink" class="demo-open-link mono" href="./app/?preset=silent-night" target="_blank" rel="noopener">Open in a new tab</a>
         </div>
 
-        <div class="studio-frame lg-surface">
-          <div class="studio-toolbar">
-            <div class="st-left">
-              <span id="stTrackTitle" class="st-track-title mono">Silent Night</span>
-              <span id="stTrackMeta" class="st-track-meta mono">Choral TTBB · 4 Voices + Residual · 96 BPM</span>
-            </div>
-
-            <div class="st-center">
-              <div class="layer-toggles" role="group" aria-label="Canvas layers">
-                <button type="button" id="layerSpecBtn" class="layer-btn mono is-active" data-i18n="layer_spec">Spectrogram</button>
-                <button type="button" id="layerPitchBtn" class="layer-btn mono is-active" data-i18n="layer_pitch">Pitch f0</button>
-                <button type="button" id="layerNotesBtn" class="layer-btn mono is-active" data-i18n="layer_notes">MIDI Notes</button>
-              </div>
-            </div>
-
-            <div class="st-right">
-              <span id="audioSourceBadge" class="audio-source-badge mono" data-i18n="source_real">Choirprint Engine Stems</span>
-            </div>
-          </div>
-
-          <div class="studio-workspace">
-            <aside class="studio-sidebar">
-              <div class="sidebar-head">
-                <span class="sidebar-label mono" data-i18n="sidebar_voices">VOICES</span>
-                <span id="sidebarVoiceCount" class="sidebar-count mono">4</span>
-              </div>
-
-              <div id="voiceList" class="voice-list"></div>
-
-              <div class="residual-wrap">
-                <div id="residualRow" class="voice-row" style="--v-hex:#7c8596;--v-rgb:124,133,150;">
-                  <div class="v-bar"></div>
-                  <div class="v-body">
-                    <div class="v-top">
-                      <div class="v-name-wrap">
-                        <span class="v-name mono" data-i18n="residual_name">Residual</span>
-                        <span class="v-range mono" data-i18n="residual_sub">Breath &amp; Air</span>
-                      </div>
-                    </div>
-                    <div class="v-controls">
-                      <button type="button" id="resSoloBtn" class="sm-btn mono" title="Solo residual">S</button>
-                      <button type="button" id="resMuteBtn" class="sm-btn mono" title="Mute residual">M</button>
-                      <input id="resGainSlider" class="mac-slider" type="range" min="0" max="1.4" step="0.02" value="0.9" aria-label="Residual gain" />
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </aside>
-
-            <div id="studioStage" class="studio-stage">
-              <canvas id="stageBase" class="stage-canvas"></canvas>
-              <canvas id="stageOverlay" class="stage-canvas stage-overlay"></canvas>
-
-              <div id="stageGuidePill" class="stage-guide-pill lg-glass mono" data-i18n="stage_guide">
-                Click [S] on Baritone, Tenor II, or Residual to isolate a single part
-              </div>
-              <div id="stagePitchPill" class="stage-pitch-pill lg-glass mono">96 BPM</div>
-
-              <div id="stageStartOverlay" class="stage-start-overlay">
-                <button type="button" id="startPlayBtn" class="start-play-btn lg-glass lg-surface mono">
-                  <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true">
-                    <path d="M4.2 2.5l9.3 5.5-9.3 5.5z"/>
-                  </svg>
-                  <span data-i18n="start_play_cta">Play 4-Part Separation Demo</span>
-                </button>
-                <span class="start-play-hint mono" data-i18n="start_play_hint">
-                  Solo individual voices or switch Full Mix / Isolated Voices while playing
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <div class="mobile-solo-bar">
-            <div id="mobileSoloGrid" class="mobile-solo-grid"></div>
-            <div class="mobile-os-note mono" data-i18n="mobile_os_note">
-              Note: Choirprint is a desktop plugin for macOS and Windows.
-            </div>
-          </div>
-
-          <div class="studio-dock">
-            <div class="dock-bar">
-              <div class="dock-left">
-                <button type="button" id="playBtn" class="play-btn mono">
-                  <svg id="playIcon" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true">
-                    <path d="M4.2 2.5l9.3 5.5-9.3 5.5z" fill="currentColor"/>
-                  </svg>
-                  <span id="playLabel" data-i18n="btn_play">Play</span>
-                </button>
-                <div class="time-readout mono">
-                  <span id="timeCur">0.00s</span>
-                  <span id="timeTotal" class="time-total">/ 15.00s</span>
-                </div>
-              </div>
-
-              <div class="dock-center">
-                <div class="tone-control">
-                  <span class="tone-label mono" data-i18n="tone_label">MIDI Tone</span>
-                  <input id="toneSlider" class="mac-slider" type="range" min="0" max="1" step="0.02" value="0" aria-label="MIDI synth tone level" />
-                  <span id="toneVal" class="tone-val mono">0%</span>
-                </div>
-              </div>
-
-              <div class="dock-right">
-                <button type="button" id="exportMidiBtn" class="midi-export-btn mono">
-                  <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M8 2.5v7.5"/>
-                    <path d="M4.8 7.2L8 10.4l3.2-3.2"/>
-                    <path d="M2.5 13h11"/>
-                  </svg>
-                  <span data-i18n="btn_export_midi">Export .mid</span>
-                </button>
-              </div>
-            </div>
-          </div>
+        <div id="editorFrame" class="editor-frame">
+          <iframe id="editorDemo" src="./app/?preset=silent-night" title="Choirprint editor demo" loading="lazy"></iframe>
         </div>
+        <p class="editor-small-note mono">The editor is laid out for a desktop screen. On a phone, open it in a new tab and turn the phone sideways.</p>
 
         <div class="demo-credit-row mono">
-          <span>
-            <strong data-i18n="credit_prefix">Demo source:</strong>
-            <span id="demoCreditText">Silent Night (Franz Xaver Gruber / Joseph Mohr, 1818) — US Army Chorus, Public Domain (PDM 1.0).</span>
-          </span>
-          <a id="demoCreditLink" href="https://commons.wikimedia.org/wiki/File:Silent_Night_(choral).ogg" target="_blank" rel="noopener noreferrer">Source &amp; License</a>
+          <span id="demoCreditText">Silent Night (Franz Xaver Gruber / Joseph Mohr, 1818), sung by the US Army Chorus. Public domain (PDM 1.0).</span>
+          <a id="demoCreditLink" href="https://commons.wikimedia.org/wiki/File:Silent_Night_(choral).ogg" target="_blank" rel="noopener noreferrer">Source</a>
         </div>
 
+        <ol class="demo-steps">
+          <li class="demo-step">
+            <span class="demo-step-num mono">1</span>
+            <h3>Capture or drop</h3>
+            <p>Press Transfer and play your vocal track in the DAW, or drop a WAV, AIFF, FLAC, MP3 or M4A file onto the window. Up to 5 minutes per clip.</p>
+          </li>
+          <li class="demo-step">
+            <span class="demo-step-num mono">2</span>
+            <h3>Fix where voices cross</h3>
+            <p>Paint a note into another voice, swap two voices across a selection, shift octaves, split or join notes. Only the range you changed is separated again.</p>
+          </li>
+          <li class="demo-step">
+            <span class="demo-step-num mono">3</span>
+            <h3>Drag out stems and MIDI</h3>
+            <p>One WAV per voice plus a Residual for breath and air. Added together they give back the original, sample for sample. The MIDI file has one track per voice.</p>
+          </li>
+        </ol>
+
         <div class="share-bar">
-          <span class="share-label mono" data-i18n="share_label">Share</span>
+          <span class="share-label mono">Share</span>
           <div class="share-actions">
             <a id="shareXBtn" class="share-btn mono" href="https://x.com/intent/tweet" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true">
                 <path d="M12.6 1.5h2.2l-4.8 5.5 5.6 7.5h-4.4l-3.4-4.5-3.9 4.5H1.7l5.1-5.9L1.4 1.5h4.5l3.1 4.1 3.6-4.1zm-.8 11.7h1.2L5.3 2.7H4l7.8 10.5z"/>
               </svg>
-              <span data-i18n="share_x">Post on X</span>
+              <span>Post on X</span>
             </a>
             <button type="button" id="shareCopyBtn" class="share-btn mono">
               <svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                 <rect x="5.5" y="5.5" width="8" height="8"/>
                 <path d="M10.5 5.5V2.5h-8v8h3"/>
               </svg>
-              <span data-i18n="share_copy">Copy Link</span>
+              <span>Copy Link</span>
             </button>
             <button type="button" id="shareNativeBtn" class="share-btn mono" hidden>
               <svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                 <path d="M8 10.5V2.5M4.8 5.5L8 2.3l3.2 3.2M2.5 9.5v4h11v-4"/>
               </svg>
-              <span data-i18n="share_native">Share...</span>
+              <span>Share...</span>
             </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. 01 / Inside Your DAW -->
-    <section id="workflow" class="section">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-kicker mono">01 / <span data-i18n="wf_kicker">Inside Your DAW</span></div>
-          <div>
-            <h2 class="section-title" data-i18n="wf_title">From a single harmony bus to editable per-voice tracks.</h2>
-            <p class="section-desc" data-i18n="wf_desc">
-              Built for arrangers, choir directors, and producers working with stacked vocals. Inspect pitch trajectories, fix voice crossings before bouncing, and drag stems straight onto your timeline.
-            </p>
-          </div>
-        </div>
-
-        <div class="daw-grid">
-          <div class="daw-diagram-frame lg-surface">
-            <div class="daw-diagram-head mono">
-              <span data-i18n="diag_head_left">Signal Flow · Local ONNX Engine</span>
-              <span>VST3 / AU / Standalone</span>
-            </div>
-
-            <div class="daw-diagram-body">
-              <div class="sig-input-card">
-                <div class="sig-card-label mono" data-i18n="diag_in_label">Input Track</div>
-                <div class="sig-card-title" data-i18n="diag_in_title">Vocal Harmony Bus</div>
-                <div class="sig-wave-box" aria-hidden="true">
-                  <svg viewBox="0 0 120 34" width="100%" height="34" fill="none">
-                    <path d="M2 17 L8 10 L14 25 L20 6 L26 28 L32 12 L38 23 L44 5 L50 29 L56 11 L62 24 L68 8 L74 26 L80 13 L86 22 L92 7 L98 27 L104 12 L110 21 L118 17" stroke="rgba(241,242,242,0.75)" stroke-width="1.3"/>
-                  </svg>
-                </div>
-                <div class="sig-input-sub mono" data-i18n="diag_in_sub">A cappella / Choir / Backing Vox (up to 5m)</div>
-              </div>
-
-              <div class="sig-connector" aria-hidden="true">
-                <svg viewBox="0 0 28 220" width="28" height="220" fill="none">
-                  <path d="M0 110 L14 110 L14 16 L28 16" stroke="rgba(255,94,126,0.6)" stroke-width="1.2"/>
-                  <path d="M0 110 L14 110 L14 52 L28 52" stroke="rgba(56,189,248,0.6)" stroke-width="1.2"/>
-                  <path d="M0 110 L14 110 L14 88 L28 88" stroke="rgba(52,211,153,0.6)" stroke-width="1.2"/>
-                  <path d="M0 110 L14 110 L14 124 L28 124" stroke="rgba(251,191,36,0.6)" stroke-width="1.2"/>
-                  <path d="M0 110 L14 110 L14 160 L28 160" stroke="rgba(148,163,184,0.45)" stroke-width="1.1" stroke-dasharray="2 2"/>
-                  <path d="M0 110 L14 110 L14 198 L28 198" stroke="rgba(167,139,250,0.6)" stroke-width="1.2"/>
-                </svg>
-              </div>
-
-              <div class="sig-outputs">
-                <div class="sig-lane" style="--lane-hex:#FF5E7E;">
-                  <span class="sig-lane-name mono">Voice 1</span>
-                  <div class="sig-lane-wave" aria-hidden="true">
-                    <svg viewBox="0 0 180 16" width="100%" height="16" fill="none">
-                      <path d="M2 8 Q18 2 34 8 T66 8 T98 7 T130 9 T162 8 L178 8" stroke="#FF5E7E" stroke-width="1.5"/>
-                    </svg>
-                  </div>
-                  <span class="sig-lane-tag mono">WAV · CH1</span>
-                </div>
-
-                <div class="sig-lane" style="--lane-hex:#38BDF8;">
-                  <span class="sig-lane-name mono">Voice 2</span>
-                  <div class="sig-lane-wave" aria-hidden="true">
-                    <svg viewBox="0 0 180 16" width="100%" height="16" fill="none">
-                      <path d="M2 9 Q22 14 42 7 T82 9 T122 6 T162 10 L178 8" stroke="#38BDF8" stroke-width="1.5"/>
-                    </svg>
-                  </div>
-                  <span class="sig-lane-tag mono">WAV · CH2</span>
-                </div>
-
-                <div class="sig-lane" style="--lane-hex:#34D399;">
-                  <span class="sig-lane-name mono">Voice 3</span>
-                  <div class="sig-lane-wave" aria-hidden="true">
-                    <svg viewBox="0 0 180 16" width="100%" height="16" fill="none">
-                      <path d="M2 8 Q26 4 50 10 T98 7 T146 10 L178 8" stroke="#34D399" stroke-width="1.5"/>
-                    </svg>
-                  </div>
-                  <span class="sig-lane-tag mono">WAV · CH3</span>
-                </div>
-
-                <div class="sig-lane" style="--lane-hex:#FBBF24;">
-                  <span class="sig-lane-name mono">Voice 4..7</span>
-                  <div class="sig-lane-wave" aria-hidden="true">
-                    <svg viewBox="0 0 180 16" width="100%" height="16" fill="none">
-                      <path d="M2 10 Q30 6 60 11 T118 8 T178 9" stroke="#FBBF24" stroke-width="1.5"/>
-                    </svg>
-                  </div>
-                  <span class="sig-lane-tag mono">WAV · 4–7</span>
-                </div>
-
-                <div class="sig-lane" style="--lane-hex:#7c8596;">
-                  <span class="sig-lane-name mono">Residual</span>
-                  <div class="sig-lane-wave" aria-hidden="true">
-                    <svg viewBox="0 0 180 16" width="100%" height="16" fill="none">
-                      <path d="M2 8 L14 6 L22 10 L34 7 L48 9 L64 6 L78 10 L96 7 L114 9 L136 6 L154 10 L178 8" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="2 2"/>
-                    </svg>
-                  </div>
-                  <span class="sig-lane-tag mono">BREATH</span>
-                </div>
-
-                <div class="sig-lane" style="--lane-hex:#A78BFA;">
-                  <span class="sig-lane-name mono">MIDI</span>
-                  <div class="sig-lane-wave" aria-hidden="true">
-                    <svg viewBox="0 0 180 16" width="100%" height="16" fill="none">
-                      <rect x="4" y="2" width="34" height="3" fill="#FF5E7E"/>
-                      <rect x="44" y="2" width="48" height="3" fill="#FF5E7E"/>
-                      <rect x="102" y="2" width="66" height="3" fill="#FF5E7E"/>
-                      <rect x="10" y="7" width="44" height="3" fill="#38BDF8"/>
-                      <rect x="64" y="7" width="54" height="3" fill="#38BDF8"/>
-                      <rect x="126" y="7" width="46" height="3" fill="#38BDF8"/>
-                      <rect x="4" y="12" width="56" height="3" fill="#34D399"/>
-                      <rect x="70" y="12" width="96" height="3" fill="#FBBF24"/>
-                    </svg>
-                  </div>
-                  <span class="sig-lane-tag mono">SMF 1</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="daw-diagram-foot mono">
-              <span data-i18n="diag_foot_left">Drag directly onto DAW timeline</span>
-              <span class="daw-diagram-eq" data-i18n="diag_foot_right">Sum(Voices + Residual) = Exact Original (0 dB)</span>
-            </div>
-          </div>
-
-          <div class="daw-steps">
-            <div class="daw-step">
-              <span class="daw-step-num mono">STEP 01</span>
-              <h3 data-i18n="wf_1_title">Capture or Drop</h3>
-              <p data-i18n="wf_1_desc">
-                Arm Transfer and play your vocal track inside the DAW, or drop a WAV, AIFF, FLAC, MP3, or M4A file directly onto the window (up to 5 minutes per clip).
-              </p>
-            </div>
-
-            <div class="daw-step">
-              <span class="daw-step-num mono">STEP 02</span>
-              <h3 data-i18n="wf_2_title">Fix Voice Crossings Before Export</h3>
-              <p data-i18n="wf_2_desc">
-                Inspect spectrogram, f0 pitch contours, and MIDI notes together. Solo individual voices, paint assignments, swap two crossed voices across a selection, shift octaves (8va+/8va-), split or join notes, and re-separate only the visible range.
-              </p>
-            </div>
-
-            <div class="daw-step">
-              <span class="daw-step-num mono">STEP 03</span>
-              <h3 data-i18n="wf_3_title">Sample-Accurate WAV + Multi-Track MIDI</h3>
-              <p data-i18n="wf_3_desc">
-                All separated voice stems plus the Breath &amp; Air Residual sum sample-accurately back to the original audio at 0 dB — pull a single harmony part down by 3 dB or EQ it without phase smearing. Drag individual WAVs or SMF Format 1 MIDI straight onto your timeline.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. 02 / Boundaries & Technical Specifications -->
+    <!-- 3. Boundaries and specs -->
     <section id="specs" class="section">
       <div class="container">
         <div class="section-header">
-          <div class="section-kicker mono">02 / <span data-i18n="spec_kicker">Boundaries &amp; Specs</span></div>
           <div>
-            <h2 class="section-title" data-i18n="spec_title">What Choirprint does — and what it doesn't.</h2>
-            <p class="section-desc" data-i18n="spec_desc">
+            <h2 class="section-title">What Choirprint does — and what it doesn't.</h2>
+            <p class="section-desc">
               Choirprint focuses strictly on multi-singer voice separation, not full-mix stem splitting. Please confirm your source material and system before purchasing.
             </p>
           </div>
@@ -506,57 +243,65 @@
 
         <div class="boundaries-grid">
           <div class="boundary-box">
-            <div class="boundary-head is-yes mono" data-i18n="bnd_yes_head">Designed For</div>
+            <div class="boundary-head is-yes mono">Designed For</div>
             <ul class="boundary-list">
-              <li data-i18n="bnd_yes_1">A cappella choirs and vocal ensembles (SATB, TTBB, SSAA, 2–7 voices)</li>
-              <li data-i18n="bnd_yes_2">Isolated backing-vocal stems and stacked harmony buses in your DAW</li>
-              <li data-i18n="bnd_yes_3">Dry to moderate room reverb recordings where individual pitches are audible</li>
-              <li data-i18n="bnd_yes_4">Vocal transcription, rehearsal part prep, and per-voice level or EQ balancing</li>
+              <li>A cappella choirs and vocal ensembles (SATB, TTBB, SSAA, 2–7 voices)</li>
+              <li>Isolated backing-vocal stems and stacked harmony buses in your DAW</li>
+              <li>Dry to moderate room reverb recordings where individual pitches are audible</li>
+              <li>Vocal transcription, rehearsal part prep, and per-voice level or EQ balancing</li>
             </ul>
           </div>
 
           <div class="boundary-box is-not">
-            <div class="boundary-head is-no mono" data-i18n="bnd_no_head">Not Designed For</div>
+            <div class="boundary-head is-no mono">Not Designed For</div>
             <ul class="boundary-list">
-              <li data-i18n="bnd_no_1">Full mixes containing drums, guitars, piano, or synth accompaniment (no instrumental separation)</li>
-              <li data-i18n="bnd_no_2">Dense clusters exceeding 7 simultaneous voices</li>
-              <li data-i18n="bnd_no_3">Heavily distorted screams, vocoders, or extreme pitch-shifted effects</li>
-              <li data-i18n="bnd_no_4">Phones, tablets, or Linux (desktop macOS and Windows only)</li>
+              <li>Full mixes containing drums, guitars, piano, or synth accompaniment (no instrumental separation)</li>
+              <li>Dense clusters exceeding 7 simultaneous voices</li>
+              <li>Heavily distorted screams, vocoders, or extreme pitch-shifted effects</li>
+              <li>Phones, tablets, or Linux. On iPhone or iPad, see Music Blueprint below.</li>
             </ul>
           </div>
         </div>
 
+        <div class="mobile-alt">
+          <p>
+            <strong>On iPhone or iPad?</strong>
+            Music Blueprint is our free app for iOS. Its Premium unlock separates voices on the device too, lets you edit the notes on a piano roll, and turns each part into a vertical video.
+          </p>
+          <a class="mobile-alt-link mono" href="https://apps.apple.com/jp/app/music-blueprint/id6804185025" target="_blank" rel="noopener noreferrer">Music Blueprint on the App Store</a>
+        </div>
+
         <div class="specs-table-wrap">
-          <div class="specs-table-head mono" data-i18n="sys_head">System Requirements &amp; Technical Specifications</div>
+          <div class="specs-table-head mono">System Requirements &amp; Technical Specifications</div>
           <table class="specs-table">
             <tbody>
               <tr>
-                <th class="mono" data-i18n="sys_os_k">Operating System</th>
-                <td class="mono" data-i18n="sys_os_v">macOS 14.0 Sonoma or later (Apple Silicon or Intel) · Windows 10 / 11 (64-bit)</td>
+                <th class="mono">Operating System</th>
+                <td class="mono">macOS 14.0 Sonoma or later (Apple Silicon or Intel) · Windows 10 / 11 (64-bit)</td>
               </tr>
               <tr>
-                <th class="mono" data-i18n="sys_fmt_k">Plugin Formats</th>
-                <td class="mono" data-i18n="sys_fmt_v">VST3 · Audio Unit (AU, macOS only) · Standalone app</td>
+                <th class="mono">Plugin Formats</th>
+                <td class="mono">VST3 · Audio Unit (AU, macOS only) · Standalone app</td>
               </tr>
               <tr>
-                <th class="mono" data-i18n="sys_daw_k">Tested DAWs</th>
-                <td class="mono" data-i18n="sys_daw_v">Logic Pro · Ableton Live · Cubase · Reaper · Studio One</td>
+                <th class="mono">Tested DAWs</th>
+                <td class="mono">Logic Pro · Ableton Live · Cubase · Reaper · Studio One</td>
               </tr>
               <tr>
-                <th class="mono" data-i18n="sys_in_k">Audio Input</th>
-                <td class="mono" data-i18n="sys_in_v">Vocals-only tracks · WAV, AIFF, FLAC, MP3, M4A · up to 5 minutes per clip</td>
+                <th class="mono">Audio Input</th>
+                <td class="mono">Vocals-only tracks · WAV, AIFF, FLAC, MP3, M4A · up to 5 minutes per clip</td>
               </tr>
               <tr>
-                <th class="mono" data-i18n="sys_out_k">Output</th>
-                <td class="mono" data-i18n="sys_out_v">Up to 7 per-voice WAV stems + sample-accurate Residual WAV + multi-track SMF Format 1 MIDI</td>
+                <th class="mono">Output</th>
+                <td class="mono">Up to 7 per-voice WAV stems + sample-accurate Residual WAV + multi-track SMF Format 1 MIDI</td>
               </tr>
               <tr>
-                <th class="mono" data-i18n="sys_eng_k">Processing &amp; Network</th>
-                <td class="mono" data-i18n="sys_eng_v">Bundled ONNX Runtime · 100% local on-device · Zero network requests or telemetry</td>
+                <th class="mono">Processing &amp; Network</th>
+                <td class="mono">Bundled ONNX Runtime · 100% local on-device · Zero network requests or telemetry</td>
               </tr>
               <tr>
-                <th class="mono" data-i18n="sys_lic_k">Licensing</th>
-                <td class="mono" data-i18n="sys_lic_v">Offline signed license key (AA1-) · Up to 2 personal computers at a time · No iLok, no background daemon</td>
+                <th class="mono">Licensing</th>
+                <td class="mono">Offline signed license key (AA1-) · Up to 2 personal computers at a time · No iLok, no background daemon</td>
               </tr>
             </tbody>
           </table>
@@ -564,103 +309,87 @@
       </div>
     </section>
 
-    <!-- 5. 03 / Direct Purchase ($29) -->
+    <!-- 4. Trial and purchase -->
     <section id="pricing" class="section">
       <div class="container">
         <div class="section-header">
-          <div class="section-kicker mono">03 / <span data-i18n="price_kicker">Direct Purchase</span></div>
           <div>
-            <h2 class="section-title" data-i18n="price_title">Perpetual license. $29, direct from the developer.</h2>
-            <p class="section-desc" data-i18n="price_desc">
-              No subscriptions, no iLok, no background daemons, and no internet connection required after download.
+            <h2 class="section-title">Launch price $29. Regular price $59.</h2>
+            <p class="section-desc">
+              Pay once and keep it. No subscription, no iLok, no account, and no internet connection needed once it is installed.
             </p>
           </div>
         </div>
 
-        <div class="pricing-card lg-surface">
-          <div class="pricing-top">
-            <div>
-              <div class="pricing-name" data-i18n="price_name">Choirprint v1 — Perpetual License</div>
-              <div class="pricing-sub mono" data-i18n="price_sub">VST3 · AU · Standalone · macOS 14+ · Windows 10/11 x64</div>
+        <div class="pricing-grid">
+          <div id="try" class="trial-card lg-surface">
+            <div class="pricing-name">Try it free for 15 minutes</div>
+            <p class="trial-desc">
+              The installer is the full plugin. Every feature works, export included, for 15 minutes of use. The timer starts when you first load audio and pauses whenever Choirprint is closed. Enter a license key later to unlock the same install.
+            </p>
+            <div class="trial-actions">
+              <a class="btn-trial mono" href="#try" data-placeholder="true">Download for macOS (opening soon)</a>
+              <a class="btn-trial mono" href="#try" data-placeholder="true">Download for Windows (opening soon)</a>
             </div>
-            <div>
-              <div class="price-amount mono">$29</div>
-              <div class="price-term mono" data-i18n="price_term">USD · One-time purchase</div>
-            </div>
+            <div class="trial-req mono">macOS 14+ (Apple Silicon / Intel) · Windows 10 / 11 (64-bit)</div>
           </div>
 
-          <ul class="pricing-features">
-            <li>
-              <svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3.2 8.4l3 3 6.6-6.8"/></svg>
-              <span data-i18n="price_f1">VST3, AU, and Standalone app included</span>
-            </li>
-            <li>
-              <svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3.2 8.4l3 3 6.6-6.8"/></svg>
-              <span data-i18n="price_f2">Up to 7 voices + sample-accurate Residual WAV</span>
-            </li>
-            <li>
-              <svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3.2 8.4l3 3 6.6-6.8"/></svg>
-              <span data-i18n="price_f3">Multi-track SMF Format 1 MIDI export</span>
-            </li>
-            <li>
-              <svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3.2 8.4l3 3 6.6-6.8"/></svg>
-              <span data-i18n="price_f4">Offline signed license key for up to 2 of your own computers at a time</span>
-            </li>
-            <li>
-              <svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3.2 8.4l3 3 6.6-6.8"/></svg>
-              <span data-i18n="price_f5">Zero cloud upload, telemetry, or background manager</span>
-            </li>
-            <li>
-              <svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3.2 8.4l3 3 6.6-6.8"/></svg>
-              <span data-i18n="price_f6">All v1.x updates included at no extra cost</span>
-            </li>
-          </ul>
+          <div class="pricing-card lg-surface">
+            <div class="pricing-top">
+              <div>
+                <div class="pricing-name">Choirprint v1 license</div>
+                <div class="pricing-sub mono">VST3 · AU · Standalone · macOS 14+ · Windows 10/11 x64</div>
+              </div>
+              <div class="price-block">
+                <span class="launch-badge mono">Launch price</span>
+                <div class="price-line">
+                  <s class="price-was mono">$59</s>
+                  <span class="price-amount mono">$29</span>
+                </div>
+                <div class="price-term mono">USD · one-time</div>
+              </div>
+            </div>
 
-          <div class="prepurchase-check mono" data-i18n="price_precheck">
-            Before purchasing: Requires macOS 14.0+ (Apple Silicon or Intel) or Windows 10/11 (64-bit), and vocals-only input (no instrumental separation).
-          </div>
+            <ul class="pricing-features">
+              <li><svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3.2 8.4l3 3 6.6-6.8"/></svg><span>VST3, AU and the Standalone app</span></li>
+              <li><svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3.2 8.4l3 3 6.6-6.8"/></svg><span>Up to 7 voices plus a Residual WAV</span></li>
+              <li><svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3.2 8.4l3 3 6.6-6.8"/></svg><span>Multi-track MIDI export</span></li>
+              <li><svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3.2 8.4l3 3 6.6-6.8"/></svg><span>Offline key for 2 of your own computers</span></li>
+              <li><svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3.2 8.4l3 3 6.6-6.8"/></svg><span>No upload, telemetry or background service</span></li>
+              <li><svg class="check-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3.2 8.4l3 3 6.6-6.8"/></svg><span>All v1.x updates included</span></li>
+            </ul>
 
-          <a id="purchaseBtn" href="#checkout-placeholder" class="btn-buy-full mono" data-placeholder="true">
-            <span data-i18n="price_cta">Purchase Choirprint — $29 (via Stripe)</span>
-          </a>
+            <a id="purchaseBtn" href="#pricing" class="btn-buy-full mono" data-placeholder="true">Buy Choirprint — $29 (opening soon)</a>
 
-          <div class="pricing-honest-notes">
-            <p data-i18n="price_trial_note">
-              Try it in your own DAW first: the installer runs as a full-featured 15-minute demo (the timer starts when you first load audio and pauses whenever Choirprint is closed). Enter your license key at any time to unlock it — the same build, nothing to reinstall.
-            </p>
-            <p>
-              <span data-i18n="trial_dl_prefix">Download the installer (trial included):</span>
-              <a href="https://choirprint-license.ormant-orge.workers.dev/download/latest/macos" data-i18n="trial_dl_mac">macOS 14+ (Apple Silicon / Intel)</a>
-              ·
-              <a href="https://choirprint-license.ormant-orge.workers.dev/download/latest/windows" data-i18n="trial_dl_win">Windows 10 / 11 (64-bit)</a>
-            </p>
-            <p>
-              <span data-i18n="price_refund_summary">Because an offline license key is issued immediately, general refunds are not offered; however, if a reproducible technical defect prevents Choirprint from running on a supported computer, contact support within 14 days for a full refund.</span>
-              <a href="./refund.html" data-i18n="price_refund_link">Read Refund Policy</a>
-            </p>
+            <div class="pricing-honest-notes">
+              <p>Choirprint works on vocals only (no instrument separation). Please try the 15-minute version on your own recordings first.</p>
+              <p>
+                Because the key is issued at once and works offline, general refunds are not offered. If a reproducible defect stops Choirprint from running on a supported computer, contact support within 14 days for a full refund.
+                <a href="./refund.html">Refund policy</a>
+              </p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 6. 04 / FAQ & Maker Note -->
+    <!-- 5. FAQ and maker note -->
     <section id="faq" class="section">
       <div class="container">
         <div class="section-header">
-          <div class="section-kicker mono">04 / <span data-i18n="faq_kicker">FAQ</span></div>
           <div>
-            <h2 class="section-title" data-i18n="faq_title">Frequently asked questions</h2>
+            <h2 class="section-title">Frequently asked questions</h2>
           </div>
         </div>
 
         <div class="faq-list">
           <div class="faq-item is-open">
             <button type="button" class="faq-trigger">
-              <span data-i18n="faq_1_q">Does Choirprint separate vocals from drums, guitars, or full mixes?</span>
+              <span>Does Choirprint separate vocals from drums, guitars, or full mixes?</span>
               <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6l4 4 4-4"/></svg>
             </button>
             <div class="faq-body"><div class="faq-inner">
-              <p data-i18n="faq_1_a">
+              <p>
                 No. Choirprint is purpose-built for vocals-only audio: a cappella choirs, vocal ensembles, and backing-vocal or harmony stems you already have in your DAW. Focusing purely on polyphonic vocals yields cleaner voice tracking and keeps the plugin lightweight.
               </p>
             </div></div>
@@ -668,11 +397,11 @@
 
           <div class="faq-item">
             <button type="button" class="faq-trigger">
-              <span data-i18n="faq_2_q">What does sample-accurate Residual reconstruction mean in practice?</span>
+              <span>What does sample-accurate Residual reconstruction mean in practice?</span>
               <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6l4 4 4-4"/></svg>
             </button>
             <div class="faq-body"><div class="faq-inner">
-              <p data-i18n="faq_2_a">
+              <p>
                 Choirprint computes the Residual stem directly as the exact difference between the input audio and the sum of all separated voice stems. Summing all voice stems plus Residual at 0 dB reconstructs the original recording sample-for-sample, so trimming a single harmony part by -3 dB or applying EQ will not introduce phase hollowness.
               </p>
             </div></div>
@@ -680,23 +409,23 @@
 
           <div class="faq-item">
             <button type="button" class="faq-trigger">
-              <span data-i18n="faq_3_q">How does the offline license key work, and how many computers can I install it on?</span>
+              <span>How does the offline license key work, and how many computers can I install it on?</span>
               <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6l4 4 4-4"/></svg>
             </button>
             <div class="faq-body"><div class="faq-inner">
-              <p data-i18n="faq_3_a">
-                Immediately after checkout, Stripe emails your download link and an offline signed license key (AA1-...). Paste or load it once inside Choirprint — no internet connection, account login, iLok, or background daemon is ever required. One personal license covers up to 2 of your own computers at a time (for example, your studio desktop and laptop). When you replace a computer, remove Choirprint from the old one. Sharing keys with other people is prohibited.
+              <p>
+                Right after checkout you land on a page with your license key (AA1-...) and the installer downloads. Copy the key or save it as a file, then paste it into Choirprint once. No internet connection, account, iLok, or background service is needed after that. One license covers up to 2 of your own computers at a time, such as a studio desktop and a laptop. When you replace a computer, remove Choirprint from the old one. Do not share your key with other people.
               </p>
             </div></div>
           </div>
 
           <div class="faq-item">
             <button type="button" class="faq-trigger">
-              <span data-i18n="faq_4_q">Is there a free trial, and what is the refund policy?</span>
+              <span>Is there a free trial, and what is the refund policy?</span>
               <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6l4 4 4-4"/></svg>
             </button>
             <div class="faq-body"><div class="faq-inner">
-              <p data-i18n="faq_4_a">
+              <p>
                 Yes. The same installer runs as a full-featured 15-minute demo: every feature, including WAV and MIDI export, with the timer starting when you first load audio and pausing whenever Choirprint is closed. Check it on your own vocals and DAW before you buy. Because offline keys cannot be revoked remotely, general refunds are not offered; however, if a reproducible technical defect prevents normal use on a supported computer, contact support within 14 days for a full refund.
               </p>
             </div></div>
@@ -704,11 +433,11 @@
 
           <div class="faq-item">
             <button type="button" class="faq-trigger">
-              <span data-i18n="faq_5_q">Which computers does Choirprint run on?</span>
+              <span>Which computers does Choirprint run on?</span>
               <svg class="faq-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6l4 4 4-4"/></svg>
             </button>
             <div class="faq-body"><div class="faq-inner">
-              <p data-i18n="faq_5_a">
+              <p>
                 Choirprint v1 runs on macOS 14.0 or later (Apple Silicon and Intel Macs, one Universal installer) and on Windows 10 or 11 (64-bit). On macOS it installs VST3, Audio Unit, and a Standalone app; on Windows, VST3 and a Standalone app.
               </p>
             </div></div>
@@ -716,12 +445,12 @@
         </div>
 
         <div class="maker-note">
-          <div class="maker-note-title mono" data-i18n="maker_kicker">Made by Altview Audio</div>
-          <p data-i18n="maker_desc">
+          <div class="maker-note-title mono">Made by Altview Audio</div>
+          <p>
             Choirprint is independently developed and maintained by Altview Audio in Japan. Built for working musicians, arrangers, and engineers who want fast, private tools that stay out of the way.
           </p>
           <p style="margin-top:6px;">
-            <span data-i18n="maker_contact_prefix">Support &amp; inquiries:</span>
+            <span>Support &amp; inquiries:</span>
             <a href="mailto:support@dim7.jp" class="mono">support@dim7.jp</a>
           </p>
         </div>
@@ -732,11 +461,11 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-row mono">
-        <div>&copy; 2026 <span data-i18n="footer_copy">Altview Audio. All rights reserved.</span></div>
+        <div>&copy; 2026 <span>Altview Audio. All rights reserved.</span></div>
         <div class="footer-links">
-          <a href="./terms.html" data-i18n="footer_terms">Terms</a>
-          <a href="./privacy.html" data-i18n="footer_privacy">Privacy</a>
-          <a href="./refund.html" data-i18n="footer_refund">Refund Policy</a>
+          <a href="./terms.html">Terms</a>
+          <a href="./privacy.html">Privacy</a>
+          <a href="./refund.html">Refund Policy</a>
         </div>
       </div>
     </div>
@@ -744,6 +473,6 @@
 
   <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./js/main.js?v=20261213"></script>
+  <script type="module" src="./js/main.js?v=20261217"></script>
 </body>
 </html>

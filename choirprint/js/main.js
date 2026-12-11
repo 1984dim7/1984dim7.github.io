@@ -1,25 +1,66 @@
-import { applyStrings } from './i18n.js?v=20261215';
+import { applyStrings } from './i18n.js?v=20261217';
 import { initGlassEffects, showToast } from './glass-fx.js?v=20261211';
-import { ChoirprintDemo } from './demo-engine.js?v=20261210';
-import { HeroAnagram } from './hero-anagram.js?v=20261215';
+import { HeroAnagram } from './hero-anagram.js?v=20261216';
 
 const currentDict = applyStrings();
 
 initGlassEffects();
 new HeroAnagram();
-const demo = new ChoirprintDemo(() => currentDict);
 
-const heroPlayBtn = document.getElementById('heroPlayBtn');
-if (heroPlayBtn) {
-  heroPlayBtn.addEventListener('click', () => {
-    const demoEl = document.getElementById('demo');
-    if (demoEl) {
-      demoEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-    demo.startFromHero();
+// ---- Editor demo: the plugin's own editor (site/app) in an iframe ----------------------------
+// The editor is laid out for a plugin window, so it is drawn at a fixed size and scaled to fit.
+const EDITOR_W = 1120;
+const EDITOR_H = 680;
+const CREDITS = {
+  'silent-night': {
+    text: 'Silent Night (Franz Xaver Gruber / Joseph Mohr, 1818), sung by the US Army Chorus. Public domain (PDM 1.0).',
+    link: 'https://commons.wikimedia.org/wiki/File:Silent_Night_(choral).ogg',
+  },
+  'not-dreaming': {
+    text: '"I\'m Not Dreaming" by Josh Woodward, CC BY 3.0, via Free Music Archive. Changes: a 20-second excerpt, the instrumental subtracted to leave the vocals, then analyzed by Choirprint.',
+    link: 'https://freemusicarchive.org/music/Josh_Woodward/Breadcrumbs/JoshWoodward-Breadcrumbs-11-ImNotDreaming/',
+  },
+};
+
+const editorFrame = document.getElementById('editorFrame');
+const editorDemo = document.getElementById('editorDemo');
+
+function fitEditor() {
+  if (!editorFrame || !editorDemo) return;
+  const scale = Math.min(1, editorFrame.clientWidth / EDITOR_W);
+  editorDemo.style.width = `${EDITOR_W}px`;
+  editorDemo.style.height = `${EDITOR_H}px`;
+  editorDemo.style.transform = `scale(${scale})`;
+  editorFrame.style.height = `${Math.round(EDITOR_H * scale)}px`;
+}
+
+if (editorFrame && editorDemo) {
+  fitEditor();
+  if (typeof ResizeObserver === 'function') new ResizeObserver(fitEditor).observe(editorFrame);
+  else window.addEventListener('resize', fitEditor);
+
+  document.querySelectorAll('.preset-tab[data-preset]').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const id = tab.dataset.preset;
+      if (!CREDITS[id] || tab.classList.contains('is-active')) return;
+      document.querySelectorAll('.preset-tab[data-preset]').forEach((t) => {
+        const on = t === tab;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', String(on));
+      });
+      const url = `./app/?preset=${id}`;
+      editorDemo.src = url;
+      const open = document.getElementById('editorOpenLink');
+      if (open) open.href = url;
+      const credit = document.getElementById('demoCreditText');
+      const link = document.getElementById('demoCreditLink');
+      if (credit) credit.textContent = CREDITS[id].text;
+      if (link) link.href = CREDITS[id].link;
+    });
   });
 }
 
+// ---- Share ---------------------------------------------------------------------------------
 function getShareUrl() {
   const canonical = document.querySelector('link[rel="canonical"]');
   const { protocol, hostname, origin, pathname } = window.location;
@@ -29,15 +70,10 @@ function getShareUrl() {
   return (canonical && canonical.href) || window.location.href;
 }
 
-function syncShareLinks() {
-  const shareXBtn = document.getElementById('shareXBtn');
-  if (!shareXBtn) return;
-  const text = currentDict.share_text || document.title;
-  const url = getShareUrl();
-  shareXBtn.href = `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+const shareXBtn = document.getElementById('shareXBtn');
+if (shareXBtn) {
+  shareXBtn.href = `https://x.com/intent/tweet?text=${encodeURIComponent(currentDict.share_text)}&url=${encodeURIComponent(getShareUrl())}`;
 }
-
-syncShareLinks();
 
 const shareCopyBtn = document.getElementById('shareCopyBtn');
 if (shareCopyBtn) {
@@ -45,7 +81,6 @@ if (shareCopyBtn) {
     const url = getShareUrl();
     try {
       await navigator.clipboard.writeText(url);
-      showToast(currentDict.toast_copied);
     } catch (_) {
       const ta = document.createElement('textarea');
       ta.value = url;
@@ -55,8 +90,8 @@ if (shareCopyBtn) {
       ta.select();
       document.execCommand('copy');
       ta.remove();
-      showToast(currentDict.toast_copied);
     }
+    showToast(currentDict.toast_copied);
   });
 }
 
@@ -65,21 +100,15 @@ if (shareNativeBtn && typeof navigator.share === 'function') {
   shareNativeBtn.hidden = false;
   shareNativeBtn.addEventListener('click', async () => {
     try {
-      await navigator.share({
-        title: 'Altview Audio Choirprint',
-        text: currentDict.share_text || document.title,
-        url: getShareUrl(),
-      });
+      await navigator.share({ title: 'Choirprint', text: currentDict.share_text, url: getShareUrl() });
     } catch (_) {}
   });
 }
 
-const purchaseBtn = document.getElementById('purchaseBtn');
-if (purchaseBtn) {
-  purchaseBtn.addEventListener('click', (e) => {
-    if (purchaseBtn.dataset.placeholder === 'true') {
-      e.preventDefault();
-      showToast(currentDict.toast_purchase);
-    }
+// Checkout and downloads stay closed until the license Worker is live (see license-worker/).
+document.querySelectorAll('a[data-placeholder="true"]').forEach((link) => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    showToast(currentDict.toast_purchase);
   });
-}
+});
