@@ -34,10 +34,24 @@ function fitEditor() {
   editorFrame.style.height = `${Math.round(EDITOR_H * scale)}px`;
 }
 
+const DEMO_VERSION = '20261212b';
+let backingEnabled = true;
+
 if (editorFrame && editorDemo) {
   fitEditor();
   if (typeof ResizeObserver === 'function') new ResizeObserver(fitEditor).observe(editorFrame);
   else window.addEventListener('resize', fitEditor);
+
+  const backingBtn = document.getElementById('backingToggleBtn');
+  if (backingBtn) {
+    backingBtn.addEventListener('click', () => {
+      backingEnabled = !backingEnabled;
+      backingBtn.textContent = backingEnabled ? 'Backing: ON' : 'Backing: OFF';
+      backingBtn.classList.toggle('is-on', backingEnabled);
+      backingBtn.setAttribute('aria-pressed', String(backingEnabled));
+      editorDemo.contentWindow?.postMessage({ type: 'set-backing', enabled: backingEnabled }, '*');
+    });
+  }
 
   document.querySelectorAll('.preset-tab[data-preset]').forEach((tab) => {
     tab.addEventListener('click', () => {
@@ -48,10 +62,13 @@ if (editorFrame && editorDemo) {
         t.classList.toggle('is-active', on);
         t.setAttribute('aria-selected', String(on));
       });
-      const url = `./app/?preset=${id}`;
+      const url = id === 'not-dreaming'
+        ? `./app/?preset=${id}&backing=${backingEnabled ? '1' : '0'}&v=${DEMO_VERSION}`
+        : `./app/?preset=${id}&v=${DEMO_VERSION}`;
       editorDemo.src = url;
-      const open = document.getElementById('editorOpenLink');
-      if (open) open.href = url;
+      if (backingBtn) {
+        backingBtn.hidden = id !== 'not-dreaming';
+      }
       const credit = document.getElementById('demoCreditText');
       const link = document.getElementById('demoCreditLink');
       if (credit) credit.textContent = CREDITS[id].text;

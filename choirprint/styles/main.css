@@ -419,12 +419,15 @@ button, input { font-family: inherit; }
 
 /* Editor demo */
 .demo-head { max-width: 700px; margin-bottom: 28px; }
-.demo-open-link {
-  display: inline-flex; align-items: center; padding: 0 16px;
-  font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
-  color: var(--ink-sub); border-left: 1px solid var(--rule);
+.demo-backing-btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 0 16px;
+  border: 0; border-left: 1px solid var(--rule); background: transparent;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--ink-dim); cursor: pointer;
 }
-.demo-open-link:hover { color: var(--ink); }
+.demo-backing-btn:hover { color: var(--ink); background: rgba(255, 255, 255, 0.03); }
+.demo-backing-btn.is-on { color: var(--ink); background: rgba(255, 255, 255, 0.06); }
+.demo-backing-btn[hidden] { display: none; }
 .editor-frame { border: 1px solid var(--rule); background: #0b0d11; overflow: hidden; height: 680px; }
 .editor-frame iframe { display: block; border: 0; width: 1120px; height: 680px; transform-origin: 0 0; background: #0b0d11; }
 .editor-small-note { display: none; margin-top: 10px; font-size: 11.5px; color: var(--ink-dim); }
@@ -446,9 +449,10 @@ button, input { font-family: inherit; }
 .mobile-alt-link {
   height: 36px; padding: 0 16px; border: 1px solid var(--rule-strong); color: var(--ink);
   font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-  display: inline-flex; align-items: center; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
 }
 .mobile-alt-link:hover { border-color: var(--ink); }
+.ext-icon { width: 12px; height: 12px; flex-shrink: 0; }
 
 /* Sections — Printed Hardware Spec Sheet Rhythm */
 .section { padding: 84px 0; border-top: 1px solid var(--rule); }

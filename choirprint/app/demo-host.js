@@ -13,10 +13,11 @@
 (function () {
   'use strict';
 
+  const ASSET_V = '20261212b';
   const PRESETS = {
-    'silent-night': { dir: 'demo/silent-night', voiceNames: ['Tenor I', 'Tenor II', 'Baritone', 'Bass'] },
+    'silent-night': { dir: 'demo/silent-night', voiceNames: ['Tenor I', 'Tenor II', 'Baritone', 'Bass'], hasBacking: false },
     // Lanes here cross in register, so the editor's default names (Voice 1..2) fit better.
-    'not-dreaming': { dir: 'demo/not-dreaming', voiceNames: [] },
+    'not-dreaming': { dir: 'demo/not-dreaming', voiceNames: [], hasBacking: true },
   };
   const params = new URLSearchParams(location.search);
   const presetId = PRESETS[params.get('preset')] ? params.get('preset') : 'silent-night';
@@ -39,6 +40,7 @@
     playhead: 0,
     loop: null, // [start, end]
     monitorOriginal: false,
+    backingEnabled: Boolean(preset.hasBacking && params.get('backing') !== '0'),
     voiceMix: Array.from({ length: 7 }, () => ({ gain: 1, pan: 0, mute: false, solo: false })),
     residualMix: { gain: 1, mute: false, solo: false },
     notice: null,
@@ -53,7 +55,7 @@
   const NEEDS_PLUGIN = 'Editing, re-analysis and stem export run in the plugin. Try the full version free for 15 minutes.';
 
   // ---- data ----------------------------------------------------------------------------------
-  const dataReady = fetch(`${preset.dir}/session.json`).then((r) => r.json()).then((s) => {
+  const dataReady = fetch(`${preset.dir}/session.json?v=${ASSET_V}`).then((r) => r.json()).then((s) => {
     session = s;
     return s;
   });
@@ -61,14 +63,14 @@
   const realFetch = window.fetch.bind(window);
   window.fetch = (input, init) => {
     const url = typeof input === 'string' ? input : input.url;
-    if (url.startsWith('api/spectrogram.bin')) return realFetch(`${preset.dir}/spectrogram.bin`, init);
-    if (url.startsWith('api/lanes.bin')) return realFetch(`${preset.dir}/lanes.bin`, init);
+    if (url.startsWith('api/spectrogram.bin')) return realFetch(`${preset.dir}/spectrogram.bin?v=${ASSET_V}`, init);
+    if (url.startsWith('api/lanes.bin')) return realFetch(`${preset.dir}/lanes.bin?v=${ASSET_V}`, init);
     return realFetch(input, init);
   };
 
   // ---- audio ---------------------------------------------------------------------------------
   let ctx = null;
-  let buffers = null; // { original, voices: [], residual }
+  let buffers = null; // { original, voices: [], residual, backing }
   let graph = null;
   let audioLoading = null;
   let startCtxTime = 0;
@@ -77,15 +79,16 @@
   function loadAudio() {
     if (audioLoading) return audioLoading;
     ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const get = (name) => realFetch(`${preset.dir}/${name}.m4a`)
+    const get = (name) => realFetch(`${preset.dir}/${name}.m4a?v=${ASSET_V}`)
       .then((r) => r.arrayBuffer())
       .then((b) => new Promise((res, rej) => ctx.decodeAudioData(b, res, rej)));
     audioLoading = dataReady.then((s) => Promise.all([
       get('original'),
       Promise.all(Array.from({ length: s.numVoices }, (_, i) => get(`voice_${i + 1}`))),
       get('residual'),
-    ])).then(([original, voices, residual]) => {
-      buffers = { original, voices, residual };
+      preset.hasBacking ? get('backing') : Promise.resolve(null),
+    ])).then(([original, voices, residual, backing]) => {
+      buffers = { original, voices, residual, backing };
       buildGraph();
     });
     return audioLoading;
@@ -108,6 +111,7 @@
       voices: buffers.voices.map(strip),
       residual: strip(),
       original: strip(),
+      backing: buffers.backing ? strip() : null,
       meterBuf: new Float32Array(1024),
     };
     applyMix();
@@ -125,11 +129,16 @@
     });
     graph.residual.gain.gain.setTargetAtTime(level(host.residualMix) * sep, ctx.currentTime, 0.01);
     graph.original.gain.gain.setTargetAtTime(host.monitorOriginal ? 1 : 0, ctx.currentTime, 0.01);
+    if (graph.backing) {
+      graph.backing.gain.gain.setTargetAtTime(host.backingEnabled ? 1 : 0, ctx.currentTime, 0.015);
+    }
   }
 
   function stopSources() {
     if (!graph) return;
-    for (const s of [...graph.voices, graph.residual, graph.original]) {
+    const strips = [...graph.voices, graph.residual, graph.original];
+    if (graph.backing) strips.push(graph.backing);
+    for (const s of strips) {
       if (s.src) {
         s.src.onended = null;
         try { s.src.stop(); } catch (_) { /* already stopped */ }
@@ -146,6 +155,9 @@
       [graph.residual, buffers.residual],
       [graph.original, buffers.original],
     ];
+    if (graph.backing && buffers.backing) {
+      pairs.push([graph.backing, buffers.backing]);
+    }
     for (const [s, buf] of pairs) {
       const src = ctx.createBufferSource();
       src.buffer = buf;
@@ -447,6 +459,14 @@
         break;
     }
   }
+
+  window.addEventListener('message', (ev) => {
+    const msg = ev.data;
+    if (msg && msg.type === 'set-backing' && preset.hasBacking) {
+      host.backingEnabled = Boolean(msg.enabled);
+      applyMix();
+    }
+  });
 
   window.__JUCE__ = {
     backend: {

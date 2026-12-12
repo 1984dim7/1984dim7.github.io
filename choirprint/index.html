@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles/main.css?v=20261217" />
+  <link rel="stylesheet" href="./styles/main.css?v=20261212b" />
 
   <!-- Structured Data (SoftwareApplication + FAQPage) -->
   <script type="application/ld+json">
@@ -163,21 +163,21 @@
         <div class="demo-controls-top">
           <div class="preset-tabs" role="tablist" aria-label="Demo clips">
             <button type="button" class="preset-tab is-active" data-preset="silent-night" role="tab" aria-selected="true">
-              <span>Silent Night</span>
-              <span class="preset-badge mono">Choir · 4 voices</span>
+              <span>For choral song</span>
+              <span class="preset-badge mono">4 voices</span>
             </button>
             <button type="button" class="preset-tab" data-preset="not-dreaming" role="tab" aria-selected="false">
-              <span>I'm Not Dreaming</span>
-              <span class="preset-badge mono">Rock · 2 voices</span>
+              <span>For pop song</span>
+              <span class="preset-badge mono">2 voices</span>
             </button>
           </div>
-          <a id="editorOpenLink" class="demo-open-link mono" href="./app/?preset=silent-night" target="_blank" rel="noopener">Open in a new tab</a>
+          <button type="button" id="backingToggleBtn" class="demo-backing-btn mono is-on" hidden aria-pressed="true">Backing: ON</button>
         </div>
 
         <div id="editorFrame" class="editor-frame">
-          <iframe id="editorDemo" src="./app/?preset=silent-night" title="Choirprint editor demo" loading="lazy"></iframe>
+          <iframe id="editorDemo" src="./app/?preset=silent-night&amp;v=20261212b" title="Choirprint editor demo" loading="lazy"></iframe>
         </div>
-        <p class="editor-small-note mono">The editor is laid out for a desktop screen. On a phone, open it in a new tab and turn the phone sideways.</p>
+        <p class="editor-small-note mono">The editor is laid out for a desktop screen. On a phone, turn your device sideways.</p>
 
         <div class="demo-credit-row mono">
           <span id="demoCreditText">Silent Night (Franz Xaver Gruber / Joseph Mohr, 1818), sung by the US Army Chorus. Public domain (PDM 1.0).</span>
@@ -268,7 +268,14 @@
             <strong>On iPhone or iPad?</strong>
             Music Blueprint is our free app for iOS. Its Premium unlock separates voices on the device too, lets you edit the notes on a piano roll, and turns each part into a vertical video.
           </p>
-          <a class="mobile-alt-link mono" href="https://apps.apple.com/jp/app/music-blueprint/id6804185025" target="_blank" rel="noopener noreferrer">Music Blueprint on the App Store</a>
+          <a class="mobile-alt-link mono" href="https://apps.apple.com/jp/app/music-blueprint/id6804185025" target="_blank" rel="noopener noreferrer">
+            <span>Music Blueprint on the App Store</span>
+            <svg class="ext-icon" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <path d="M5 2H2v8h8V7" />
+              <path d="M7 2h3v3" />
+              <path d="M10 2L5.5 6.5" />
+            </svg>
+          </a>
         </div>
 
         <div class="specs-table-wrap">
@@ -473,6 +480,6 @@
 
   <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./js/main.js?v=20261217"></script>
+  <script type="module" src="./js/main.js?v=20261212b"></script>
 </body>
 </html>
