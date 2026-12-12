@@ -7,6 +7,16 @@ const currentDict = applyStrings();
 initGlassEffects();
 new HeroAnagram();
 
+// Cookieless funnel tracking via Umami Cloud (no-op when script is not loaded or blocked).
+function trackEvent(name, data) {
+  try {
+    if (typeof window.umami?.track === 'function') {
+      if (data) window.umami.track(name, data);
+      else window.umami.track(name);
+    }
+  } catch (_) {}
+}
+
 // ---- Editor demo: the plugin's own editor (site/app) in an iframe ----------------------------
 // The editor is laid out for a plugin window, so it is drawn at a fixed size and scaled to fit.
 const EDITOR_W = 1120;
@@ -53,6 +63,7 @@ if (editorFrame && editorDemo) {
   const retry = document.getElementById('demoRetry');
   let demo;
   let preset = 'silent-night';
+  let trackedDemoPlay = false;
 
   function showStatus(message = '', canRetry = false) {
     feedback.hidden = !message;
@@ -66,6 +77,10 @@ if (editorFrame && editorDemo) {
     if (state.audioError) showStatus('Could not play audio.', true);
     else showStatus(state.pending ? 'Loading audio…' : '');
     if (!state.ready) return;
+    if (state.playing && !trackedDemoPlay) {
+      trackedDemoPlay = true;
+      trackEvent('demo_play', { preset });
+    }
     play.textContent = state.pending ? 'Cancel' : state.playing ? 'Stop' : 'Play';
     original.setAttribute('aria-pressed', String(state.original));
     mix.setAttribute('aria-pressed', String(!state.original && !state.residual && !state.solos.includes(true)));
@@ -193,3 +208,62 @@ document.querySelectorAll('a[data-placeholder="true"]').forEach((link) => {
     showToast(currentDict.toast_purchase);
   });
 });
+
+// ---- Funnel analytics (Umami Cloud, cookieless) --------------------------------------------
+function initFunnelTracking() {
+  const seenSections = new Set();
+  const sections = [
+    ['demo', 'section_demo'],
+    ['specs', 'section_specs'],
+    ['pricing', 'section_pricing'],
+    ['faq', 'section_faq'],
+  ];
+
+  if (typeof IntersectionObserver === 'function') {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const eventName = entry.target.dataset.trackSection;
+        if (!eventName || seenSections.has(eventName)) continue;
+        seenSections.add(eventName);
+        trackEvent(eventName);
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: 0.25 });
+
+    for (const [id, eventName] of sections) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      el.dataset.trackSection = eventName;
+      observer.observe(el);
+    }
+  }
+
+  document.querySelectorAll('.btn-trial').forEach((link) => {
+    link.addEventListener('click', () => {
+      const href = link.getAttribute('href') || '';
+      const os = href.includes('/windows') ? 'windows' : href.includes('/macos') ? 'macos' : 'other';
+      trackEvent('trial_download', { os });
+    });
+  });
+
+  const purchaseBtn = document.getElementById('purchaseBtn');
+  if (purchaseBtn) {
+    purchaseBtn.addEventListener('click', () => {
+      trackEvent('buy_click');
+    });
+  }
+
+  document.querySelectorAll('.preset-tab[data-preset]').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const presetId = tab.dataset.preset;
+      if (presetId) trackEvent('demo_preset', { preset: presetId });
+    });
+  });
+
+  if (shareXBtn) shareXBtn.addEventListener('click', () => trackEvent('share_click', { channel: 'x' }));
+  if (shareCopyBtn) shareCopyBtn.addEventListener('click', () => trackEvent('share_click', { channel: 'copy' }));
+  if (shareNativeBtn) shareNativeBtn.addEventListener('click', () => trackEvent('share_click', { channel: 'native' }));
+}
+
+initFunnelTracking();
