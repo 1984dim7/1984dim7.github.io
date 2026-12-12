@@ -485,7 +485,7 @@
           reseparating: false,
           audioExportLocked: false,
           wrapperType: 'Web Demo',
-          version: '1.0.0',
+          version: '1.0.1',
           state: 'idle',
           progress: 0,
           analysisPhase: '',
