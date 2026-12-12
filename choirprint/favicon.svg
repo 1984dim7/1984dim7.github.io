@@ -1,8 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" fill="#000000"/>
-  <rect x="2" y="2" width="60" height="60" fill="none" stroke="rgba(241,242,242,0.22)" stroke-width="2"/>
-  <rect x="10" y="10" width="8" height="8" fill="#FB3A32"/>
-  <path d="M10 42 C20 42 23 24 32 24 C41 24 44 42 54 42" fill="none" stroke="#FF5E7E" stroke-width="3.2" stroke-linecap="square"/>
-  <path d="M10 34 C20 34 24 46 32 46 C40 46 44 34 54 34" fill="none" stroke="#38BDF8" stroke-width="2.8" stroke-linecap="square"/>
-  <path d="M10 26 C21 26 25 35 32 35 C39 35 43 26 54 26" fill="none" stroke="#34D399" stroke-width="2.6" stroke-linecap="square"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Altview Audio Choirprint — Master App Icon (Pure Liquid Gold Monolith) -->
+  <defs>
+    <linearGradient id="bg-dark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1B1F27"/><stop offset="52%" stop-color="#0D1016"/><stop offset="100%" stop-color="#07090D"/>
+    </linearGradient>
+    <radialGradient id="ambient-gold" cx="50%" cy="22%" r="68%">
+      <stop offset="0%" stop-color="#E8AF48" stop-opacity="0.18"/><stop offset="55%" stop-color="#38BDF8" stop-opacity="0.04"/><stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF" stop-opacity="0.28"/><stop offset="40%" stop-color="#FFF" stop-opacity="0.07"/><stop offset="100%" stop-color="#FFF" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="gold-master" x1="12%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9DC"/><stop offset="28%" stop-color="#F6CE72"/><stop offset="66%" stop-color="#DCA036"/><stop offset="100%" stop-color="#9A6312"/>
+    </linearGradient>
+    <linearGradient id="gold-lip" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C88B28"/><stop offset="50%" stop-color="#FFF4C8"/><stop offset="100%" stop-color="#B87A1E"/>
+    </linearGradient>
+    <linearGradient id="metal-1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#222736"/><stop offset="100%" stop-color="#12151E"/></linearGradient>
+    <linearGradient id="metal-2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1D2230"/><stop offset="100%" stop-color="#10131B"/></linearGradient>
+    <linearGradient id="metal-3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#181D29"/><stop offset="100%" stop-color="#0E1018"/></linearGradient>
+    <linearGradient id="lip-pink" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#E11D48"/><stop offset="50%" stop-color="#FF9BB0"/><stop offset="100%" stop-color="#E11D48"/></linearGradient>
+    <linearGradient id="lip-green" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#059669"/><stop offset="50%" stop-color="#6EE7B7"/><stop offset="100%" stop-color="#059669"/></linearGradient>
+    <linearGradient id="lip-sky" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0284C7"/><stop offset="50%" stop-color="#7DD3FC"/><stop offset="100%" stop-color="#0284C7"/></linearGradient>
+  </defs>
+
+  <rect x="12" y="12" width="232" height="232" rx="52" fill="url(#bg-dark)"/>
+  <rect x="12" y="12" width="232" height="232" rx="52" fill="url(#ambient-gold)"/>
+  <rect x="13" y="13" width="230" height="230" rx="51" fill="none" stroke="url(#rim)" stroke-width="2"/>
+
+  <!-- Residual Breath & Air -->
+  <path d="M118 154 Q128 149 138 154 L194 180 Q204 185 194 190 L138 216 Q128 221 118 216 L62 190 Q52 185 62 180 Z"
+        fill="#FFF" fill-opacity="0.025" stroke="#748096" stroke-opacity="0.32" stroke-width="1.8" stroke-dasharray="3 4"/>
+  <!-- Voice Plate 3 (Sky) -->
+  <path d="M118 126 Q128 121 138 126 L194 152 Q205 157 194 162 L138 188 Q128 193 118 188 L62 162 Q51 157 62 152 Z" fill="url(#metal-3)" stroke="#2C3345" stroke-width="1.8"/>
+  <path d="M59 160.5 L118 188 Q128 193 138 188 L197 160.5" fill="none" stroke="url(#lip-sky)" stroke-width="4.6" stroke-linecap="round"/>
+  <!-- Voice Plate 2 (Emerald) -->
+  <path d="M118 98 Q128 93 138 98 L194 124 Q205 129 194 134 L138 160 Q128 165 118 160 L62 134 Q51 129 62 124 Z" fill="url(#metal-2)" stroke="#333B50" stroke-width="1.8"/>
+  <path d="M59 132.5 L118 160 Q128 165 138 160 L197 132.5" fill="none" stroke="url(#lip-green)" stroke-width="4.6" stroke-linecap="round"/>
+  <!-- Voice Plate 1 (Coral) -->
+  <path d="M118 70 Q128 65 138 70 L194 96 Q205 101 194 106 L138 132 Q128 137 118 132 L62 106 Q51 101 62 96 Z" fill="url(#metal-1)" stroke="#3D465E" stroke-width="1.8"/>
+  <path d="M59 104.5 L118 132 Q128 137 138 132 L197 104.5" fill="none" stroke="url(#lip-pink)" stroke-width="4.6" stroke-linecap="round"/>
+
+  <!-- Top Gold Master Plate -->
+  <path d="M118 44 Q128 39 138 44 L192 69 Q203 74 192 79 L138 104 Q128 109 118 104 L64 79 Q53 74 64 69 Z"
+        fill="url(#gold-master)" stroke="#FFF8DC" stroke-opacity="0.82" stroke-width="1.8"/>
+  <path d="M61 77.6 L118 104 Q128 109 138 104 L195 77.6" fill="none" stroke="url(#gold-lip)" stroke-width="3.2" stroke-linecap="round"/>
 </svg>
