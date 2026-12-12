@@ -14,8 +14,8 @@
   'use strict';
 
   const PRESETS = {
-    'silent-night': { dir: 'demo/silent-night', voiceNames: ['Bass', 'Baritone', 'Tenor II', 'Tenor I'] },
-    // Lanes here cross in register, so the editor's default names (Voice 1..3) fit better.
+    'silent-night': { dir: 'demo/silent-night', voiceNames: ['Tenor I', 'Tenor II', 'Baritone', 'Bass'] },
+    // Lanes here cross in register, so the editor's default names (Voice 1..2) fit better.
     'not-dreaming': { dir: 'demo/not-dreaming', voiceNames: [] },
   };
   const params = new URLSearchParams(location.search);

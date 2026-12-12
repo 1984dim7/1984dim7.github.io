@@ -17,7 +17,7 @@ const CREDITS = {
     link: 'https://commons.wikimedia.org/wiki/File:Silent_Night_(choral).ogg',
   },
   'not-dreaming': {
-    text: '"I\'m Not Dreaming" by Josh Woodward, CC BY 3.0, via Free Music Archive. Changes: a 20-second excerpt, the instrumental subtracted to leave the vocals, then analyzed by Choirprint.',
+    text: '"I\'m Not Dreaming" by Josh Woodward, CC BY 3.0, via Free Music Archive. Changes: a 42-second excerpt, the instrumental subtracted to leave the vocals, then analyzed by Choirprint.',
     link: 'https://freemusicarchive.org/music/Josh_Woodward/Breadcrumbs/JoshWoodward-Breadcrumbs-11-ImNotDreaming/',
   },
 };
