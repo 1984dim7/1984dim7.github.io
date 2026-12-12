@@ -430,7 +430,6 @@ button, input { font-family: inherit; }
 .demo-backing-btn[hidden] { display: none; }
 .editor-frame { border: 1px solid var(--rule); background: #0b0d11; overflow: hidden; height: 680px; }
 .editor-frame iframe { display: block; border: 0; width: 1120px; height: 680px; transform-origin: 0 0; background: #0b0d11; }
-.editor-small-note { display: none; margin-top: 10px; font-size: 11.5px; color: var(--ink-dim); }
 
 .demo-steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 36px; border-top: 1px solid var(--rule); }
 .demo-step { padding: 22px 24px 4px 0; }
@@ -566,8 +565,6 @@ button, input { font-family: inherit; }
 }
 @media (max-width: 768px) {
   .nav-links { display: none; }
-  .demo-controls-top { flex-wrap: wrap; }
-  .editor-small-note { display: block; }
   .hero-ctas { flex-direction: column; align-items: stretch; }
 }
 @media (max-width: 480px) {
@@ -576,4 +573,33 @@ button, input { font-family: inherit; }
   .nav-buy-btn, .nav-try-btn { padding: 0 10px; }
   .nav-actions { gap: 8px; }
   .preset-badge { display: none; }
+}
+
+.demo-transport { display: none; }
+.demo-feedback:not([hidden]) {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: 8px; font-size: 14px; color: var(--ink-sub);
+}
+.demo-feedback button, .demo-transport button {
+  min-height: 44px; padding: 0 6px; border: 1px solid var(--rule-strong);
+  background: var(--surface); color: var(--ink); cursor: pointer;
+  font-size: 12px; font-weight: 600; text-transform: uppercase;
+}
+.demo-feedback button { padding: 0 16px; }
+.demo-transport button[aria-pressed="true"] { background: var(--ink); color: #000; }
+.demo-transport button:disabled { color: var(--ink-dim); cursor: wait; }
+
+@media (max-width: 768px), (pointer: coarse) {
+  .demo-controls-top { flex-wrap: wrap; }
+  .preset-tabs { flex: 1 1 auto; min-width: 0; }
+  .preset-tab { flex: 1; padding: 0 6px; justify-content: center; height: auto; min-height: 44px; }
+  .demo-backing-btn { min-height: 44px; flex: 1 0 auto; justify-content: center; color: var(--ink-sub); }
+  .demo-transport:not([hidden]) {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-top: 8px;
+  }
+  #demoSolos { grid-column: 1 / -1; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; }
+}
+@media (max-width: 400px) {
+  .nav-bar { padding-inline: 12px; gap: 6px; }
+  .mobile-alt-link { max-width: 100%; white-space: normal; height: auto; min-height: 44px; }
 }

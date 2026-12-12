@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles/main.css?v=20261212b" />
+  <link rel="stylesheet" href="./styles/main.css?v=20261212c" />
 
   <!-- Structured Data (SoftwareApplication + FAQPage) -->
   <script type="application/ld+json">
@@ -154,7 +154,7 @@
     <section id="demo" class="demo-section">
       <div class="container">
         <div class="demo-head">
-          <h2 class="section-title">This is the plugin's editor. Press Play.</h2>
+          <h2 class="section-title">Demo</h2>
           <p class="section-desc">
             Two vocal clips, analyzed by Choirprint ahead of time. Solo a voice, switch to Original to compare, drag the mixer, or export the MIDI. In your DAW you get the same screen for your own vocals.
           </p>
@@ -175,9 +175,18 @@
         </div>
 
         <div id="editorFrame" class="editor-frame">
-          <iframe id="editorDemo" src="./app/?preset=silent-night&amp;v=20261212b" title="Choirprint editor demo" loading="lazy"></iframe>
+          <iframe id="editorDemo" src="./app/?preset=silent-night&amp;v=20261212c" title="Choirprint editor demo" loading="lazy"></iframe>
         </div>
-        <p class="editor-small-note mono">The editor is laid out for a desktop screen. On a phone, turn your device sideways.</p>
+        <div class="demo-transport mono" role="group" aria-label="Demo playback" hidden>
+          <button type="button" id="demoPlay">Play</button>
+          <button type="button" id="demoOriginal" aria-pressed="false">Original</button>
+          <button type="button" id="demoMix" aria-pressed="true">Mix</button>
+          <div id="demoSolos" role="group" aria-label="Solo a voice"></div>
+        </div>
+        <div class="demo-feedback" hidden>
+          <span id="demoStatus" role="status"></span>
+          <button type="button" id="demoRetry" hidden>Retry</button>
+        </div>
 
         <div class="demo-credit-row mono">
           <span id="demoCreditText">Silent Night (Franz Xaver Gruber / Joseph Mohr, 1818), sung by the US Army Chorus. Public domain (PDM 1.0).</span>
@@ -234,7 +243,7 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <h2 class="section-title">What Choirprint does — and what it doesn't.</h2>
+            <h2 class="section-title">Specs</h2>
             <p class="section-desc">
               Choirprint focuses strictly on multi-singer voice separation, not full-mix stem splitting. Please confirm your source material and system before purchasing.
             </p>
@@ -321,7 +330,7 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <h2 class="section-title">Launch price $29. Regular price $59.</h2>
+            <h2 class="section-title">Pricing</h2>
             <p class="section-desc">
               Pay once and keep it. No subscription, no iLok, no account, and no internet connection needed once it is installed.
             </p>
@@ -480,6 +489,6 @@
 
   <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./js/main.js?v=20261212b"></script>
+  <script type="module" src="./js/main.js?v=20261212c"></script>
 </body>
 </html>

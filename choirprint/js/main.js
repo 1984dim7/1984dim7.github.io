@@ -34,7 +34,7 @@ function fitEditor() {
   editorFrame.style.height = `${Math.round(EDITOR_H * scale)}px`;
 }
 
-const DEMO_VERSION = '20261212b';
+const DEMO_VERSION = '20261212c';
 let backingEnabled = true;
 
 if (editorFrame && editorDemo) {
@@ -43,13 +43,80 @@ if (editorFrame && editorDemo) {
   else window.addEventListener('resize', fitEditor);
 
   const backingBtn = document.getElementById('backingToggleBtn');
+  const transport = document.querySelector('.demo-transport');
+  const play = document.getElementById('demoPlay');
+  const original = document.getElementById('demoOriginal');
+  const mix = document.getElementById('demoMix');
+  const solos = document.getElementById('demoSolos');
+  const feedback = document.querySelector('.demo-feedback');
+  const status = document.getElementById('demoStatus');
+  const retry = document.getElementById('demoRetry');
+  let demo;
+  let preset = 'silent-night';
+
+  function showStatus(message = '', canRetry = false) {
+    feedback.hidden = !message;
+    status.textContent = message;
+    retry.hidden = !canRetry;
+  }
+
+  function renderPlayback(state) {
+    transport.hidden = !state.ready;
+    if (state.sessionError) return showStatus('Could not load the demo.', true);
+    if (state.audioError) showStatus('Could not play audio.', true);
+    else showStatus(state.pending ? 'Loading audio…' : '');
+    if (!state.ready) return;
+    play.textContent = state.pending ? 'Cancel' : state.playing ? 'Stop' : 'Play';
+    original.setAttribute('aria-pressed', String(state.original));
+    mix.setAttribute('aria-pressed', String(!state.original && !state.residual && !state.solos.includes(true)));
+    if (solos.childElementCount !== state.solos.length) {
+      solos.replaceChildren(...state.solos.map((_, i) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = `Solo ${i + 1}`;
+        button.onclick = () => demo.listen(button.getAttribute('aria-pressed') === 'true' ? 'mix' : i);
+        return button;
+      }));
+    }
+    state.solos.forEach((on, i) => {
+      solos.children[i].setAttribute('aria-pressed', String(!state.original && on));
+    });
+  }
+
+  function connectDemo(loaded = false) {
+    const next = editorDemo.contentDocument?.defaultView?.choirprintDemo;
+    if (!next) {
+      if (loaded) showStatus('Could not load the demo.', true);
+      return;
+    }
+    if (next.presetId !== preset) return;
+    demo = next;
+    next.subscribe(state => { if (demo === next) renderPlayback(state); });
+    editorDemo.contentWindow.postMessage({ type: 'set-backing', enabled: backingEnabled }, location.origin);
+  }
+
+  function loadPreset(id) {
+    preset = id;
+    demo = null;
+    transport.hidden = true;
+    showStatus();
+    const backing = id === 'not-dreaming' ? `&backing=${Number(backingEnabled)}` : '';
+    editorDemo.src = `./app/?preset=${id}${backing}&v=${DEMO_VERSION}`;
+  }
+
+  play.onclick = () => demo.toggle();
+  original.onclick = () => demo.listen('original');
+  mix.onclick = () => demo.listen('mix');
+  retry.onclick = () => transport.hidden ? loadPreset(preset) : demo.toggle();
+  editorDemo.addEventListener('load', () => connectDemo(true));
+  connectDemo();
   if (backingBtn) {
     backingBtn.addEventListener('click', () => {
       backingEnabled = !backingEnabled;
       backingBtn.textContent = backingEnabled ? 'Backing: ON' : 'Backing: OFF';
       backingBtn.classList.toggle('is-on', backingEnabled);
       backingBtn.setAttribute('aria-pressed', String(backingEnabled));
-      editorDemo.contentWindow?.postMessage({ type: 'set-backing', enabled: backingEnabled }, '*');
+      editorDemo.contentWindow?.postMessage({ type: 'set-backing', enabled: backingEnabled }, location.origin);
     });
   }
 
@@ -62,10 +129,7 @@ if (editorFrame && editorDemo) {
         t.classList.toggle('is-active', on);
         t.setAttribute('aria-selected', String(on));
       });
-      const url = id === 'not-dreaming'
-        ? `./app/?preset=${id}&backing=${backingEnabled ? '1' : '0'}&v=${DEMO_VERSION}`
-        : `./app/?preset=${id}&v=${DEMO_VERSION}`;
-      editorDemo.src = url;
+      loadPreset(id);
       if (backingBtn) {
         backingBtn.hidden = id !== 'not-dreaming';
       }

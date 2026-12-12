@@ -55,12 +55,30 @@
   const NEEDS_PLUGIN = 'Editing, re-analysis and stem export run in the plugin. Try the full version free for 15 minutes.';
 
   // ---- data ----------------------------------------------------------------------------------
-  const dataReady = fetch(`${preset.dir}/session.json?v=${ASSET_V}`).then((r) => r.json()).then((s) => {
+  const realFetch = window.fetch.bind(window);
+  async function readAsset(name, format) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 20000);
+    try {
+      const response = await realFetch(`${preset.dir}/${name}?v=${ASSET_V}`, { signal: controller.signal });
+      if (!response.ok) throw new Error(`${name}: HTTP ${response.status}`);
+      return await response[format]();
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  const dataReady = readAsset('session.json', 'json').then((s) => {
+    if (!Number.isInteger(s.numVoices) || s.numVoices < 1 || s.numVoices > 7 || !Array.isArray(s.notes))
+      throw new Error('Invalid demo session');
     session = s;
     return s;
+  }).catch(() => {
+    host.state = 'error';
+    publish();
+    return null;
   });
 
-  const realFetch = window.fetch.bind(window);
   window.fetch = (input, init) => {
     const url = typeof input === 'string' ? input : input.url;
     if (url.startsWith('api/spectrogram.bin')) return realFetch(`${preset.dir}/spectrogram.bin?v=${ASSET_V}`, init);
@@ -76,22 +94,55 @@
   let startCtxTime = 0;
   let startOffset = 0;
 
+  let pending = false;
+  let audioError = false;
+  let requestId = 0;
+  let listener;
+
+  function publish() {
+    listener?.({
+      ready: host.state === 'ready', sessionError: host.state === 'error',
+      playing: host.playing, pending, audioError,
+      original: host.monitorOriginal, residual: host.residualMix.solo,
+      solos: host.voiceMix.slice(0, session?.numVoices || 0).map(v => v.solo),
+    });
+  }
+
+  // Use the editor's controls so its selection, mute restoration and mixer stay in sync.
+  window.choirprintDemo = {
+    presetId,
+    subscribe(fn) { listener = fn; publish(); },
+    toggle() { if (host.playing || pending) stop(); else play(); },
+    listen(mode) {
+      const click = id => document.getElementById(id).click();
+      if (mode === 'original') return click('modeOrigBtn');
+      click('modeSepBtn');
+      click('focusAllBtn');
+      if (Number.isInteger(mode)) {
+        document.querySelector(`.voice-row[data-voice="${mode}"] [data-act="solo"]`)?.click();
+      }
+    },
+  };
+
   function loadAudio() {
     if (audioLoading) return audioLoading;
-    ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const get = (name) => realFetch(`${preset.dir}/${name}.m4a?v=${ASSET_V}`)
-      .then((r) => r.arrayBuffer())
+    const get = (name) => readAsset(`${name}.m4a`, 'arrayBuffer')
       .then((b) => new Promise((res, rej) => ctx.decodeAudioData(b, res, rej)));
-    audioLoading = dataReady.then((s) => Promise.all([
+    const attempt = dataReady.then((s) => Promise.all([
       get('original'),
       Promise.all(Array.from({ length: s.numVoices }, (_, i) => get(`voice_${i + 1}`))),
       get('residual'),
       preset.hasBacking ? get('backing') : Promise.resolve(null),
     ])).then(([original, voices, residual, backing]) => {
+      if (audioLoading !== attempt) return;
       buffers = { original, voices, residual, backing };
       buildGraph();
+    }).catch(error => {
+      if (audioLoading === attempt) audioLoading = null;
+      throw error;
     });
-    return audioLoading;
+    audioLoading = attempt;
+    return attempt;
   }
 
   function buildGraph() {
@@ -118,6 +169,7 @@
   }
 
   function applyMix() {
+    publish();
     if (!graph) return;
     const anySolo = host.voiceMix.some((v, i) => i < graph.voices.length && v.solo) || host.residualMix.solo;
     const level = (m) => (anySolo ? (m.solo ? m.gain : 0) : (m.mute ? 0 : m.gain));
@@ -175,30 +227,60 @@
     return startOffset + Math.max(0, ctx.currentTime - startCtxTime);
   }
 
+  async function withAudio(start) {
+    const id = ++requestId;
+    audioError = false;
+    pending = !buffers;
+    publish();
+    let timer;
+    try {
+      // Resume within the tap, before fetching or decoding stems.
+      ctx ??= new (window.AudioContext || window.webkitAudioContext)();
+      const resume = ctx.resume();
+      const timeout = new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error('Playback timed out')), 25000);
+      });
+      await Promise.race([Promise.all([resume, loadAudio()]), timeout]);
+      if (id !== requestId) return;
+      pending = false;
+      start();
+    } catch {
+      if (id !== requestId) return;
+      if (!buffers) audioLoading = null;
+      audioError = true;
+      stop();
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   function play(fromSec) {
-    loadAudio().then(() => {
-      ctx.resume();
+    withAudio(() => {
       const dur = session.durationSeconds;
       let t = Math.max(0, Math.min(fromSec ?? host.playhead, dur - 0.05));
       if (host.loop && (t < host.loop[0] || t >= host.loop[1])) t = host.loop[0];
       if (t >= dur - 0.05) t = 0;
       host.playing = true;
       startSources(t, null);
+      publish();
       sendTick();
     });
   }
 
   function stop() {
+    requestId++;
+    pending = false;
     host.playhead = currentTime();
     host.playing = false;
     stopSources();
+    publish();
     sendTick();
   }
 
   function audition(voice, startSec, endSec) {
-    loadAudio().then(() => {
-      ctx.resume();
+    withAudio(() => {
       if (host.playing) stop();
+      publish();
       // Play the separated voice alone for the note's span.
       const src = ctx.createBufferSource();
       src.buffer = buffers.voices[voice] || buffers.original;
@@ -231,6 +313,7 @@
       } else if (t >= session.durationSeconds) {
         host.playing = false;
         stopSources();
+        publish();
         t = 0;
       }
       host.playhead = t;
@@ -322,6 +405,7 @@
           return;
         }
         host.state = 'ready';
+        publish();
         host.progress = 1;
         host.phase = '';
         emit('snapshot', snapshot({
@@ -390,7 +474,7 @@
     const { type, payload: p = {} } = msg || {};
     switch (type) {
       case 'init':
-        dataReady.then(() => emit('init-state', {
+        dataReady.then(s => s && emit('init-state', {
           voices: 0,
           sensitivity: 0.5,
           minNoteMs: 46,
@@ -409,7 +493,7 @@
           license: { required: false, licensed: true, checkoutUrl: TRY_URL },
           // Voice names as a user would set them in the inspector.
           voiceMix: voiceNames.map((name) => ({ name })), // empty: keep the editor's defaults
-        })).then(startWhenVisible);
+        })).then(() => { if (session) startWhenVisible(); });
         break;
       case 'transport-play': play(p.startSec); break;
       case 'transport-stop': stop(); break;
@@ -462,7 +546,7 @@
 
   window.addEventListener('message', (ev) => {
     const msg = ev.data;
-    if (msg && msg.type === 'set-backing' && preset.hasBacking) {
+    if (ev.source === parent && msg && msg.type === 'set-backing' && preset.hasBacking) {
       host.backingEnabled = Boolean(msg.enabled);
       applyMix();
     }
@@ -471,7 +555,9 @@
   window.__JUCE__ = {
     backend: {
       emitEvent(name, data) {
-        if (name === 'choirprintMsg') setTimeout(() => onMessage(data), 0);
+        if (name !== 'choirprintMsg') return;
+        if (data.type === 'transport-play' || data.type === 'audition-note') onMessage(data);
+        else setTimeout(() => onMessage(data), 0);
       },
       addEventListener(name, fn) {
         if (name === 'choirprintHostEvent') listeners.push(fn);
