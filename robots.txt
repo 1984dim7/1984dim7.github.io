@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dim7.jp/choirprint/sitemap.xml
