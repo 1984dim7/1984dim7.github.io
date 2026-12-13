@@ -44,7 +44,7 @@ function fitEditor() {
   editorFrame.style.height = `${Math.round(EDITOR_H * scale)}px`;
 }
 
-const DEMO_VERSION = '20261212c';
+const DEMO_VERSION = '20261213a';
 let backingEnabled = true;
 
 if (editorFrame && editorDemo) {

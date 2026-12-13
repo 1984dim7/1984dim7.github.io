@@ -485,7 +485,7 @@
           reseparating: false,
           audioExportLocked: false,
           wrapperType: 'Web Demo',
-          version: '1.0.1',
+          version: '1.0.2',
           state: 'idle',
           progress: 0,
           analysisPhase: '',
@@ -522,6 +522,9 @@
       case 'dismiss-notice':
         host.notice = null;
         break;
+      case 'feedback-draft':
+        window.location.href = `mailto:support@dim7.jp?subject=${encodeURIComponent('Choirprint demo ' + p.topic)}&body=${encodeURIComponent(p.message)}`;
+        break;
       case 'open-external-url':
         window.open(TRY_URL, '_top');
         break;
@@ -556,7 +559,7 @@
     backend: {
       emitEvent(name, data) {
         if (name !== 'choirprintMsg') return;
-        if (data.type === 'transport-play' || data.type === 'audition-note') onMessage(data);
+        if (data.type === 'transport-play' || data.type === 'audition-note' || data.type === 'feedback-draft') onMessage(data);
         else setTimeout(() => onMessage(data), 0);
       },
       addEventListener(name, fn) {

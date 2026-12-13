@@ -1754,6 +1754,7 @@ function updateUiControls() {
     $('transferLabel').textContent = 'Transfer';
   }
 
+  $('reanalyzeBtn').closest('.tb-group').classList.toggle('hidden', busy);
   $('progressWrap').classList.toggle('hidden', !busy);
   $('statusBadge').classList.toggle('hidden', busy);
   if (busy) {
@@ -1761,7 +1762,9 @@ function updateUiControls() {
     $('progressFill').style.width = `${pct}%`;
     $('progressText').textContent = `${pct}%`;
   } else {
-    $('statusBadge').textContent = appState.reseparating ? 'Updating audio...' : appState.statusMessage;
+    const status = $('statusBadge');
+    status.textContent = appState.reseparating ? 'Updating audio...' : appState.statusMessage;
+    status.title = status.textContent;
   }
 
   $('statusBadge').classList.toggle('is-updating', (appState.separationDirty || appState.reseparating) && !busy && appState.hasAudio);
@@ -2809,8 +2812,10 @@ function isInfoModalOpen() {
 }
 
 function setInfoTab(tab) {
+  document.querySelector('.info-modal-body').scrollTop = 0;
   document.querySelectorAll('[data-info-tab]').forEach((btn) => {
     btn.classList.toggle('is-active', btn.dataset.infoTab === tab);
+    btn.setAttribute('aria-selected', String(btn.dataset.infoTab === tab));
   });
   document.querySelectorAll('[data-info-pane]').forEach((pane) => {
     pane.classList.toggle('hidden', pane.dataset.infoPane !== tab);
@@ -2870,18 +2875,18 @@ function renderLicenseStatus(lic) {
   const remainingSec = Math.max(0, Math.floor(Number(lic.trialRemainingSeconds ?? 0)));
   const countdownText = formatTrialCountdown(remainingSec);
 
-  const trialPill = $('trialPill');
-  if (trialPill) {
+  const trialTimer = $('trialTimer');
+  if (trialTimer) {
     const showTrial = required && !licensed;
-    trialPill.classList.toggle('hidden', !showTrial);
+    trialTimer.classList.toggle('hidden', !showTrial);
     if (showTrial) {
-      trialPill.textContent = trialExpired
-        ? 'Demo Ended'
+      $('trialTime').textContent = trialExpired
+        ? 'Ended'
         : trialStarted
-          ? `Demo · ${countdownText}`
-          : 'Demo ready';
-      trialPill.classList.toggle('is-low', trialExpired || (trialStarted && remainingSec <= 60));
-      trialPill.title = trialExpired
+          ? countdownText
+          : 'Ready';
+      trialTimer.classList.toggle('is-low', trialExpired || (trialStarted && remainingSec <= 60));
+      trialTimer.title = trialExpired
         ? 'Demo ended - Click to activate license'
         : trialStarted
           ? `15-minute demo active (${countdownText} remaining) - Click to activate license`
@@ -2934,13 +2939,27 @@ function renderLicenseStatus(lic) {
 
 $('brandAboutBtn')?.addEventListener('click', () => openInfoModal('about'));
 $('helpBtn')?.addEventListener('click', () => openInfoModal('shortcuts'));
-$('trialPill')?.addEventListener('click', () => openInfoModal('license'));
+$('trialTimer')?.addEventListener('click', () => openInfoModal('license'));
 $('infoModalClose')?.addEventListener('click', closeInfoModal);
 $('infoModal')?.addEventListener('click', (ev) => {
   if (ev.target === $('infoModal')) closeInfoModal();
 });
 document.querySelectorAll('[data-info-tab]').forEach((btn) => {
   btn.addEventListener('click', () => setInfoTab(btn.dataset.infoTab));
+});
+
+const feedbackMessage = $('feedbackMessage');
+$('feedbackType').addEventListener('change', () => {
+  feedbackMessage.placeholder = $('feedbackType').selectedIndex === 1
+    ? 'Include your OS, DAW and version, steps to reproduce, what you expected and what happened.'
+    : 'What would you like to see in Choirprint?';
+});
+feedbackMessage.addEventListener('input', () => {
+  $('feedbackDraft').disabled = !feedbackMessage.value.trim();
+});
+$('feedbackDraft').addEventListener('click', () => {
+  const message = feedbackMessage.value.trim();
+  if (message) sendToHost('feedback-draft', { topic: $('feedbackType').value, message });
 });
 
 const submitLicenseKey = () => {
