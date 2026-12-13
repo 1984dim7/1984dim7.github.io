@@ -604,3 +604,9 @@ button, input { font-family: inherit; }
   .nav-bar { padding-inline: 12px; gap: 6px; }
   .mobile-alt-link { max-width: 100%; white-space: normal; height: auto; min-height: 44px; }
 }
+
+/* Update check page */
+.update-status { font-size: 15px; color: var(--ink); }
+.update-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 12px; }
+.legal-article .update-actions .btn-trial { padding: 0 22px; text-decoration: none; }
+.update-actions .btn-trial[hidden] { display: none; }

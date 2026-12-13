@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Check for Updates — Altview Audio Choirprint</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/main.css?v=20261213a" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-bar" aria-label="Main navigation">
+      <a href="./index.html" class="brand-lockup">
+        <img class="brand-icon" src="./logo-mark.svg" alt="" width="24" height="28" />
+        <span class="brand-name">Choirprint</span>
+        <span class="brand-pub">by Altview Audio</span>
+      </a>
+      <div class="nav-actions">
+        <a href="./index.html#pricing" class="nav-buy-btn mono">Buy — $29</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="legal-main">
+    <div class="container">
+      <article class="legal-article update-article">
+        <a href="./index.html" class="legal-back">&larr; Back to Choirprint</a>
+        <h1 id="updateHeadline">Choirprint updates</h1>
+        <div class="legal-meta mono">Latest version: <span id="latestVersion"></span></div>
+
+        <p id="updateStatus" class="update-status" aria-live="polite">The latest version of Choirprint is shown above. Your version is under About in the plugin.</p>
+
+        <div class="update-actions">
+          <a id="dlMacos" class="btn-trial mono" href="https://choirprint-license.ormant-orge.workers.dev/download/latest/macos">Download for macOS</a>
+          <a id="dlWindows" class="btn-trial mono" href="https://choirprint-license.ormant-orge.workers.dev/download/latest/windows">Download for Windows</a>
+        </div>
+
+        <h2>How to update</h2>
+        <ul>
+          <li>Close your DAW, then run the new installer over the current version.</li>
+          <li>Your license key stays activated. You do not need to enter it again.</li>
+          <li>Updates within v1.x are free for everyone who bought Choirprint.</li>
+        </ul>
+
+        <h2>About this page</h2>
+        <p>Choirprint never connects to the internet. The Check for Updates button only opens this page in your browser, with your version number and operating system in the address so the page can compare them. Nothing else is sent. See the <a href="./privacy.html">Privacy Policy</a>.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-row">
+        <div>&copy; 2026 Altview Audio. All rights reserved.</div>
+        <div class="footer-links">
+          <a href="./terms.html">Terms</a>
+          <a href="./privacy.html">Privacy</a>
+          <a href="./refund.html">Refund Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/update.js?v=20261213a"></script>
+</body>
+</html>
