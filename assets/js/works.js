@@ -4,6 +4,16 @@
 // note: その作品の補足（任意）。
 window.DIM7_WORKS = [
     {
+        url: '/choirprint/', date: '2026-12-11', cat: 'sound',
+        ja: { name: 'Choirprint', desc: 'アカペラや合唱、コーラスを声部ごとに分けて、最大7本のWAVとMIDIにするプラグイン。オフライン処理、VST3・AU（Mac／Windows）。' },
+        en: { name: 'Choirprint', desc: 'Splits a cappella choirs and backing vocals into up to 7 per-voice WAV stems and MIDI. Offline VST3 / AU plugin for macOS and Windows.' }
+    },
+    {
+        url: 'https://dim7.base.shop/items/167205759', date: '2026-12-03', cat: 'pedal',
+        ja: { name: 'Crystal Crunch', desc: '透明なケースに入った、文字通りトランスペアレント系のオーバードライブ・ペダル。ONにすると四隅のLEDが光ります。' },
+        en: { name: 'Crystal Crunch', desc: 'A transparent overdrive in a literally transparent case. The four corner LEDs light up when it is on.' }
+    },
+    {
         url: '/beatles/', date: '2026-12-04', cat: 'music',
         ja: { name: '結局誰が歌ってるの？', desc: 'ビートルズの各パートを誰が歌っているのか。音源分離・文献・耳の分析を合わせて確率で検証します。' },
         en: { name: 'Who Sings Which Part?', desc: 'Which Beatle sings which part, worked out as probabilities with cited evidence.' }
