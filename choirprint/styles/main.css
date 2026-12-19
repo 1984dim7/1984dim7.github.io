@@ -446,6 +446,7 @@ button, input { font-family: inherit; }
 }
 .mobile-alt p { flex: 1 1 420px; font-size: 13.5px; color: var(--ink-sub); line-height: 1.65; }
 .mobile-alt strong { color: var(--ink); font-weight: 500; margin-right: 4px; }
+.mobile-alt-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .mobile-alt-link {
   height: 36px; padding: 0 16px; border: 1px solid var(--rule-strong); color: var(--ink);
   font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
