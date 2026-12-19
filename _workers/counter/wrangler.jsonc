@@ -1,0 +1,11 @@
+{
+  // dim7.jp トップページのアクセスカウンター。このフォルダで: npx wrangler deploy
+  // URL: https://dim7-counter.ormant-orge.workers.dev
+  "name": "dim7-counter",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "durable_objects": {
+    "bindings": [{ "name": "COUNTER", "class_name": "Counter" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Counter"] }]
+}

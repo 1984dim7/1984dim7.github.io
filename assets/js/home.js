@@ -1,4 +1,4 @@
-// dim7.jp トップページの動き: 作品一覧と更新履歴の描画、訪問カウンター、マウスの星
+// dim7.jp トップページの動き: 作品一覧と更新履歴の描画、アクセスカウンター、マウスの星
 (function () {
     var lang = document.documentElement.lang === 'en' ? 'en' : 'ja';
     var T = {
@@ -65,21 +65,34 @@
         document.querySelectorAll('[data-last-updated]').forEach(function (e) { e.textContent = fmt(news[0].date); });
     }
 
-    // ---------- 訪問カウンター（このブラウザでの訪問回数） ----------
-    var count = 1;
-    try {
-        count = (parseInt(localStorage.getItem('dim7-visits'), 10) || 0) + 1;
-        localStorage.setItem('dim7-visits', String(count));
-    } catch (e) {}
+    // ---------- アクセスカウンター（訪問者全員の合計。数えるのは _workers/counter の Worker） ----------
+    // 同じタブで開いている間（セッション中）は1回だけ数え、再読み込みでは増やさない。
+    var COUNTER_URL = 'https://dim7-counter.ormant-orge.workers.dev';
     var counter = document.getElementById('counter');
-    if (counter) counter.textContent = ('000000' + count).slice(-6);
     var kiri = document.getElementById('kiriban');
-    if (kiri) {
-        var s = String(count);
-        var msg = null;
-        if (count === 1) msg = T.first;
-        else if (count % 100 === 0 || (s.length >= 2 && /^(\d)\1+$/.test(s))) msg = T.kiriban(count);
-        if (msg) { kiri.textContent = msg; kiri.hidden = false; }
+    function showMessage(msg) { if (kiri && msg) { kiri.textContent = msg; kiri.hidden = false; } }
+
+    var counted = false, firstVisit = false;
+    try { counted = sessionStorage.getItem('dim7-counted') === '1'; } catch (e) {}
+    try {
+        firstVisit = !localStorage.getItem('dim7-visited');
+        localStorage.setItem('dim7-visited', '1');
+    } catch (e) {}
+
+    if (counter && window.fetch) {
+        fetch(COUNTER_URL + (counted ? '/count' : '/hit'), { method: counted ? 'GET' : 'POST' })
+            .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+            .then(function (data) {
+                var n = data.count;
+                counter.textContent = ('000000' + n).slice(-6);
+                if (!counted) {
+                    try { sessionStorage.setItem('dim7-counted', '1'); } catch (e) {}
+                    var s = String(n);
+                    if (n % 100 === 0 || (s.length >= 2 && /^(\d)\1+$/.test(s))) showMessage(T.kiriban(n));
+                    else if (firstVisit) showMessage(T.first);
+                }
+            })
+            .catch(function () { counter.textContent = '??????'; });
     }
 
     // ---------- マウスについてくる星 ----------
