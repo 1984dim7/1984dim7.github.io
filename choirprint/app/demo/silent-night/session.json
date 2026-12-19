@@ -1,1 +1,2412 @@
-{"sampleRate":48000,"durationSeconds":32,"hopSeconds":0.01,"bpm":96,"timeSigNum":4,"timeSigDen":4,"numVoices":4,"statusMessage":"4 voices separated, 300 notes","notes":[{"lane":3,"startTime":1.06,"endTime":1.14,"midi":49.7983,"roundedMidi":50,"velocity":93},{"lane":0,"startTime":1.08,"endTime":2.12,"midi":57.3983,"roundedMidi":57,"velocity":114},{"lane":1,"startTime":1.12,"endTime":2.19,"midi":57.245,"roundedMidi":57,"velocity":114},{"lane":3,"startTime":1.17,"endTime":2.16,"midi":50.3983,"roundedMidi":50,"velocity":111},{"lane":2,"startTime":1.21,"endTime":1.33,"midi":54.1983,"roundedMidi":54,"velocity":98},{"lane":2,"startTime":1.3,"endTime":1.37,"midi":52.9983,"roundedMidi":53,"velocity":89},{"lane":2,"startTime":1.37,"endTime":2.12,"midi":54.5983,"roundedMidi":55,"velocity":112},{"lane":0,"startTime":2.12,"endTime":2.68,"midi":59.3983,"roundedMidi":59,"velocity":111},{"lane":2,"startTime":2.12,"endTime":2.19,"midi":53.7983,"roundedMidi":54,"velocity":104},{"lane":2,"startTime":2.19,"endTime":2.31,"midi":54.5983,"roundedMidi":55,"velocity":104},{"lane":1,"startTime":2.21,"endTime":2.66,"midi":57.2235,"roundedMidi":57,"velocity":114},{"lane":3,"startTime":2.22,"endTime":2.39,"midi":50.3983,"roundedMidi":50,"velocity":118},{"lane":2,"startTime":2.31,"endTime":2.41,"midi":53.7983,"roundedMidi":54,"velocity":103},{"lane":3,"startTime":2.44,"endTime":3.25,"midi":50.1983,"roundedMidi":50,"velocity":122},{"lane":2,"startTime":2.5,"endTime":2.73,"midi":54.5983,"roundedMidi":55,"velocity":81},{"lane":0,"startTime":2.68,"endTime":3.22,"midi":57.2533,"roundedMidi":57,"velocity":109},{"lane":1,"startTime":2.68,"endTime":3.95,"midi":57.2368,"roundedMidi":57,"velocity":114},{"lane":2,"startTime":2.82,"endTime":3.23,"midi":54.3983,"roundedMidi":54,"velocity":115},{"lane":0,"startTime":3.23,"endTime":3.4,"midi":54.1983,"roundedMidi":54,"velocity":115},{"lane":2,"startTime":3.24,"endTime":3.4,"midi":54.1643,"roundedMidi":54,"velocity":114},{"lane":3,"startTime":3.33,"endTime":4.9,"midi":49.5552,"roundedMidi":50,"velocity":114},{"lane":0,"startTime":3.4,"endTime":3.95,"midi":54.1983,"roundedMidi":54,"velocity":106},{"lane":2,"startTime":3.44,"endTime":3.77,"midi":52.1983,"roundedMidi":52,"velocity":115},{"lane":2,"startTime":3.88,"endTime":4.17,"midi":52.1983,"roundedMidi":52,"velocity":90},{"lane":1,"startTime":3.95,"endTime":4.38,"midi":54.3983,"roundedMidi":54,"velocity":104},{"lane":0,"startTime":4.03,"endTime":5.4,"midi":57.118,"roundedMidi":57,"velocity":114},{"lane":2,"startTime":4.21,"endTime":4.32,"midi":51.9983,"roundedMidi":52,"velocity":84},{"lane":1,"startTime":4.42,"endTime":5.35,"midi":53.8972,"roundedMidi":54,"velocity":114},{"lane":2,"startTime":4.43,"endTime":5.4,"midi":52.7651,"roundedMidi":53,"velocity":114},{"lane":3,"startTime":4.92,"endTime":5.01,"midi":48.3983,"roundedMidi":48,"velocity":101},{"lane":3,"startTime":5.01,"endTime":5.13,"midi":49.3983,"roundedMidi":49,"velocity":116},{"lane":3,"startTime":5.28,"endTime":5.51,"midi":49.3983,"roundedMidi":49,"velocity":100},{"lane":1,"startTime":5.35,"endTime":5.46,"midi":55.037,"roundedMidi":55,"velocity":114},{"lane":0,"startTime":5.79,"endTime":5.85,"midi":57.3983,"roundedMidi":57,"velocity":93},{"lane":1,"startTime":5.92,"endTime":7.21,"midi":55.3308,"roundedMidi":55,"velocity":114},{"lane":2,"startTime":5.92,"endTime":6.61,"midi":50.5983,"roundedMidi":51,"velocity":110},{"lane":0,"startTime":5.98,"endTime":6.7,"midi":57.5983,"roundedMidi":58,"velocity":110},{"lane":3,"startTime":6.09,"endTime":6.59,"midi":47.1983,"roundedMidi":47,"velocity":94},{"lane":2,"startTime":6.76,"endTime":6.82,"midi":50.3983,"roundedMidi":50,"velocity":70},{"lane":0,"startTime":6.77,"endTime":6.85,"midi":58.5983,"roundedMidi":59,"velocity":104},{"lane":3,"startTime":6.81,"endTime":6.91,"midi":47.5983,"roundedMidi":48,"velocity":88},{"lane":0,"startTime":6.85,"endTime":7.01,"midi":59.5983,"roundedMidi":60,"velocity":75},{"lane":2,"startTime":6.86,"endTime":6.99,"midi":51.543,"roundedMidi":52,"velocity":114},{"lane":2,"startTime":6.99,"endTime":7.74,"midi":50.5892,"roundedMidi":51,"velocity":108},{"lane":3,"startTime":7.2,"endTime":7.3,"midi":47.3983,"roundedMidi":47,"velocity":96},{"lane":0,"startTime":7.21,"endTime":7.29,"midi":59.1983,"roundedMidi":59,"velocity":23},{"lane":1,"startTime":7.21,"endTime":7.49,"midi":54.5979,"roundedMidi":55,"velocity":114},{"lane":3,"startTime":7.3,"endTime":7.36,"midi":46.5983,"roundedMidi":47,"velocity":85},{"lane":0,"startTime":7.4,"endTime":7.53,"midi":58.9983,"roundedMidi":59,"velocity":27},{"lane":3,"startTime":7.4,"endTime":7.77,"midi":47.1983,"roundedMidi":47,"velocity":110},{"lane":1,"startTime":7.53,"endTime":7.96,"midi":55.5983,"roundedMidi":56,"velocity":105},{"lane":0,"startTime":7.6,"endTime":7.85,"midi":57.2733,"roundedMidi":57,"velocity":114},{"lane":3,"startTime":7.81,"endTime":7.98,"midi":47.5983,"roundedMidi":48,"velocity":107},{"lane":0,"startTime":7.85,"endTime":8.05,"midi":56.2711,"roundedMidi":56,"velocity":114},{"lane":1,"startTime":7.99,"endTime":8.68,"midi":54.3983,"roundedMidi":54,"velocity":115},{"lane":2,"startTime":8,"endTime":8.54,"midi":49.3983,"roundedMidi":49,"velocity":116},{"lane":3,"startTime":8.04,"endTime":9.27,"midi":44.5962,"roundedMidi":45,"velocity":114},{"lane":0,"startTime":8.08,"endTime":8.22,"midi":57.1983,"roundedMidi":57,"velocity":86},{"lane":0,"startTime":8.36,"endTime":8.43,"midi":57.3983,"roundedMidi":57,"velocity":77},{"lane":0,"startTime":8.46,"endTime":8.54,"midi":57.3983,"roundedMidi":57,"velocity":80},{"lane":0,"startTime":8.57,"endTime":9.11,"midi":57.2134,"roundedMidi":57,"velocity":114},{"lane":2,"startTime":8.59,"endTime":8.72,"midi":49.7983,"roundedMidi":50,"velocity":105},{"lane":1,"startTime":8.68,"endTime":8.76,"midi":53.5983,"roundedMidi":54,"velocity":117},{"lane":1,"startTime":8.76,"endTime":8.86,"midi":54.7983,"roundedMidi":55,"velocity":106},{"lane":2,"startTime":8.78,"endTime":8.97,"midi":49.7983,"roundedMidi":50,"velocity":106},{"lane":1,"startTime":8.86,"endTime":8.95,"midi":53.5983,"roundedMidi":54,"velocity":112},{"lane":2,"startTime":9.05,"endTime":9.18,"midi":50.1983,"roundedMidi":50,"velocity":103},{"lane":1,"startTime":9.07,"endTime":9.18,"midi":53.7983,"roundedMidi":54,"velocity":99},{"lane":0,"startTime":9.11,"endTime":9.72,"midi":57.3027,"roundedMidi":57,"velocity":114},{"lane":1,"startTime":9.24,"endTime":9.72,"midi":54.2675,"roundedMidi":54,"velocity":114},{"lane":2,"startTime":9.27,"endTime":9.34,"midi":50.4979,"roundedMidi":50,"velocity":114},{"lane":3,"startTime":9.27,"endTime":9.69,"midi":45.4195,"roundedMidi":45,"velocity":114},{"lane":2,"startTime":9.34,"endTime":9.39,"midi":49.5224,"roundedMidi":50,"velocity":114},{"lane":2,"startTime":9.39,"endTime":9.47,"midi":50.8345,"roundedMidi":51,"velocity":114},{"lane":2,"startTime":9.47,"endTime":9.72,"midi":49.3476,"roundedMidi":49,"velocity":114},{"lane":3,"startTime":9.69,"endTime":9.75,"midi":44.5134,"roundedMidi":45,"velocity":114},{"lane":1,"startTime":10.7,"endTime":11.11,"midi":59.3983,"roundedMidi":59,"velocity":106},{"lane":0,"startTime":10.72,"endTime":11.37,"midi":64.477,"roundedMidi":64,"velocity":114},{"lane":3,"startTime":10.72,"endTime":10.83,"midi":42.5068,"roundedMidi":43,"velocity":114},{"lane":2,"startTime":10.78,"endTime":11.5,"midi":50.5983,"roundedMidi":51,"velocity":109},{"lane":3,"startTime":10.83,"endTime":11.04,"midi":43.587,"roundedMidi":44,"velocity":114},{"lane":3,"startTime":11.04,"endTime":11.37,"midi":42.2726,"roundedMidi":42,"velocity":114},{"lane":1,"startTime":11.14,"endTime":11.31,"midi":59.1983,"roundedMidi":59,"velocity":101},{"lane":3,"startTime":11.37,"endTime":11.76,"midi":43.8903,"roundedMidi":44,"velocity":114},{"lane":0,"startTime":11.39,"endTime":11.47,"midi":64.3983,"roundedMidi":64,"velocity":97},{"lane":1,"startTime":11.42,"endTime":12.17,"midi":59.34,"roundedMidi":59,"velocity":114},{"lane":0,"startTime":11.45,"endTime":11.81,"midi":64.3711,"roundedMidi":64,"velocity":114},{"lane":2,"startTime":11.74,"endTime":11.84,"midi":50.7983,"roundedMidi":51,"velocity":87},{"lane":3,"startTime":11.76,"endTime":12.14,"midi":42.318,"roundedMidi":42,"velocity":114},{"lane":0,"startTime":11.83,"endTime":12.15,"midi":64.3983,"roundedMidi":64,"velocity":103},{"lane":2,"startTime":11.9,"endTime":12,"midi":50.3983,"roundedMidi":50,"velocity":107},{"lane":3,"startTime":12.14,"endTime":12.26,"midi":43.5488,"roundedMidi":44,"velocity":114},{"lane":2,"startTime":12.16,"endTime":12.97,"midi":52.9115,"roundedMidi":53,"velocity":114},{"lane":0,"startTime":12.22,"endTime":12.67,"midi":64.3983,"roundedMidi":64,"velocity":105},{"lane":1,"startTime":12.22,"endTime":12.69,"midi":55.1983,"roundedMidi":55,"velocity":108},{"lane":3,"startTime":12.32,"endTime":12.4,"midi":46.7983,"roundedMidi":47,"velocity":105},{"lane":3,"startTime":12.4,"endTime":12.49,"midi":47.7983,"roundedMidi":48,"velocity":116},{"lane":3,"startTime":12.56,"endTime":12.72,"midi":47.5983,"roundedMidi":48,"velocity":113},{"lane":0,"startTime":12.75,"endTime":12.88,"midi":62.3925,"roundedMidi":62,"velocity":114},{"lane":0,"startTime":12.88,"endTime":13.46,"midi":61.3232,"roundedMidi":61,"velocity":114},{"lane":1,"startTime":12.92,"endTime":14.3,"midi":57.1983,"roundedMidi":57,"velocity":117},{"lane":3,"startTime":12.92,"endTime":13.73,"midi":45.3983,"roundedMidi":45,"velocity":44},{"lane":2,"startTime":12.97,"endTime":13.15,"midi":52.0395,"roundedMidi":52,"velocity":114},{"lane":2,"startTime":13.15,"endTime":14.29,"midi":52.5983,"roundedMidi":53,"velocity":114},{"lane":0,"startTime":13.5,"endTime":13.6,"midi":61.5983,"roundedMidi":62,"velocity":84},{"lane":0,"startTime":13.68,"endTime":13.75,"midi":61.3983,"roundedMidi":61,"velocity":89},{"lane":3,"startTime":13.77,"endTime":14.3,"midi":45.3983,"roundedMidi":45,"velocity":95},{"lane":0,"startTime":13.87,"endTime":13.94,"midi":61.3983,"roundedMidi":61,"velocity":92},{"lane":0,"startTime":13.92,"endTime":14.11,"midi":61.5552,"roundedMidi":62,"velocity":114},{"lane":0,"startTime":14.11,"endTime":14.27,"midi":61.3983,"roundedMidi":61,"velocity":106},{"lane":0,"startTime":14.34,"endTime":14.49,"midi":61.345,"roundedMidi":61,"velocity":114},{"lane":1,"startTime":14.34,"endTime":14.58,"midi":57.3983,"roundedMidi":57,"velocity":90},{"lane":2,"startTime":14.34,"endTime":14.42,"midi":51.9983,"roundedMidi":52,"velocity":91},{"lane":3,"startTime":14.34,"endTime":14.99,"midi":45.1983,"roundedMidi":45,"velocity":101},{"lane":0,"startTime":14.5,"endTime":14.59,"midi":60.9983,"roundedMidi":61,"velocity":86},{"lane":2,"startTime":14.6,"endTime":14.7,"midi":52.5983,"roundedMidi":53,"velocity":96},{"lane":0,"startTime":14.63,"endTime":14.78,"midi":61.3983,"roundedMidi":61,"velocity":109},{"lane":1,"startTime":14.63,"endTime":14.69,"midi":57.3983,"roundedMidi":57,"velocity":80},{"lane":2,"startTime":14.69,"endTime":15.12,"midi":52.6134,"roundedMidi":53,"velocity":114},{"lane":1,"startTime":14.76,"endTime":14.87,"midi":57.3983,"roundedMidi":57,"velocity":87},{"lane":0,"startTime":14.86,"endTime":15.06,"midi":61.5983,"roundedMidi":62,"velocity":99},{"lane":1,"startTime":14.93,"endTime":14.99,"midi":57.3983,"roundedMidi":57,"velocity":44},{"lane":3,"startTime":15.07,"endTime":16.09,"midi":45.2887,"roundedMidi":45,"velocity":114},{"lane":0,"startTime":15.1,"endTime":16.26,"midi":62.0683,"roundedMidi":62,"velocity":114},{"lane":2,"startTime":15.12,"endTime":15.37,"midi":53.2262,"roundedMidi":53,"velocity":114},{"lane":1,"startTime":15.14,"endTime":15.75,"midi":55.1983,"roundedMidi":55,"velocity":109},{"lane":2,"startTime":15.53,"endTime":15.84,"midi":52.1983,"roundedMidi":52,"velocity":98},{"lane":1,"startTime":15.75,"endTime":15.81,"midi":55.9983,"roundedMidi":56,"velocity":120},{"lane":1,"startTime":15.81,"endTime":16.53,"midi":55.1983,"roundedMidi":55,"velocity":92},{"lane":2,"startTime":15.97,"endTime":16.04,"midi":52.3983,"roundedMidi":52,"velocity":80},{"lane":2,"startTime":16.04,"endTime":16.38,"midi":53.1695,"roundedMidi":53,"velocity":114},{"lane":3,"startTime":16.09,"endTime":17.5,"midi":44.3836,"roundedMidi":44,"velocity":114},{"lane":0,"startTime":16.28,"endTime":16.35,"midi":62.1983,"roundedMidi":62,"velocity":84},{"lane":2,"startTime":16.38,"endTime":16.53,"midi":51.9831,"roundedMidi":52,"velocity":114},{"lane":0,"startTime":16.47,"endTime":16.8,"midi":62.1983,"roundedMidi":62,"velocity":101},{"lane":2,"startTime":16.53,"endTime":16.64,"midi":53.3725,"roundedMidi":53,"velocity":114},{"lane":2,"startTime":16.67,"endTime":16.75,"midi":52.7983,"roundedMidi":53,"velocity":94},{"lane":1,"startTime":16.72,"endTime":17.37,"midi":55.3983,"roundedMidi":55,"velocity":116},{"lane":0,"startTime":16.91,"endTime":17.41,"midi":62.1983,"roundedMidi":62,"velocity":120},{"lane":2,"startTime":16.94,"endTime":17.4,"midi":52.3983,"roundedMidi":52,"velocity":119},{"lane":0,"startTime":17.58,"endTime":18.48,"midi":60.3983,"roundedMidi":60,"velocity":117},{"lane":1,"startTime":17.59,"endTime":18.62,"midi":57.1983,"roundedMidi":57,"velocity":105},{"lane":2,"startTime":17.61,"endTime":18.61,"midi":54.3983,"roundedMidi":54,"velocity":113},{"lane":3,"startTime":17.66,"endTime":19.97,"midi":44.2983,"roundedMidi":44,"velocity":114},{"lane":0,"startTime":18.52,"endTime":19.93,"midi":60.3983,"roundedMidi":60,"velocity":104},{"lane":2,"startTime":18.61,"endTime":18.7,"midi":55.3983,"roundedMidi":55,"velocity":111},{"lane":1,"startTime":18.66,"endTime":19.91,"midi":57.111,"roundedMidi":57,"velocity":114},{"lane":2,"startTime":18.7,"endTime":19.39,"midi":54.3983,"roundedMidi":54,"velocity":119},{"lane":2,"startTime":19.45,"endTime":19.56,"midi":54.9983,"roundedMidi":55,"velocity":115},{"lane":2,"startTime":19.56,"endTime":19.68,"midi":54.1983,"roundedMidi":54,"velocity":120},{"lane":2,"startTime":19.68,"endTime":19.75,"midi":54.9983,"roundedMidi":55,"velocity":114},{"lane":2,"startTime":19.84,"endTime":19.92,"midi":54.1983,"roundedMidi":54,"velocity":92},{"lane":2,"startTime":19.96,"endTime":20.08,"midi":54.1983,"roundedMidi":54,"velocity":90},{"lane":0,"startTime":19.99,"endTime":20.21,"midi":59.3983,"roundedMidi":59,"velocity":88},{"lane":1,"startTime":20.02,"endTime":20.85,"midi":57.2029,"roundedMidi":57,"velocity":114},{"lane":3,"startTime":20.02,"endTime":20.53,"midi":44.0612,"roundedMidi":44,"velocity":114},{"lane":2,"startTime":20.1,"endTime":20.31,"midi":55.3305,"roundedMidi":55,"velocity":114},{"lane":0,"startTime":20.2,"endTime":21.06,"midi":59.7175,"roundedMidi":60,"velocity":114},{"lane":2,"startTime":20.31,"endTime":20.38,"midi":54.2655,"roundedMidi":54,"velocity":114},{"lane":2,"startTime":20.39,"endTime":20.48,"midi":53.9983,"roundedMidi":54,"velocity":76},{"lane":2,"startTime":20.49,"endTime":20.66,"midi":51.4085,"roundedMidi":51,"velocity":114},{"lane":3,"startTime":20.49,"endTime":20.54,"midi":43.1983,"roundedMidi":43,"velocity":21},{"lane":3,"startTime":20.53,"endTime":20.62,"midi":42.798,"roundedMidi":43,"velocity":114},{"lane":2,"startTime":20.69,"endTime":20.82,"midi":49.0544,"roundedMidi":49,"velocity":114},{"lane":3,"startTime":20.7,"endTime":20.97,"midi":44.2351,"roundedMidi":44,"velocity":114},{"lane":2,"startTime":20.82,"endTime":20.97,"midi":50.6783,"roundedMidi":51,"velocity":114},{"lane":1,"startTime":20.85,"endTime":20.91,"midi":55.9829,"roundedMidi":56,"velocity":114},{"lane":3,"startTime":20.96,"endTime":21.14,"midi":43.2814,"roundedMidi":43,"velocity":114},{"lane":2,"startTime":20.97,"endTime":21.09,"midi":49.2854,"roundedMidi":49,"velocity":114},{"lane":1,"startTime":20.98,"endTime":21.1,"midi":55.1983,"roundedMidi":55,"velocity":101},{"lane":0,"startTime":21.08,"endTime":21.38,"midi":58.9707,"roundedMidi":59,"velocity":114},{"lane":1,"startTime":21.1,"endTime":21.64,"midi":55.3983,"roundedMidi":55,"velocity":110},{"lane":2,"startTime":21.1,"endTime":21.64,"midi":50.3983,"roundedMidi":50,"velocity":92},{"lane":3,"startTime":21.14,"endTime":21.59,"midi":44.1506,"roundedMidi":44,"velocity":114},{"lane":0,"startTime":21.4,"endTime":21.79,"midi":59.4954,"roundedMidi":59,"velocity":114},{"lane":3,"startTime":21.59,"endTime":21.77,"midi":42.3568,"roundedMidi":42,"velocity":114},{"lane":2,"startTime":21.64,"endTime":21.71,"midi":51.817,"roundedMidi":52,"velocity":114},{"lane":2,"startTime":21.72,"endTime":21.8,"midi":54.4252,"roundedMidi":54,"velocity":114},{"lane":1,"startTime":21.75,"endTime":21.81,"midi":57.3983,"roundedMidi":57,"velocity":91},{"lane":2,"startTime":21.78,"endTime":22.38,"midi":54.4425,"roundedMidi":54,"velocity":114},{"lane":0,"startTime":21.79,"endTime":22.03,"midi":60.2631,"roundedMidi":60,"velocity":114},{"lane":3,"startTime":21.82,"endTime":22.32,"midi":42.2621,"roundedMidi":42,"velocity":114},{"lane":1,"startTime":21.9,"endTime":22,"midi":56.9983,"roundedMidi":57,"velocity":82},{"lane":0,"startTime":22.03,"endTime":22.3,"midi":59.3871,"roundedMidi":59,"velocity":114},{"lane":1,"startTime":22.1,"endTime":22.2,"midi":57.3983,"roundedMidi":57,"velocity":92},{"lane":1,"startTime":22.23,"endTime":22.48,"midi":57.1743,"roundedMidi":57,"velocity":114},{"lane":0,"startTime":22.32,"endTime":22.37,"midi":61.5747,"roundedMidi":62,"velocity":114},{"lane":3,"startTime":22.32,"endTime":22.39,"midi":42.2762,"roundedMidi":42,"velocity":114},{"lane":0,"startTime":22.37,"endTime":22.5,"midi":62.8144,"roundedMidi":63,"velocity":114},{"lane":3,"startTime":22.4,"endTime":22.5,"midi":39.9647,"roundedMidi":40,"velocity":114},{"lane":2,"startTime":22.43,"endTime":23.61,"midi":47.6736,"roundedMidi":48,"velocity":114},{"lane":1,"startTime":22.48,"endTime":22.77,"midi":56.3175,"roundedMidi":56,"velocity":114},{"lane":0,"startTime":22.49,"endTime":23.27,"midi":62.5949,"roundedMidi":63,"velocity":114},{"lane":3,"startTime":22.49,"endTime":23.59,"midi":39.9673,"roundedMidi":40,"velocity":114},{"lane":1,"startTime":22.81,"endTime":22.99,"midi":55.3983,"roundedMidi":55,"velocity":89},{"lane":1,"startTime":23.1,"endTime":23.18,"midi":55.5983,"roundedMidi":56,"velocity":87},{"lane":1,"startTime":23.18,"endTime":23.52,"midi":55.3983,"roundedMidi":55,"velocity":102},{"lane":0,"startTime":23.28,"endTime":23.56,"midi":62.3983,"roundedMidi":62,"velocity":91},{"lane":0,"startTime":23.61,"endTime":23.97,"midi":61.6037,"roundedMidi":62,"velocity":114},{"lane":1,"startTime":23.61,"endTime":23.87,"midi":57.3983,"roundedMidi":57,"velocity":96},{"lane":2,"startTime":23.61,"endTime":23.97,"midi":52.054,"roundedMidi":52,"velocity":114},{"lane":3,"startTime":23.61,"endTime":23.68,"midi":40.287,"roundedMidi":40,"velocity":114},{"lane":3,"startTime":23.67,"endTime":24,"midi":42.1677,"roundedMidi":42,"velocity":114},{"lane":1,"startTime":23.9,"endTime":24,"midi":55.3606,"roundedMidi":55,"velocity":114},{"lane":0,"startTime":23.96,"endTime":24.64,"midi":59.1983,"roundedMidi":59,"velocity":118},{"lane":3,"startTime":23.99,"endTime":24.74,"midi":42.318,"roundedMidi":42,"velocity":114},{"lane":2,"startTime":24.01,"endTime":24.53,"midi":50.3983,"roundedMidi":50,"velocity":109},{"lane":1,"startTime":24.03,"endTime":24.65,"midi":55.3983,"roundedMidi":55,"velocity":107},{"lane":1,"startTime":24.64,"endTime":24.73,"midi":54.5935,"roundedMidi":55,"velocity":114},{"lane":2,"startTime":24.64,"endTime":24.89,"midi":49.5291,"roundedMidi":50,"velocity":114},{"lane":1,"startTime":24.73,"endTime":24.8,"midi":55.8018,"roundedMidi":56,"velocity":114},{"lane":0,"startTime":24.74,"endTime":25.39,"midi":57.1983,"roundedMidi":57,"velocity":123},{"lane":2,"startTime":24.79,"endTime":24.92,"midi":49.16,"roundedMidi":49,"velocity":114},{"lane":3,"startTime":24.81,"endTime":24.89,"midi":48.1519,"roundedMidi":48,"velocity":114},{"lane":1,"startTime":24.84,"endTime":24.89,"midi":55.9582,"roundedMidi":56,"velocity":114},{"lane":3,"startTime":24.86,"endTime":24.94,"midi":48.9983,"roundedMidi":49,"velocity":111},{"lane":1,"startTime":24.9,"endTime":24.95,"midi":54.1983,"roundedMidi":54,"velocity":84},{"lane":2,"startTime":24.92,"endTime":25.12,"midi":50.1551,"roundedMidi":50,"velocity":114},{"lane":3,"startTime":24.98,"endTime":25.16,"midi":48.9983,"roundedMidi":49,"velocity":88},{"lane":1,"startTime":25,"endTime":25.15,"midi":54.1983,"roundedMidi":54,"velocity":90},{"lane":2,"startTime":25.05,"endTime":25.47,"midi":49.5368,"roundedMidi":50,"velocity":114},{"lane":3,"startTime":25.14,"endTime":25.21,"midi":49.5131,"roundedMidi":50,"velocity":114},{"lane":1,"startTime":25.23,"endTime":25.31,"midi":55.7071,"roundedMidi":56,"velocity":114},{"lane":3,"startTime":25.23,"endTime":25.33,"midi":48.9983,"roundedMidi":49,"velocity":83},{"lane":1,"startTime":25.31,"endTime":25.39,"midi":54.2546,"roundedMidi":54,"velocity":114},{"lane":3,"startTime":25.32,"endTime":25.45,"midi":49.2906,"roundedMidi":49,"velocity":114},{"lane":1,"startTime":25.38,"endTime":25.46,"midi":54.7983,"roundedMidi":55,"velocity":84},{"lane":1,"startTime":25.44,"endTime":25.67,"midi":54.8722,"roundedMidi":55,"velocity":114},{"lane":0,"startTime":25.45,"endTime":25.59,"midi":57.3983,"roundedMidi":57,"velocity":102},{"lane":3,"startTime":25.45,"endTime":25.51,"midi":48.3983,"roundedMidi":48,"velocity":80},{"lane":3,"startTime":25.49,"endTime":25.54,"midi":45.9739,"roundedMidi":46,"velocity":114},{"lane":2,"startTime":25.53,"endTime":25.98,"midi":49.8214,"roundedMidi":50,"velocity":113},{"lane":3,"startTime":25.54,"endTime":25.6,"midi":44.8866,"roundedMidi":45,"velocity":114},{"lane":3,"startTime":25.6,"endTime":25.88,"midi":46.146,"roundedMidi":46,"velocity":114},{"lane":0,"startTime":25.65,"endTime":25.92,"midi":57.1983,"roundedMidi":57,"velocity":110},{"lane":1,"startTime":25.67,"endTime":25.86,"midi":53.9757,"roundedMidi":54,"velocity":114},{"lane":1,"startTime":25.86,"endTime":25.92,"midi":55.2191,"roundedMidi":55,"velocity":114},{"lane":3,"startTime":25.88,"endTime":25.98,"midi":44.3264,"roundedMidi":44,"velocity":114},{"lane":1,"startTime":25.97,"endTime":26.32,"midi":55.5983,"roundedMidi":56,"velocity":112},{"lane":0,"startTime":25.99,"endTime":26.3,"midi":58.9983,"roundedMidi":59,"velocity":105},{"lane":3,"startTime":25.99,"endTime":26.09,"midi":47.5983,"roundedMidi":48,"velocity":46},{"lane":2,"startTime":26.01,"endTime":26.39,"midi":50.1983,"roundedMidi":50,"velocity":103},{"lane":3,"startTime":26.24,"endTime":26.33,"midi":47.3983,"roundedMidi":47,"velocity":40},{"lane":1,"startTime":26.32,"endTime":26.74,"midi":54.3983,"roundedMidi":54,"velocity":111},{"lane":0,"startTime":26.34,"endTime":26.92,"midi":56.9983,"roundedMidi":57,"velocity":116},{"lane":3,"startTime":26.35,"endTime":27.8,"midi":48.1757,"roundedMidi":48,"velocity":114},{"lane":2,"startTime":26.42,"endTime":26.89,"midi":49.5983,"roundedMidi":50,"velocity":118},{"lane":1,"startTime":26.88,"endTime":27.21,"midi":54.1816,"roundedMidi":54,"velocity":113},{"lane":2,"startTime":26.88,"endTime":27.06,"midi":49.9852,"roundedMidi":50,"velocity":114},{"lane":0,"startTime":26.94,"endTime":27.76,"midi":56.9823,"roundedMidi":57,"velocity":114},{"lane":2,"startTime":27.07,"endTime":27.58,"midi":50.3983,"roundedMidi":50,"velocity":117},{"lane":1,"startTime":27.24,"endTime":27.51,"midi":53.9983,"roundedMidi":54,"velocity":97},{"lane":1,"startTime":27.51,"endTime":27.71,"midi":54.9983,"roundedMidi":55,"velocity":104},{"lane":2,"startTime":27.58,"endTime":27.63,"midi":49.3983,"roundedMidi":49,"velocity":84},{"lane":2,"startTime":27.63,"endTime":27.72,"midi":50.5983,"roundedMidi":51,"velocity":118},{"lane":1,"startTime":27.76,"endTime":27.87,"midi":58.1352,"roundedMidi":58,"velocity":114},{"lane":0,"startTime":27.85,"endTime":27.92,"midi":62.3699,"roundedMidi":62,"velocity":114},{"lane":1,"startTime":27.87,"endTime":27.97,"midi":60.3983,"roundedMidi":60,"velocity":89},{"lane":2,"startTime":27.87,"endTime":28.03,"midi":56.4095,"roundedMidi":56,"velocity":114},{"lane":3,"startTime":27.87,"endTime":27.95,"midi":46.1208,"roundedMidi":46,"velocity":114},{"lane":3,"startTime":27.92,"endTime":28.51,"midi":44.9983,"roundedMidi":45,"velocity":117},{"lane":0,"startTime":27.97,"endTime":28.71,"midi":64.3983,"roundedMidi":64,"velocity":93},{"lane":1,"startTime":27.97,"endTime":28.49,"midi":60.3983,"roundedMidi":60,"velocity":103},{"lane":2,"startTime":28.03,"endTime":28.21,"midi":55.3724,"roundedMidi":55,"velocity":114},{"lane":2,"startTime":28.21,"endTime":28.62,"midi":55.8359,"roundedMidi":56,"velocity":114},{"lane":1,"startTime":28.56,"endTime":28.68,"midi":60.3298,"roundedMidi":60,"velocity":114},{"lane":3,"startTime":28.56,"endTime":28.69,"midi":44.9983,"roundedMidi":45,"velocity":99},{"lane":2,"startTime":28.62,"endTime":28.73,"midi":54.5983,"roundedMidi":55,"velocity":99},{"lane":0,"startTime":28.7,"endTime":28.89,"midi":62.384,"roundedMidi":62,"velocity":114},{"lane":1,"startTime":28.7,"endTime":28.76,"midi":60.1983,"roundedMidi":60,"velocity":75},{"lane":3,"startTime":28.78,"endTime":29.37,"midi":44.5983,"roundedMidi":45,"velocity":95},{"lane":2,"startTime":28.79,"endTime":30.03,"midi":54.3983,"roundedMidi":54,"velocity":108},{"lane":0,"startTime":28.89,"endTime":29.17,"midi":63.3819,"roundedMidi":63,"velocity":114},{"lane":1,"startTime":28.91,"endTime":29.24,"midi":60.3544,"roundedMidi":60,"velocity":109},{"lane":0,"startTime":29.17,"endTime":29.27,"midi":62.5889,"roundedMidi":63,"velocity":114},{"lane":1,"startTime":29.27,"endTime":29.47,"midi":60.3983,"roundedMidi":60,"velocity":79},{"lane":0,"startTime":29.35,"endTime":31.19,"midi":62.5063,"roundedMidi":63,"velocity":114},{"lane":3,"startTime":29.38,"endTime":29.46,"midi":43.8056,"roundedMidi":44,"velocity":114},{"lane":3,"startTime":29.46,"endTime":29.99,"midi":42.3889,"roundedMidi":42,"velocity":114},{"lane":1,"startTime":29.5,"endTime":30.5,"midi":59.3983,"roundedMidi":59,"velocity":114},{"lane":3,"startTime":29.99,"endTime":30.15,"midi":43.6051,"roundedMidi":44,"velocity":114},{"lane":2,"startTime":30.03,"endTime":30.08,"midi":53.3983,"roundedMidi":53,"velocity":89},{"lane":2,"startTime":30.12,"endTime":30.17,"midi":54.7983,"roundedMidi":55,"velocity":95},{"lane":3,"startTime":30.15,"endTime":30.41,"midi":42.0251,"roundedMidi":42,"velocity":114},{"lane":2,"startTime":30.23,"endTime":30.36,"midi":53.9983,"roundedMidi":54,"velocity":110},{"lane":3,"startTime":30.26,"endTime":30.31,"midi":44.3459,"roundedMidi":44,"velocity":114},{"lane":2,"startTime":30.39,"endTime":30.44,"midi":54.9983,"roundedMidi":55,"velocity":84},{"lane":3,"startTime":30.41,"endTime":30.51,"midi":43.6908,"roundedMidi":44,"velocity":114},{"lane":2,"startTime":30.44,"endTime":30.49,"midi":53.9983,"roundedMidi":54,"velocity":90},{"lane":2,"startTime":30.47,"endTime":30.63,"midi":54.7029,"roundedMidi":55,"velocity":114},{"lane":1,"startTime":30.53,"endTime":31.11,"midi":59.3983,"roundedMidi":59,"velocity":77},{"lane":3,"startTime":30.53,"endTime":31.47,"midi":47.3983,"roundedMidi":47,"velocity":109},{"lane":2,"startTime":30.65,"endTime":30.73,"midi":53.7983,"roundedMidi":54,"velocity":111},{"lane":2,"startTime":30.73,"endTime":30.8,"midi":55.3983,"roundedMidi":55,"velocity":110},{"lane":2,"startTime":30.91,"endTime":30.97,"midi":54.954,"roundedMidi":55,"velocity":114},{"lane":2,"startTime":30.97,"endTime":31.17,"midi":54.3349,"roundedMidi":54,"velocity":114},{"lane":1,"startTime":31.15,"endTime":31.57,"midi":59.2158,"roundedMidi":59,"velocity":112},{"lane":2,"startTime":31.17,"endTime":31.51,"midi":53.7727,"roundedMidi":54,"velocity":114},{"lane":0,"startTime":31.19,"endTime":31.45,"midi":62.0627,"roundedMidi":62,"velocity":114},{"lane":3,"startTime":31.52,"endTime":31.8,"midi":47.1983,"roundedMidi":47,"velocity":113}]}
+{
+  "sampleRate": 48000,
+  "durationSeconds": 32,
+  "hopSeconds": 0.01,
+  "bpm": 96,
+  "timeSigNum": 4,
+  "timeSigDen": 4,
+  "numVoices": 4,
+  "statusMessage": "4 voices separated, 300 notes",
+  "notes": [
+    {
+      "lane": 0,
+      "startTime": 1.08,
+      "endTime": 2.12,
+      "midi": 57.3983,
+      "roundedMidi": 57,
+      "velocity": 114
+    },
+    {
+      "lane": 0,
+      "startTime": 2.12,
+      "endTime": 2.68,
+      "midi": 59.3983,
+      "roundedMidi": 59,
+      "velocity": 111
+    },
+    {
+      "lane": 0,
+      "startTime": 2.68,
+      "endTime": 3.95,
+      "midi": 57.2533,
+      "roundedMidi": 57,
+      "velocity": 109
+    },
+    {
+      "lane": 0,
+      "startTime": 4.03,
+      "endTime": 5.4,
+      "midi": 57.118,
+      "roundedMidi": 57,
+      "velocity": 114
+    },
+    {
+      "lane": 0,
+      "startTime": 5.79,
+      "endTime": 5.85,
+      "midi": 57.3983,
+      "roundedMidi": 57,
+      "velocity": 93
+    },
+    {
+      "lane": 0,
+      "startTime": 5.98,
+      "endTime": 6.7,
+      "midi": 57.5983,
+      "roundedMidi": 58,
+      "velocity": 110
+    },
+    {
+      "lane": 0,
+      "startTime": 6.77,
+      "endTime": 6.85,
+      "midi": 58.5983,
+      "roundedMidi": 59,
+      "velocity": 104
+    },
+    {
+      "lane": 0,
+      "startTime": 6.85,
+      "endTime": 7.01,
+      "midi": 59.5983,
+      "roundedMidi": 60,
+      "velocity": 75
+    },
+    {
+      "lane": 0,
+      "startTime": 7.21,
+      "endTime": 7.29,
+      "midi": 59.1983,
+      "roundedMidi": 59,
+      "velocity": 23
+    },
+    {
+      "lane": 0,
+      "startTime": 7.4,
+      "endTime": 7.53,
+      "midi": 58.9983,
+      "roundedMidi": 59,
+      "velocity": 27
+    },
+    {
+      "lane": 0,
+      "startTime": 7.6,
+      "endTime": 7.85,
+      "midi": 57.2733,
+      "roundedMidi": 57,
+      "velocity": 114
+    },
+    {
+      "lane": 0,
+      "startTime": 7.85,
+      "endTime": 8.05,
+      "midi": 56.2711,
+      "roundedMidi": 56,
+      "velocity": 114
+    },
+    {
+      "lane": 0,
+      "startTime": 8.08,
+      "endTime": 8.22,
+      "midi": 57.1983,
+      "roundedMidi": 57,
+      "velocity": 86
+    },
+    {
+      "lane": 0,
+      "startTime": 8.36,
+      "endTime": 8.43,
+      "midi": 57.3983,
+      "roundedMidi": 57,
+      "velocity": 77
+    },
+    {
+      "lane": 0,
+      "startTime": 8.46,
+      "endTime": 8.54,
+      "midi": 57.3983,
+      "roundedMidi": 57,
+      "velocity": 80
+    },
+    {
+      "lane": 0,
+      "startTime": 8.57,
+      "endTime": 9.11,
+      "midi": 57.2134,
+      "roundedMidi": 57,
+      "velocity": 114
+    },
+    {
+      "lane": 0,
+      "startTime": 9.11,
+      "endTime": 9.72,
+      "midi": 57.3027,
+      "roundedMidi": 57,
+      "velocity": 114
+    },
+    {
+      "lane": 0,
+      "startTime": 10.72,
+      "endTime": 11.37,
+      "midi": 64.477,
+      "roundedMidi": 64,
+      "velocity": 114
+    },
+    {
+      "lane": 0,
+      "startTime": 11.39,
+      "endTime": 11.47,
+      "midi": 64.3983,
+      "roundedMidi": 64,
+      "velocity": 97
+    },
+    {
+      "lane": 0,
+      "startTime": 11.45,
+      "endTime": 11.81,
+      "midi": 64.3711,
+      "roundedMidi": 64,
+      "velocity": 114
+    },
+    {
+      "lane": 0,
+      "startTime": 11.83,
+      "endTime": 12.15,
+      "midi": 64.3983,
+      "roundedMidi": 64,
+      "velocity": 103
+    },
+    {
+      "lane": 0,
+      "startTime": 12.22,
+      "endTime": 12.67,
+      "midi": 64.3983,
+      "roundedMidi": 64,
+      "velocity": 105
+    },
+    {
+      "lane": 0,
+      "startTime": 12.75,
+      "endTime": 12.88,
+      "midi": 62.3925,
+      "roundedMidi": 62,
+      "velocity": 114
+    },
+    {
+      "lane": 0,
+      "startTime": 12.88,
+      "endTime": 13.46,
+      "midi": 61.3232,
+      "roundedMidi": 61,
+      "velocity": 114
+    },
+    {
+      "lane": 0,
+      "startTime": 13.5,
+      "endTime": 13.6,
+      "midi": 61.5983,
+      "roundedMidi": 62,
+      "velocity": 84
+    },
+    {
+      "lane": 0,
+      "startTime": 13.68,
+      "endTime": 13.75,
+      "midi": 61.3983,
+      "roundedMidi": 61,
+      "velocity": 89
+    },
+    {
+      "lane": 0,
+      "startTime": 13.87,
+      "endTime": 13.94,
+      "midi": 61.3983,
+      "roundedMidi": 61,
+      "velocity": 92
+    },
+    {
+      "lane": 0,
+      "startTime": 13.92,
+      "endTime": 14.11,
+      "midi": 61.5552,
+      "roundedMidi": 62,
+      "velocity": 114
+    },
+    {
+      "lane": 0,
+      "startTime": 14.11,
+      "endTime": 14.27,
+      "midi": 61.3983,
+      "roundedMidi": 61,
+      "velocity": 106
+    },
+    {
+      "lane": 0,
+      "startTime": 14.34,
+      "endTime": 14.49,
+      "midi": 61.345,
+      "roundedMidi": 61,
+      "velocity": 114
+    },
+    {
+      "lane": 0,
+      "startTime": 14.5,
+      "endTime": 14.59,
+      "midi": 60.9983,
+      "roundedMidi": 61,
+      "velocity": 86
+    },
+    {
+      "lane": 0,
+      "startTime": 14.63,
+      "endTime": 14.78,
+      "midi": 61.3983,
+      "roundedMidi": 61,
+      "velocity": 109
+    },
+    {
+      "lane": 0,
+      "startTime": 14.86,
+      "endTime": 15.06,
+      "midi": 61.5983,
+      "roundedMidi": 62,
+      "velocity": 99
+    },
+    {
+      "lane": 0,
+      "startTime": 15.1,
+      "endTime": 16.26,
+      "midi": 62.0683,
+      "roundedMidi": 62,
+      "velocity": 114
+    },
+    {
+      "lane": 0,
+      "startTime": 16.28,
+      "endTime": 16.35,
+      "midi": 62.1983,
+      "roundedMidi": 62,
+      "velocity": 84
+    },
+    {
+      "lane": 0,
+      "startTime": 16.47,
+      "endTime": 16.8,
+      "midi": 62.1983,
+      "roundedMidi": 62,
+      "velocity": 101
+    },
+    {
+      "lane": 0,
+      "startTime": 16.91,
+      "endTime": 17.41,
+      "midi": 62.1983,
+      "roundedMidi": 62,
+      "velocity": 120
+    },
+    {
+      "lane": 0,
+      "startTime": 17.58,
+      "endTime": 18.48,
+      "midi": 60.3983,
+      "roundedMidi": 60,
+      "velocity": 117
+    },
+    {
+      "lane": 0,
+      "startTime": 18.52,
+      "endTime": 19.93,
+      "midi": 60.3983,
+      "roundedMidi": 60,
+      "velocity": 104
+    },
+    {
+      "lane": 0,
+      "startTime": 19.99,
+      "endTime": 20.21,
+      "midi": 59.3983,
+      "roundedMidi": 59,
+      "velocity": 88
+    },
+    {
+      "lane": 0,
+      "startTime": 20.2,
+      "endTime": 21.06,
+      "midi": 59.7175,
+      "roundedMidi": 60,
+      "velocity": 114
+    },
+    {
+      "lane": 0,
+      "startTime": 21.08,
+      "endTime": 21.38,
+      "midi": 58.9707,
+      "roundedMidi": 59,
+      "velocity": 114
+    },
+    {
+      "lane": 0,
+      "startTime": 21.4,
+      "endTime": 21.79,
+      "midi": 59.4954,
+      "roundedMidi": 59,
+      "velocity": 114
+    },
+    {
+      "lane": 0,
+      "startTime": 21.79,
+      "endTime": 22.03,
+      "midi": 60.2631,
+      "roundedMidi": 60,
+      "velocity": 114
+    },
+    {
+      "lane": 0,
+      "startTime": 22.03,
+      "endTime": 22.3,
+      "midi": 59.3871,
+      "roundedMidi": 59,
+      "velocity": 114
+    },
+    {
+      "lane": 0,
+      "startTime": 22.32,
+      "endTime": 22.37,
+      "midi": 61.5747,
+      "roundedMidi": 62,
+      "velocity": 114
+    },
+    {
+      "lane": 0,
+      "startTime": 22.37,
+      "endTime": 22.5,
+      "midi": 62.8144,
+      "roundedMidi": 63,
+      "velocity": 114
+    },
+    {
+      "lane": 0,
+      "startTime": 22.49,
+      "endTime": 23.27,
+      "midi": 62.5949,
+      "roundedMidi": 63,
+      "velocity": 114
+    },
+    {
+      "lane": 0,
+      "startTime": 23.28,
+      "endTime": 23.56,
+      "midi": 62.3983,
+      "roundedMidi": 62,
+      "velocity": 91
+    },
+    {
+      "lane": 0,
+      "startTime": 23.61,
+      "endTime": 23.97,
+      "midi": 61.6037,
+      "roundedMidi": 62,
+      "velocity": 114
+    },
+    {
+      "lane": 0,
+      "startTime": 23.96,
+      "endTime": 24.64,
+      "midi": 59.1983,
+      "roundedMidi": 59,
+      "velocity": 118
+    },
+    {
+      "lane": 0,
+      "startTime": 24.74,
+      "endTime": 25.39,
+      "midi": 57.1983,
+      "roundedMidi": 57,
+      "velocity": 123
+    },
+    {
+      "lane": 0,
+      "startTime": 25.45,
+      "endTime": 25.59,
+      "midi": 57.3983,
+      "roundedMidi": 57,
+      "velocity": 102
+    },
+    {
+      "lane": 0,
+      "startTime": 25.65,
+      "endTime": 25.92,
+      "midi": 57.1983,
+      "roundedMidi": 57,
+      "velocity": 110
+    },
+    {
+      "lane": 0,
+      "startTime": 25.99,
+      "endTime": 26.3,
+      "midi": 58.9983,
+      "roundedMidi": 59,
+      "velocity": 105
+    },
+    {
+      "lane": 0,
+      "startTime": 26.34,
+      "endTime": 26.92,
+      "midi": 56.9983,
+      "roundedMidi": 57,
+      "velocity": 116
+    },
+    {
+      "lane": 0,
+      "startTime": 26.94,
+      "endTime": 27.76,
+      "midi": 56.9823,
+      "roundedMidi": 57,
+      "velocity": 114
+    },
+    {
+      "lane": 0,
+      "startTime": 27.85,
+      "endTime": 27.92,
+      "midi": 62.3699,
+      "roundedMidi": 62,
+      "velocity": 114
+    },
+    {
+      "lane": 0,
+      "startTime": 27.97,
+      "endTime": 28.71,
+      "midi": 64.3983,
+      "roundedMidi": 64,
+      "velocity": 93
+    },
+    {
+      "lane": 0,
+      "startTime": 28.7,
+      "endTime": 28.89,
+      "midi": 62.384,
+      "roundedMidi": 62,
+      "velocity": 114
+    },
+    {
+      "lane": 0,
+      "startTime": 28.89,
+      "endTime": 29.17,
+      "midi": 63.3819,
+      "roundedMidi": 63,
+      "velocity": 114
+    },
+    {
+      "lane": 0,
+      "startTime": 29.17,
+      "endTime": 29.27,
+      "midi": 62.5889,
+      "roundedMidi": 63,
+      "velocity": 114
+    },
+    {
+      "lane": 0,
+      "startTime": 29.35,
+      "endTime": 31.19,
+      "midi": 62.5063,
+      "roundedMidi": 63,
+      "velocity": 114
+    },
+    {
+      "lane": 0,
+      "startTime": 31.19,
+      "endTime": 31.45,
+      "midi": 62.0627,
+      "roundedMidi": 62,
+      "velocity": 114
+    },
+    {
+      "lane": 1,
+      "startTime": 1.12,
+      "endTime": 2.19,
+      "midi": 57.245,
+      "roundedMidi": 57,
+      "velocity": 114
+    },
+    {
+      "lane": 1,
+      "startTime": 2.21,
+      "endTime": 2.66,
+      "midi": 57.2235,
+      "roundedMidi": 57,
+      "velocity": 114
+    },
+    {
+      "lane": 1,
+      "startTime": 2.68,
+      "endTime": 3.22,
+      "midi": 57.2368,
+      "roundedMidi": 57,
+      "velocity": 114
+    },
+    {
+      "lane": 1,
+      "startTime": 3.23,
+      "endTime": 3.4,
+      "midi": 54.1983,
+      "roundedMidi": 54,
+      "velocity": 115
+    },
+    {
+      "lane": 1,
+      "startTime": 3.4,
+      "endTime": 3.95,
+      "midi": 54.1983,
+      "roundedMidi": 54,
+      "velocity": 106
+    },
+    {
+      "lane": 1,
+      "startTime": 3.95,
+      "endTime": 4.38,
+      "midi": 54.3983,
+      "roundedMidi": 54,
+      "velocity": 104
+    },
+    {
+      "lane": 1,
+      "startTime": 4.42,
+      "endTime": 5.35,
+      "midi": 53.8972,
+      "roundedMidi": 54,
+      "velocity": 114
+    },
+    {
+      "lane": 1,
+      "startTime": 5.35,
+      "endTime": 5.46,
+      "midi": 55.037,
+      "roundedMidi": 55,
+      "velocity": 114
+    },
+    {
+      "lane": 1,
+      "startTime": 5.92,
+      "endTime": 7.21,
+      "midi": 55.3308,
+      "roundedMidi": 55,
+      "velocity": 114
+    },
+    {
+      "lane": 1,
+      "startTime": 7.21,
+      "endTime": 7.49,
+      "midi": 54.5979,
+      "roundedMidi": 55,
+      "velocity": 114
+    },
+    {
+      "lane": 1,
+      "startTime": 7.53,
+      "endTime": 7.96,
+      "midi": 55.5983,
+      "roundedMidi": 56,
+      "velocity": 105
+    },
+    {
+      "lane": 1,
+      "startTime": 7.99,
+      "endTime": 8.68,
+      "midi": 54.3983,
+      "roundedMidi": 54,
+      "velocity": 115
+    },
+    {
+      "lane": 1,
+      "startTime": 8.68,
+      "endTime": 8.76,
+      "midi": 53.5983,
+      "roundedMidi": 54,
+      "velocity": 117
+    },
+    {
+      "lane": 1,
+      "startTime": 8.76,
+      "endTime": 8.86,
+      "midi": 54.7983,
+      "roundedMidi": 55,
+      "velocity": 106
+    },
+    {
+      "lane": 1,
+      "startTime": 8.86,
+      "endTime": 8.95,
+      "midi": 53.5983,
+      "roundedMidi": 54,
+      "velocity": 112
+    },
+    {
+      "lane": 1,
+      "startTime": 9.07,
+      "endTime": 9.18,
+      "midi": 53.7983,
+      "roundedMidi": 54,
+      "velocity": 99
+    },
+    {
+      "lane": 1,
+      "startTime": 9.24,
+      "endTime": 9.72,
+      "midi": 54.2675,
+      "roundedMidi": 54,
+      "velocity": 114
+    },
+    {
+      "lane": 1,
+      "startTime": 10.7,
+      "endTime": 11.11,
+      "midi": 59.3983,
+      "roundedMidi": 59,
+      "velocity": 106
+    },
+    {
+      "lane": 1,
+      "startTime": 11.14,
+      "endTime": 11.31,
+      "midi": 59.1983,
+      "roundedMidi": 59,
+      "velocity": 101
+    },
+    {
+      "lane": 1,
+      "startTime": 11.42,
+      "endTime": 12.17,
+      "midi": 59.34,
+      "roundedMidi": 59,
+      "velocity": 114
+    },
+    {
+      "lane": 1,
+      "startTime": 12.22,
+      "endTime": 12.69,
+      "midi": 55.1983,
+      "roundedMidi": 55,
+      "velocity": 108
+    },
+    {
+      "lane": 1,
+      "startTime": 12.92,
+      "endTime": 14.3,
+      "midi": 57.1983,
+      "roundedMidi": 57,
+      "velocity": 117
+    },
+    {
+      "lane": 1,
+      "startTime": 14.34,
+      "endTime": 14.58,
+      "midi": 57.3983,
+      "roundedMidi": 57,
+      "velocity": 90
+    },
+    {
+      "lane": 1,
+      "startTime": 14.63,
+      "endTime": 14.69,
+      "midi": 57.3983,
+      "roundedMidi": 57,
+      "velocity": 80
+    },
+    {
+      "lane": 1,
+      "startTime": 14.76,
+      "endTime": 14.87,
+      "midi": 57.3983,
+      "roundedMidi": 57,
+      "velocity": 87
+    },
+    {
+      "lane": 1,
+      "startTime": 14.93,
+      "endTime": 14.99,
+      "midi": 57.3983,
+      "roundedMidi": 57,
+      "velocity": 44
+    },
+    {
+      "lane": 1,
+      "startTime": 15.14,
+      "endTime": 15.75,
+      "midi": 55.1983,
+      "roundedMidi": 55,
+      "velocity": 109
+    },
+    {
+      "lane": 1,
+      "startTime": 15.75,
+      "endTime": 15.81,
+      "midi": 55.9983,
+      "roundedMidi": 56,
+      "velocity": 120
+    },
+    {
+      "lane": 1,
+      "startTime": 15.81,
+      "endTime": 16.53,
+      "midi": 55.1983,
+      "roundedMidi": 55,
+      "velocity": 92
+    },
+    {
+      "lane": 1,
+      "startTime": 16.72,
+      "endTime": 17.37,
+      "midi": 55.3983,
+      "roundedMidi": 55,
+      "velocity": 116
+    },
+    {
+      "lane": 1,
+      "startTime": 17.59,
+      "endTime": 18.62,
+      "midi": 57.1983,
+      "roundedMidi": 57,
+      "velocity": 105
+    },
+    {
+      "lane": 1,
+      "startTime": 18.66,
+      "endTime": 19.91,
+      "midi": 57.111,
+      "roundedMidi": 57,
+      "velocity": 114
+    },
+    {
+      "lane": 1,
+      "startTime": 20.02,
+      "endTime": 20.85,
+      "midi": 57.2029,
+      "roundedMidi": 57,
+      "velocity": 114
+    },
+    {
+      "lane": 1,
+      "startTime": 20.85,
+      "endTime": 20.91,
+      "midi": 55.9829,
+      "roundedMidi": 56,
+      "velocity": 114
+    },
+    {
+      "lane": 1,
+      "startTime": 20.98,
+      "endTime": 21.1,
+      "midi": 55.1983,
+      "roundedMidi": 55,
+      "velocity": 101
+    },
+    {
+      "lane": 1,
+      "startTime": 21.1,
+      "endTime": 21.64,
+      "midi": 55.3983,
+      "roundedMidi": 55,
+      "velocity": 110
+    },
+    {
+      "lane": 1,
+      "startTime": 21.75,
+      "endTime": 21.81,
+      "midi": 57.3983,
+      "roundedMidi": 57,
+      "velocity": 91
+    },
+    {
+      "lane": 1,
+      "startTime": 21.9,
+      "endTime": 22,
+      "midi": 56.9983,
+      "roundedMidi": 57,
+      "velocity": 82
+    },
+    {
+      "lane": 1,
+      "startTime": 22.1,
+      "endTime": 22.2,
+      "midi": 57.3983,
+      "roundedMidi": 57,
+      "velocity": 92
+    },
+    {
+      "lane": 1,
+      "startTime": 22.23,
+      "endTime": 22.48,
+      "midi": 57.1743,
+      "roundedMidi": 57,
+      "velocity": 114
+    },
+    {
+      "lane": 1,
+      "startTime": 22.48,
+      "endTime": 22.77,
+      "midi": 56.3175,
+      "roundedMidi": 56,
+      "velocity": 114
+    },
+    {
+      "lane": 1,
+      "startTime": 22.81,
+      "endTime": 22.99,
+      "midi": 55.3983,
+      "roundedMidi": 55,
+      "velocity": 89
+    },
+    {
+      "lane": 1,
+      "startTime": 23.1,
+      "endTime": 23.18,
+      "midi": 55.5983,
+      "roundedMidi": 56,
+      "velocity": 87
+    },
+    {
+      "lane": 1,
+      "startTime": 23.18,
+      "endTime": 23.52,
+      "midi": 55.3983,
+      "roundedMidi": 55,
+      "velocity": 102
+    },
+    {
+      "lane": 1,
+      "startTime": 23.61,
+      "endTime": 23.87,
+      "midi": 57.3983,
+      "roundedMidi": 57,
+      "velocity": 96
+    },
+    {
+      "lane": 1,
+      "startTime": 23.9,
+      "endTime": 24,
+      "midi": 55.3606,
+      "roundedMidi": 55,
+      "velocity": 114
+    },
+    {
+      "lane": 1,
+      "startTime": 24.03,
+      "endTime": 24.65,
+      "midi": 55.3983,
+      "roundedMidi": 55,
+      "velocity": 107
+    },
+    {
+      "lane": 1,
+      "startTime": 24.64,
+      "endTime": 24.73,
+      "midi": 54.5935,
+      "roundedMidi": 55,
+      "velocity": 114
+    },
+    {
+      "lane": 1,
+      "startTime": 24.73,
+      "endTime": 24.8,
+      "midi": 55.8018,
+      "roundedMidi": 56,
+      "velocity": 114
+    },
+    {
+      "lane": 1,
+      "startTime": 24.84,
+      "endTime": 24.89,
+      "midi": 55.9582,
+      "roundedMidi": 56,
+      "velocity": 114
+    },
+    {
+      "lane": 1,
+      "startTime": 24.9,
+      "endTime": 24.95,
+      "midi": 54.1983,
+      "roundedMidi": 54,
+      "velocity": 84
+    },
+    {
+      "lane": 1,
+      "startTime": 25,
+      "endTime": 25.15,
+      "midi": 54.1983,
+      "roundedMidi": 54,
+      "velocity": 90
+    },
+    {
+      "lane": 1,
+      "startTime": 25.23,
+      "endTime": 25.31,
+      "midi": 55.7071,
+      "roundedMidi": 56,
+      "velocity": 114
+    },
+    {
+      "lane": 1,
+      "startTime": 25.31,
+      "endTime": 25.39,
+      "midi": 54.2546,
+      "roundedMidi": 54,
+      "velocity": 114
+    },
+    {
+      "lane": 1,
+      "startTime": 25.38,
+      "endTime": 25.46,
+      "midi": 54.7983,
+      "roundedMidi": 55,
+      "velocity": 84
+    },
+    {
+      "lane": 1,
+      "startTime": 25.44,
+      "endTime": 25.67,
+      "midi": 54.8722,
+      "roundedMidi": 55,
+      "velocity": 114
+    },
+    {
+      "lane": 1,
+      "startTime": 25.67,
+      "endTime": 25.86,
+      "midi": 53.9757,
+      "roundedMidi": 54,
+      "velocity": 114
+    },
+    {
+      "lane": 1,
+      "startTime": 25.86,
+      "endTime": 25.92,
+      "midi": 55.2191,
+      "roundedMidi": 55,
+      "velocity": 114
+    },
+    {
+      "lane": 1,
+      "startTime": 25.97,
+      "endTime": 26.32,
+      "midi": 55.5983,
+      "roundedMidi": 56,
+      "velocity": 112
+    },
+    {
+      "lane": 1,
+      "startTime": 26.32,
+      "endTime": 26.74,
+      "midi": 54.3983,
+      "roundedMidi": 54,
+      "velocity": 111
+    },
+    {
+      "lane": 1,
+      "startTime": 26.88,
+      "endTime": 27.21,
+      "midi": 54.1816,
+      "roundedMidi": 54,
+      "velocity": 113
+    },
+    {
+      "lane": 1,
+      "startTime": 27.24,
+      "endTime": 27.51,
+      "midi": 53.9983,
+      "roundedMidi": 54,
+      "velocity": 97
+    },
+    {
+      "lane": 1,
+      "startTime": 27.51,
+      "endTime": 27.71,
+      "midi": 54.9983,
+      "roundedMidi": 55,
+      "velocity": 104
+    },
+    {
+      "lane": 1,
+      "startTime": 27.76,
+      "endTime": 27.87,
+      "midi": 58.1352,
+      "roundedMidi": 58,
+      "velocity": 114
+    },
+    {
+      "lane": 1,
+      "startTime": 27.87,
+      "endTime": 27.97,
+      "midi": 60.3983,
+      "roundedMidi": 60,
+      "velocity": 89
+    },
+    {
+      "lane": 1,
+      "startTime": 27.97,
+      "endTime": 28.49,
+      "midi": 60.3983,
+      "roundedMidi": 60,
+      "velocity": 103
+    },
+    {
+      "lane": 1,
+      "startTime": 28.56,
+      "endTime": 28.68,
+      "midi": 60.3298,
+      "roundedMidi": 60,
+      "velocity": 114
+    },
+    {
+      "lane": 1,
+      "startTime": 28.7,
+      "endTime": 28.76,
+      "midi": 60.1983,
+      "roundedMidi": 60,
+      "velocity": 75
+    },
+    {
+      "lane": 1,
+      "startTime": 28.91,
+      "endTime": 29.24,
+      "midi": 60.3544,
+      "roundedMidi": 60,
+      "velocity": 109
+    },
+    {
+      "lane": 1,
+      "startTime": 29.27,
+      "endTime": 29.47,
+      "midi": 60.3983,
+      "roundedMidi": 60,
+      "velocity": 79
+    },
+    {
+      "lane": 1,
+      "startTime": 29.5,
+      "endTime": 30.5,
+      "midi": 59.3983,
+      "roundedMidi": 59,
+      "velocity": 114
+    },
+    {
+      "lane": 1,
+      "startTime": 30.53,
+      "endTime": 31.11,
+      "midi": 59.3983,
+      "roundedMidi": 59,
+      "velocity": 77
+    },
+    {
+      "lane": 1,
+      "startTime": 31.15,
+      "endTime": 31.57,
+      "midi": 59.2158,
+      "roundedMidi": 59,
+      "velocity": 112
+    },
+    {
+      "lane": 2,
+      "startTime": 1.21,
+      "endTime": 1.33,
+      "midi": 54.1983,
+      "roundedMidi": 54,
+      "velocity": 98
+    },
+    {
+      "lane": 2,
+      "startTime": 1.3,
+      "endTime": 1.37,
+      "midi": 52.9983,
+      "roundedMidi": 53,
+      "velocity": 89
+    },
+    {
+      "lane": 2,
+      "startTime": 1.37,
+      "endTime": 2.12,
+      "midi": 54.5983,
+      "roundedMidi": 55,
+      "velocity": 112
+    },
+    {
+      "lane": 2,
+      "startTime": 2.12,
+      "endTime": 2.19,
+      "midi": 53.7983,
+      "roundedMidi": 54,
+      "velocity": 104
+    },
+    {
+      "lane": 2,
+      "startTime": 2.19,
+      "endTime": 2.31,
+      "midi": 54.5983,
+      "roundedMidi": 55,
+      "velocity": 104
+    },
+    {
+      "lane": 2,
+      "startTime": 2.31,
+      "endTime": 2.41,
+      "midi": 53.7983,
+      "roundedMidi": 54,
+      "velocity": 103
+    },
+    {
+      "lane": 2,
+      "startTime": 2.5,
+      "endTime": 2.73,
+      "midi": 54.5983,
+      "roundedMidi": 55,
+      "velocity": 81
+    },
+    {
+      "lane": 2,
+      "startTime": 2.82,
+      "endTime": 3.23,
+      "midi": 54.3983,
+      "roundedMidi": 54,
+      "velocity": 115
+    },
+    {
+      "lane": 2,
+      "startTime": 3.24,
+      "endTime": 3.4,
+      "midi": 54.1643,
+      "roundedMidi": 54,
+      "velocity": 114
+    },
+    {
+      "lane": 2,
+      "startTime": 3.44,
+      "endTime": 3.77,
+      "midi": 52.1983,
+      "roundedMidi": 52,
+      "velocity": 115
+    },
+    {
+      "lane": 2,
+      "startTime": 3.88,
+      "endTime": 4.17,
+      "midi": 52.1983,
+      "roundedMidi": 52,
+      "velocity": 90
+    },
+    {
+      "lane": 2,
+      "startTime": 4.21,
+      "endTime": 4.32,
+      "midi": 51.9983,
+      "roundedMidi": 52,
+      "velocity": 84
+    },
+    {
+      "lane": 2,
+      "startTime": 4.43,
+      "endTime": 5.4,
+      "midi": 52.7651,
+      "roundedMidi": 53,
+      "velocity": 114
+    },
+    {
+      "lane": 2,
+      "startTime": 5.92,
+      "endTime": 6.61,
+      "midi": 50.5983,
+      "roundedMidi": 51,
+      "velocity": 110
+    },
+    {
+      "lane": 2,
+      "startTime": 6.76,
+      "endTime": 6.82,
+      "midi": 50.3983,
+      "roundedMidi": 50,
+      "velocity": 70
+    },
+    {
+      "lane": 2,
+      "startTime": 6.86,
+      "endTime": 6.99,
+      "midi": 51.543,
+      "roundedMidi": 52,
+      "velocity": 114
+    },
+    {
+      "lane": 2,
+      "startTime": 6.99,
+      "endTime": 7.74,
+      "midi": 50.5892,
+      "roundedMidi": 51,
+      "velocity": 108
+    },
+    {
+      "lane": 2,
+      "startTime": 8,
+      "endTime": 8.54,
+      "midi": 49.3983,
+      "roundedMidi": 49,
+      "velocity": 116
+    },
+    {
+      "lane": 2,
+      "startTime": 8.59,
+      "endTime": 8.72,
+      "midi": 49.7983,
+      "roundedMidi": 50,
+      "velocity": 105
+    },
+    {
+      "lane": 2,
+      "startTime": 8.78,
+      "endTime": 8.97,
+      "midi": 49.7983,
+      "roundedMidi": 50,
+      "velocity": 106
+    },
+    {
+      "lane": 2,
+      "startTime": 9.05,
+      "endTime": 9.18,
+      "midi": 50.1983,
+      "roundedMidi": 50,
+      "velocity": 103
+    },
+    {
+      "lane": 2,
+      "startTime": 9.27,
+      "endTime": 9.34,
+      "midi": 50.4979,
+      "roundedMidi": 50,
+      "velocity": 114
+    },
+    {
+      "lane": 2,
+      "startTime": 9.34,
+      "endTime": 9.39,
+      "midi": 49.5224,
+      "roundedMidi": 50,
+      "velocity": 114
+    },
+    {
+      "lane": 2,
+      "startTime": 9.39,
+      "endTime": 9.47,
+      "midi": 50.8345,
+      "roundedMidi": 51,
+      "velocity": 114
+    },
+    {
+      "lane": 2,
+      "startTime": 9.47,
+      "endTime": 9.72,
+      "midi": 49.3476,
+      "roundedMidi": 49,
+      "velocity": 114
+    },
+    {
+      "lane": 2,
+      "startTime": 10.78,
+      "endTime": 11.5,
+      "midi": 50.5983,
+      "roundedMidi": 51,
+      "velocity": 109
+    },
+    {
+      "lane": 2,
+      "startTime": 11.74,
+      "endTime": 11.84,
+      "midi": 50.7983,
+      "roundedMidi": 51,
+      "velocity": 87
+    },
+    {
+      "lane": 2,
+      "startTime": 11.9,
+      "endTime": 12,
+      "midi": 50.3983,
+      "roundedMidi": 50,
+      "velocity": 107
+    },
+    {
+      "lane": 2,
+      "startTime": 12.16,
+      "endTime": 12.97,
+      "midi": 52.9115,
+      "roundedMidi": 53,
+      "velocity": 114
+    },
+    {
+      "lane": 2,
+      "startTime": 12.97,
+      "endTime": 13.15,
+      "midi": 52.0395,
+      "roundedMidi": 52,
+      "velocity": 114
+    },
+    {
+      "lane": 2,
+      "startTime": 13.15,
+      "endTime": 14.29,
+      "midi": 52.5983,
+      "roundedMidi": 53,
+      "velocity": 114
+    },
+    {
+      "lane": 2,
+      "startTime": 14.34,
+      "endTime": 14.42,
+      "midi": 51.9983,
+      "roundedMidi": 52,
+      "velocity": 91
+    },
+    {
+      "lane": 2,
+      "startTime": 14.6,
+      "endTime": 14.7,
+      "midi": 52.5983,
+      "roundedMidi": 53,
+      "velocity": 96
+    },
+    {
+      "lane": 2,
+      "startTime": 14.69,
+      "endTime": 15.12,
+      "midi": 52.6134,
+      "roundedMidi": 53,
+      "velocity": 114
+    },
+    {
+      "lane": 2,
+      "startTime": 15.12,
+      "endTime": 15.37,
+      "midi": 53.2262,
+      "roundedMidi": 53,
+      "velocity": 114
+    },
+    {
+      "lane": 2,
+      "startTime": 15.53,
+      "endTime": 15.84,
+      "midi": 52.1983,
+      "roundedMidi": 52,
+      "velocity": 98
+    },
+    {
+      "lane": 2,
+      "startTime": 15.97,
+      "endTime": 16.04,
+      "midi": 52.3983,
+      "roundedMidi": 52,
+      "velocity": 80
+    },
+    {
+      "lane": 2,
+      "startTime": 16.04,
+      "endTime": 16.38,
+      "midi": 53.1695,
+      "roundedMidi": 53,
+      "velocity": 114
+    },
+    {
+      "lane": 2,
+      "startTime": 16.38,
+      "endTime": 16.53,
+      "midi": 51.9831,
+      "roundedMidi": 52,
+      "velocity": 114
+    },
+    {
+      "lane": 2,
+      "startTime": 16.53,
+      "endTime": 16.64,
+      "midi": 53.3725,
+      "roundedMidi": 53,
+      "velocity": 114
+    },
+    {
+      "lane": 2,
+      "startTime": 16.67,
+      "endTime": 16.75,
+      "midi": 52.7983,
+      "roundedMidi": 53,
+      "velocity": 94
+    },
+    {
+      "lane": 2,
+      "startTime": 16.94,
+      "endTime": 17.4,
+      "midi": 52.3983,
+      "roundedMidi": 52,
+      "velocity": 119
+    },
+    {
+      "lane": 2,
+      "startTime": 17.61,
+      "endTime": 18.61,
+      "midi": 54.3983,
+      "roundedMidi": 54,
+      "velocity": 113
+    },
+    {
+      "lane": 2,
+      "startTime": 18.61,
+      "endTime": 18.7,
+      "midi": 55.3983,
+      "roundedMidi": 55,
+      "velocity": 111
+    },
+    {
+      "lane": 2,
+      "startTime": 18.7,
+      "endTime": 19.39,
+      "midi": 54.3983,
+      "roundedMidi": 54,
+      "velocity": 119
+    },
+    {
+      "lane": 2,
+      "startTime": 19.45,
+      "endTime": 19.56,
+      "midi": 54.9983,
+      "roundedMidi": 55,
+      "velocity": 115
+    },
+    {
+      "lane": 2,
+      "startTime": 19.56,
+      "endTime": 19.68,
+      "midi": 54.1983,
+      "roundedMidi": 54,
+      "velocity": 120
+    },
+    {
+      "lane": 2,
+      "startTime": 19.68,
+      "endTime": 19.75,
+      "midi": 54.9983,
+      "roundedMidi": 55,
+      "velocity": 114
+    },
+    {
+      "lane": 2,
+      "startTime": 19.84,
+      "endTime": 19.92,
+      "midi": 54.1983,
+      "roundedMidi": 54,
+      "velocity": 92
+    },
+    {
+      "lane": 2,
+      "startTime": 19.96,
+      "endTime": 20.08,
+      "midi": 54.1983,
+      "roundedMidi": 54,
+      "velocity": 90
+    },
+    {
+      "lane": 2,
+      "startTime": 20.1,
+      "endTime": 20.31,
+      "midi": 55.3305,
+      "roundedMidi": 55,
+      "velocity": 114
+    },
+    {
+      "lane": 2,
+      "startTime": 20.31,
+      "endTime": 20.38,
+      "midi": 54.2655,
+      "roundedMidi": 54,
+      "velocity": 114
+    },
+    {
+      "lane": 2,
+      "startTime": 20.39,
+      "endTime": 20.48,
+      "midi": 53.9983,
+      "roundedMidi": 54,
+      "velocity": 76
+    },
+    {
+      "lane": 2,
+      "startTime": 20.49,
+      "endTime": 20.66,
+      "midi": 51.4085,
+      "roundedMidi": 51,
+      "velocity": 114
+    },
+    {
+      "lane": 2,
+      "startTime": 20.69,
+      "endTime": 20.82,
+      "midi": 49.0544,
+      "roundedMidi": 49,
+      "velocity": 114
+    },
+    {
+      "lane": 2,
+      "startTime": 20.82,
+      "endTime": 20.97,
+      "midi": 50.6783,
+      "roundedMidi": 51,
+      "velocity": 114
+    },
+    {
+      "lane": 2,
+      "startTime": 20.97,
+      "endTime": 21.09,
+      "midi": 49.2854,
+      "roundedMidi": 49,
+      "velocity": 114
+    },
+    {
+      "lane": 2,
+      "startTime": 21.1,
+      "endTime": 21.64,
+      "midi": 50.3983,
+      "roundedMidi": 50,
+      "velocity": 92
+    },
+    {
+      "lane": 2,
+      "startTime": 21.64,
+      "endTime": 21.71,
+      "midi": 51.817,
+      "roundedMidi": 52,
+      "velocity": 114
+    },
+    {
+      "lane": 2,
+      "startTime": 21.72,
+      "endTime": 21.8,
+      "midi": 54.4252,
+      "roundedMidi": 54,
+      "velocity": 114
+    },
+    {
+      "lane": 2,
+      "startTime": 21.78,
+      "endTime": 22.38,
+      "midi": 54.4425,
+      "roundedMidi": 54,
+      "velocity": 114
+    },
+    {
+      "lane": 2,
+      "startTime": 22.43,
+      "endTime": 23.61,
+      "midi": 47.6736,
+      "roundedMidi": 48,
+      "velocity": 114
+    },
+    {
+      "lane": 2,
+      "startTime": 23.61,
+      "endTime": 23.97,
+      "midi": 52.054,
+      "roundedMidi": 52,
+      "velocity": 114
+    },
+    {
+      "lane": 2,
+      "startTime": 24.01,
+      "endTime": 24.53,
+      "midi": 50.3983,
+      "roundedMidi": 50,
+      "velocity": 109
+    },
+    {
+      "lane": 2,
+      "startTime": 24.64,
+      "endTime": 24.89,
+      "midi": 49.5291,
+      "roundedMidi": 50,
+      "velocity": 114
+    },
+    {
+      "lane": 2,
+      "startTime": 24.79,
+      "endTime": 24.92,
+      "midi": 49.16,
+      "roundedMidi": 49,
+      "velocity": 114
+    },
+    {
+      "lane": 2,
+      "startTime": 24.92,
+      "endTime": 25.12,
+      "midi": 50.1551,
+      "roundedMidi": 50,
+      "velocity": 114
+    },
+    {
+      "lane": 2,
+      "startTime": 25.05,
+      "endTime": 25.47,
+      "midi": 49.5368,
+      "roundedMidi": 50,
+      "velocity": 114
+    },
+    {
+      "lane": 2,
+      "startTime": 25.53,
+      "endTime": 25.98,
+      "midi": 49.8214,
+      "roundedMidi": 50,
+      "velocity": 113
+    },
+    {
+      "lane": 2,
+      "startTime": 26.01,
+      "endTime": 26.39,
+      "midi": 50.1983,
+      "roundedMidi": 50,
+      "velocity": 103
+    },
+    {
+      "lane": 2,
+      "startTime": 26.42,
+      "endTime": 26.89,
+      "midi": 49.5983,
+      "roundedMidi": 50,
+      "velocity": 118
+    },
+    {
+      "lane": 2,
+      "startTime": 26.88,
+      "endTime": 27.06,
+      "midi": 49.9852,
+      "roundedMidi": 50,
+      "velocity": 114
+    },
+    {
+      "lane": 2,
+      "startTime": 27.07,
+      "endTime": 27.58,
+      "midi": 50.3983,
+      "roundedMidi": 50,
+      "velocity": 117
+    },
+    {
+      "lane": 2,
+      "startTime": 27.58,
+      "endTime": 27.63,
+      "midi": 49.3983,
+      "roundedMidi": 49,
+      "velocity": 84
+    },
+    {
+      "lane": 2,
+      "startTime": 27.63,
+      "endTime": 27.72,
+      "midi": 50.5983,
+      "roundedMidi": 51,
+      "velocity": 118
+    },
+    {
+      "lane": 2,
+      "startTime": 27.87,
+      "endTime": 28.03,
+      "midi": 56.4095,
+      "roundedMidi": 56,
+      "velocity": 114
+    },
+    {
+      "lane": 2,
+      "startTime": 28.03,
+      "endTime": 28.21,
+      "midi": 55.3724,
+      "roundedMidi": 55,
+      "velocity": 114
+    },
+    {
+      "lane": 2,
+      "startTime": 28.21,
+      "endTime": 28.62,
+      "midi": 55.8359,
+      "roundedMidi": 56,
+      "velocity": 114
+    },
+    {
+      "lane": 2,
+      "startTime": 28.62,
+      "endTime": 28.73,
+      "midi": 54.5983,
+      "roundedMidi": 55,
+      "velocity": 99
+    },
+    {
+      "lane": 2,
+      "startTime": 28.79,
+      "endTime": 30.03,
+      "midi": 54.3983,
+      "roundedMidi": 54,
+      "velocity": 108
+    },
+    {
+      "lane": 2,
+      "startTime": 30.03,
+      "endTime": 30.08,
+      "midi": 53.3983,
+      "roundedMidi": 53,
+      "velocity": 89
+    },
+    {
+      "lane": 2,
+      "startTime": 30.12,
+      "endTime": 30.17,
+      "midi": 54.7983,
+      "roundedMidi": 55,
+      "velocity": 95
+    },
+    {
+      "lane": 2,
+      "startTime": 30.23,
+      "endTime": 30.36,
+      "midi": 53.9983,
+      "roundedMidi": 54,
+      "velocity": 110
+    },
+    {
+      "lane": 2,
+      "startTime": 30.39,
+      "endTime": 30.44,
+      "midi": 54.9983,
+      "roundedMidi": 55,
+      "velocity": 84
+    },
+    {
+      "lane": 2,
+      "startTime": 30.44,
+      "endTime": 30.49,
+      "midi": 53.9983,
+      "roundedMidi": 54,
+      "velocity": 90
+    },
+    {
+      "lane": 2,
+      "startTime": 30.47,
+      "endTime": 30.63,
+      "midi": 54.7029,
+      "roundedMidi": 55,
+      "velocity": 114
+    },
+    {
+      "lane": 2,
+      "startTime": 30.65,
+      "endTime": 30.73,
+      "midi": 53.7983,
+      "roundedMidi": 54,
+      "velocity": 111
+    },
+    {
+      "lane": 2,
+      "startTime": 30.73,
+      "endTime": 30.8,
+      "midi": 55.3983,
+      "roundedMidi": 55,
+      "velocity": 110
+    },
+    {
+      "lane": 2,
+      "startTime": 30.91,
+      "endTime": 30.97,
+      "midi": 54.954,
+      "roundedMidi": 55,
+      "velocity": 114
+    },
+    {
+      "lane": 2,
+      "startTime": 30.97,
+      "endTime": 31.17,
+      "midi": 54.3349,
+      "roundedMidi": 54,
+      "velocity": 114
+    },
+    {
+      "lane": 2,
+      "startTime": 31.17,
+      "endTime": 31.51,
+      "midi": 53.7727,
+      "roundedMidi": 54,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 1.06,
+      "endTime": 1.14,
+      "midi": 49.7983,
+      "roundedMidi": 50,
+      "velocity": 93
+    },
+    {
+      "lane": 3,
+      "startTime": 1.17,
+      "endTime": 2.16,
+      "midi": 50.3983,
+      "roundedMidi": 50,
+      "velocity": 111
+    },
+    {
+      "lane": 3,
+      "startTime": 2.22,
+      "endTime": 2.39,
+      "midi": 50.3983,
+      "roundedMidi": 50,
+      "velocity": 118
+    },
+    {
+      "lane": 3,
+      "startTime": 2.44,
+      "endTime": 3.25,
+      "midi": 50.1983,
+      "roundedMidi": 50,
+      "velocity": 122
+    },
+    {
+      "lane": 3,
+      "startTime": 3.33,
+      "endTime": 4.9,
+      "midi": 49.5552,
+      "roundedMidi": 50,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 4.92,
+      "endTime": 5.01,
+      "midi": 48.3983,
+      "roundedMidi": 48,
+      "velocity": 101
+    },
+    {
+      "lane": 3,
+      "startTime": 5.01,
+      "endTime": 5.13,
+      "midi": 49.3983,
+      "roundedMidi": 49,
+      "velocity": 116
+    },
+    {
+      "lane": 3,
+      "startTime": 5.28,
+      "endTime": 5.51,
+      "midi": 49.3983,
+      "roundedMidi": 49,
+      "velocity": 100
+    },
+    {
+      "lane": 3,
+      "startTime": 6.09,
+      "endTime": 6.59,
+      "midi": 47.1983,
+      "roundedMidi": 47,
+      "velocity": 94
+    },
+    {
+      "lane": 3,
+      "startTime": 6.81,
+      "endTime": 6.91,
+      "midi": 47.5983,
+      "roundedMidi": 48,
+      "velocity": 88
+    },
+    {
+      "lane": 3,
+      "startTime": 7.2,
+      "endTime": 7.3,
+      "midi": 47.3983,
+      "roundedMidi": 47,
+      "velocity": 96
+    },
+    {
+      "lane": 3,
+      "startTime": 7.3,
+      "endTime": 7.36,
+      "midi": 46.5983,
+      "roundedMidi": 47,
+      "velocity": 85
+    },
+    {
+      "lane": 3,
+      "startTime": 7.4,
+      "endTime": 7.77,
+      "midi": 47.1983,
+      "roundedMidi": 47,
+      "velocity": 110
+    },
+    {
+      "lane": 3,
+      "startTime": 7.81,
+      "endTime": 7.98,
+      "midi": 47.5983,
+      "roundedMidi": 48,
+      "velocity": 107
+    },
+    {
+      "lane": 3,
+      "startTime": 8.04,
+      "endTime": 9.27,
+      "midi": 44.5962,
+      "roundedMidi": 45,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 9.27,
+      "endTime": 9.69,
+      "midi": 45.4195,
+      "roundedMidi": 45,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 9.69,
+      "endTime": 9.75,
+      "midi": 44.5134,
+      "roundedMidi": 45,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 10.72,
+      "endTime": 10.83,
+      "midi": 42.5068,
+      "roundedMidi": 43,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 10.83,
+      "endTime": 11.04,
+      "midi": 43.587,
+      "roundedMidi": 44,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 11.04,
+      "endTime": 11.37,
+      "midi": 42.2726,
+      "roundedMidi": 42,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 11.37,
+      "endTime": 11.76,
+      "midi": 43.8903,
+      "roundedMidi": 44,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 11.76,
+      "endTime": 12.14,
+      "midi": 42.318,
+      "roundedMidi": 42,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 12.14,
+      "endTime": 12.26,
+      "midi": 43.5488,
+      "roundedMidi": 44,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 12.32,
+      "endTime": 12.4,
+      "midi": 46.7983,
+      "roundedMidi": 47,
+      "velocity": 105
+    },
+    {
+      "lane": 3,
+      "startTime": 12.4,
+      "endTime": 12.49,
+      "midi": 47.7983,
+      "roundedMidi": 48,
+      "velocity": 116
+    },
+    {
+      "lane": 3,
+      "startTime": 12.56,
+      "endTime": 12.72,
+      "midi": 47.5983,
+      "roundedMidi": 48,
+      "velocity": 113
+    },
+    {
+      "lane": 3,
+      "startTime": 12.92,
+      "endTime": 13.73,
+      "midi": 45.3983,
+      "roundedMidi": 45,
+      "velocity": 44
+    },
+    {
+      "lane": 3,
+      "startTime": 13.77,
+      "endTime": 14.3,
+      "midi": 45.3983,
+      "roundedMidi": 45,
+      "velocity": 95
+    },
+    {
+      "lane": 3,
+      "startTime": 14.34,
+      "endTime": 14.99,
+      "midi": 45.1983,
+      "roundedMidi": 45,
+      "velocity": 101
+    },
+    {
+      "lane": 3,
+      "startTime": 15.07,
+      "endTime": 16.09,
+      "midi": 45.2887,
+      "roundedMidi": 45,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 16.09,
+      "endTime": 17.5,
+      "midi": 44.3836,
+      "roundedMidi": 44,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 17.66,
+      "endTime": 19.97,
+      "midi": 44.2983,
+      "roundedMidi": 44,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 20.02,
+      "endTime": 20.53,
+      "midi": 44.0612,
+      "roundedMidi": 44,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 20.49,
+      "endTime": 20.54,
+      "midi": 43.1983,
+      "roundedMidi": 43,
+      "velocity": 21
+    },
+    {
+      "lane": 3,
+      "startTime": 20.53,
+      "endTime": 20.62,
+      "midi": 42.798,
+      "roundedMidi": 43,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 20.7,
+      "endTime": 20.97,
+      "midi": 44.2351,
+      "roundedMidi": 44,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 20.96,
+      "endTime": 21.14,
+      "midi": 43.2814,
+      "roundedMidi": 43,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 21.14,
+      "endTime": 21.59,
+      "midi": 44.1506,
+      "roundedMidi": 44,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 21.59,
+      "endTime": 21.77,
+      "midi": 42.3568,
+      "roundedMidi": 42,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 21.82,
+      "endTime": 22.32,
+      "midi": 42.2621,
+      "roundedMidi": 42,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 22.32,
+      "endTime": 22.39,
+      "midi": 42.2762,
+      "roundedMidi": 42,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 22.4,
+      "endTime": 22.5,
+      "midi": 39.9647,
+      "roundedMidi": 40,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 22.49,
+      "endTime": 23.59,
+      "midi": 39.9673,
+      "roundedMidi": 40,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 23.61,
+      "endTime": 23.68,
+      "midi": 40.287,
+      "roundedMidi": 40,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 23.67,
+      "endTime": 24,
+      "midi": 42.1677,
+      "roundedMidi": 42,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 23.99,
+      "endTime": 24.74,
+      "midi": 42.318,
+      "roundedMidi": 42,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 24.81,
+      "endTime": 24.89,
+      "midi": 48.1519,
+      "roundedMidi": 48,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 24.86,
+      "endTime": 24.94,
+      "midi": 48.9983,
+      "roundedMidi": 49,
+      "velocity": 111
+    },
+    {
+      "lane": 3,
+      "startTime": 24.98,
+      "endTime": 25.16,
+      "midi": 48.9983,
+      "roundedMidi": 49,
+      "velocity": 88
+    },
+    {
+      "lane": 3,
+      "startTime": 25.14,
+      "endTime": 25.21,
+      "midi": 49.5131,
+      "roundedMidi": 50,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 25.23,
+      "endTime": 25.33,
+      "midi": 48.9983,
+      "roundedMidi": 49,
+      "velocity": 83
+    },
+    {
+      "lane": 3,
+      "startTime": 25.32,
+      "endTime": 25.45,
+      "midi": 49.2906,
+      "roundedMidi": 49,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 25.45,
+      "endTime": 25.51,
+      "midi": 48.3983,
+      "roundedMidi": 48,
+      "velocity": 80
+    },
+    {
+      "lane": 3,
+      "startTime": 25.49,
+      "endTime": 25.54,
+      "midi": 45.9739,
+      "roundedMidi": 46,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 25.54,
+      "endTime": 25.6,
+      "midi": 44.8866,
+      "roundedMidi": 45,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 25.6,
+      "endTime": 25.88,
+      "midi": 46.146,
+      "roundedMidi": 46,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 25.88,
+      "endTime": 25.98,
+      "midi": 44.3264,
+      "roundedMidi": 44,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 25.99,
+      "endTime": 26.09,
+      "midi": 47.5983,
+      "roundedMidi": 48,
+      "velocity": 46
+    },
+    {
+      "lane": 3,
+      "startTime": 26.24,
+      "endTime": 26.33,
+      "midi": 47.3983,
+      "roundedMidi": 47,
+      "velocity": 40
+    },
+    {
+      "lane": 3,
+      "startTime": 26.35,
+      "endTime": 27.8,
+      "midi": 48.1757,
+      "roundedMidi": 48,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 27.87,
+      "endTime": 27.95,
+      "midi": 46.1208,
+      "roundedMidi": 46,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 27.92,
+      "endTime": 28.51,
+      "midi": 44.9983,
+      "roundedMidi": 45,
+      "velocity": 117
+    },
+    {
+      "lane": 3,
+      "startTime": 28.56,
+      "endTime": 28.69,
+      "midi": 44.9983,
+      "roundedMidi": 45,
+      "velocity": 99
+    },
+    {
+      "lane": 3,
+      "startTime": 28.78,
+      "endTime": 29.37,
+      "midi": 44.5983,
+      "roundedMidi": 45,
+      "velocity": 95
+    },
+    {
+      "lane": 3,
+      "startTime": 29.38,
+      "endTime": 29.46,
+      "midi": 43.8056,
+      "roundedMidi": 44,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 29.46,
+      "endTime": 29.99,
+      "midi": 42.3889,
+      "roundedMidi": 42,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 29.99,
+      "endTime": 30.15,
+      "midi": 43.6051,
+      "roundedMidi": 44,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 30.15,
+      "endTime": 30.41,
+      "midi": 42.0251,
+      "roundedMidi": 42,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 30.26,
+      "endTime": 30.31,
+      "midi": 44.3459,
+      "roundedMidi": 44,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 30.41,
+      "endTime": 30.51,
+      "midi": 43.6908,
+      "roundedMidi": 44,
+      "velocity": 114
+    },
+    {
+      "lane": 3,
+      "startTime": 30.53,
+      "endTime": 31.47,
+      "midi": 47.3983,
+      "roundedMidi": 47,
+      "velocity": 109
+    },
+    {
+      "lane": 3,
+      "startTime": 31.52,
+      "endTime": 31.8,
+      "midi": 47.1983,
+      "roundedMidi": 47,
+      "velocity": 113
+    }
+  ]
+}

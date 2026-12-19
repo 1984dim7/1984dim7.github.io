@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Choirprint by Altview Audio — Per-Voice Vocal Separation &amp; MIDI Plugin</title>
-  <meta name="description" content="Choirprint by Altview Audio splits a cappella choirs and backing vocals into up to 7 per-voice WAV stems and MIDI. Offline VST3 / AU plugin for macOS and Windows." />
+  <title>Choirprint: Separate Each Singer into WAV Stems &amp; MIDI</title>
+  <meta name="description" content="Drop an a cappella or backing-vocal track into your DAW and get each singer back as a WAV stem and MIDI track, up to 7 voices. Runs offline. Free trial." />
   <meta name="theme-color" content="#000000" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2" />
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
@@ -15,15 +15,15 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dim7.jp/choirprint/" />
   <meta property="og:site_name" content="Choirprint by Altview Audio" />
-  <meta property="og:title" content="Choirprint — Separate vocal harmonies into per-voice WAV stems &amp; MIDI" />
-  <meta property="og:description" content="Isolate up to 7 individual singers locally on your computer with sample-accurate breath residual and multi-track MIDI. VST3 / AU / Standalone for macOS and Windows. $29 one-time." />
+  <meta property="og:title" content="Choirprint: Separate Each Singer into WAV Stems &amp; MIDI" />
+  <meta property="og:description" content="Drop an a cappella or backing-vocal track into your DAW and get each singer back as a WAV stem and MIDI track, up to 7 voices. Runs offline. Free trial." />
   <meta property="og:image" content="https://dim7.jp/choirprint/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Altview Audio Choirprint vocal harmony separation pitch analyzer interface" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Choirprint — Per-Voice Vocal Separation &amp; MIDI Plugin ($29)" />
-  <meta name="twitter:description" content="Separate a cappella choirs and backing-vocal buses into up to 7 voice WAV stems, sample-accurate breath residual, and multi-track MIDI. 100% offline on macOS and Windows." />
+  <meta name="twitter:title" content="Choirprint: Separate Each Singer into WAV Stems &amp; MIDI" />
+  <meta name="twitter:description" content="Drop an a cappella or backing-vocal track into your DAW and get each singer back as a WAV stem and MIDI track, up to 7 voices. Runs offline. Free trial." />
   <meta name="twitter:image" content="https://dim7.jp/choirprint/og-image.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -134,6 +134,7 @@
       <div class="nav-links mono">
         <a href="#demo" class="nav-link">Demo</a>
         <a href="#specs" class="nav-link">Specs</a>
+        <a href="#compare" class="nav-link">Compare</a>
         <a href="#pricing" class="nav-link">Pricing</a>
         <a href="#faq" class="nav-link">FAQ</a>
       </div>
@@ -201,7 +202,7 @@
         </div>
 
         <div id="editorFrame" class="editor-frame">
-          <iframe id="editorDemo" src="./app/?preset=silent-night&amp;v=20261213a" title="Choirprint editor demo" loading="lazy"></iframe>
+          <iframe id="editorDemo" src="./app/?preset=silent-night&amp;v=20261219a" title="Choirprint editor demo" loading="lazy"></iframe>
         </div>
         <div class="demo-transport mono" role="group" aria-label="Demo playback" hidden>
           <button type="button" id="demoPlay">Play</button>
@@ -361,7 +362,515 @@
       </div>
     </section>
 
-    <!-- 4. Trial and purchase -->
+    <!-- 4. Comparison -->
+    <section id="compare" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">How Choirprint &amp; Music Blueprint compare</h2>
+            <p class="section-desc">
+              Altview Audio makes two focused, pay-once, on-device tools for multi-singer vocal separation: Choirprint for desktop DAWs and Music Blueprint for iOS and Android. Here is how both compare against full editing suites and cloud stem splitters.
+            </p>
+          </div>
+        </div>
+
+        <!-- 1. Price at a glance -->
+        <div class="price-bars" aria-label="Price comparison chart">
+          <div class="compare-table-head mono">
+            <span>Price at a glance</span>
+            <span>One-time or 1st-year cost · USD</span>
+          </div>
+          <div class="price-bars-body">
+            <div class="price-bar-row is-altview">
+              <div class="price-bar-meta">
+                <span class="price-bar-name">Music Blueprint</span>
+                <span class="price-bar-sub mono">Altview Audio · iOS &amp; Android</span>
+              </div>
+              <div class="price-bar-track" aria-hidden="true">
+                <span class="price-bar-fill" style="--pct: 1.4%;"></span>
+              </div>
+              <div class="price-bar-val mono">
+                <span class="price-bar-amount">$6.99</span>
+                <span class="price-bar-term">one-time Premium</span>
+              </div>
+            </div>
+
+            <div class="price-bar-row is-altview">
+              <div class="price-bar-meta">
+                <span class="price-bar-name">Choirprint v1</span>
+                <span class="price-bar-sub mono">Altview Audio · macOS &amp; Windows</span>
+              </div>
+              <div class="price-bar-track" aria-hidden="true">
+                <span class="price-bar-fill" style="--pct: 5.8%;"></span>
+              </div>
+              <div class="price-bar-val mono">
+                <span class="price-bar-amount">$29</span>
+                <span class="price-bar-term">launch ($59 reg.)</span>
+              </div>
+            </div>
+
+            <div class="price-bar-row">
+              <div class="price-bar-meta">
+                <span class="price-bar-name">RipX DAW</span>
+                <span class="price-bar-sub mono">Hit'n'Mix · Standalone</span>
+              </div>
+              <div class="price-bar-track" aria-hidden="true">
+                <span class="price-bar-fill" style="--pct: 19.8%;"></span>
+              </div>
+              <div class="price-bar-val mono">
+                <span class="price-bar-amount">$99</span>
+                <span class="price-bar-term">one-time (PRO: $198)</span>
+              </div>
+            </div>
+
+            <div class="price-bar-row">
+              <div class="price-bar-meta">
+                <span class="price-bar-name">LALAL.AI Pro</span>
+                <span class="price-bar-sub mono">OmniSale · Cloud / VST</span>
+              </div>
+              <div class="price-bar-track" aria-hidden="true">
+                <span class="price-bar-fill" style="--pct: 36%;"></span>
+              </div>
+              <div class="price-bar-val mono">
+                <span class="price-bar-amount">$180/yr</span>
+                <span class="price-bar-term">Lite: $90/yr</span>
+              </div>
+            </div>
+
+            <div class="price-bar-row">
+              <div class="price-bar-meta">
+                <span class="price-bar-name">SpectraLayers Pro 13</span>
+                <span class="price-bar-sub mono">Steinberg · ARA / Standalone</span>
+              </div>
+              <div class="price-bar-track" aria-hidden="true">
+                <span class="price-bar-fill" style="--pct: 72%;"></span>
+              </div>
+              <div class="price-bar-val mono">
+                <span class="price-bar-amount">$359.99</span>
+                <span class="price-bar-term">one-time</span>
+              </div>
+            </div>
+
+            <div class="price-bar-row">
+              <div class="price-bar-meta">
+                <span class="price-bar-name">Melodyne 5 editor</span>
+                <span class="price-bar-sub mono">Celemony · DNA polyphonic</span>
+              </div>
+              <div class="price-bar-track" aria-hidden="true">
+                <span class="price-bar-fill" style="--pct: 100%;"></span>
+              </div>
+              <div class="price-bar-val mono">
+                <span class="price-bar-amount">$499</span>
+                <span class="price-bar-term">MSRP ($399 web)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Altview Audio 2-product lineup -->
+        <div class="lineup-grid">
+          <div class="lineup-card">
+            <span class="lineup-kicker mono">Desktop DAW · Plugin &amp; Standalone</span>
+            <div class="lineup-head">
+              <h3>Choirprint v1</h3>
+              <span class="lineup-price mono">$29<span class="lineup-price-note">launch ($59 reg.)</span></span>
+            </div>
+            <p class="lineup-desc">
+              Built for DAW production on macOS and Windows. Feed it an isolated vocal stem and get every singer back as a clean WAV stem and MIDI track.
+            </p>
+            <ul class="lineup-list">
+              <li>Up to 7 per-singer WAV stems plus an exact null-test Residual WAV</li>
+              <li>Multi-track SMF Format 1 MIDI with one track per voice</li>
+              <li>Paint, swap, and re-run ranges to fix voice crossings quickly</li>
+              <li>Offline signed key for 2 computers; zero account, upload, or iLok</li>
+            </ul>
+            <div class="lineup-actions">
+              <a href="#try" class="lineup-link is-primary mono">Try 15 min free</a>
+              <a href="#pricing" class="lineup-link mono">Buy — $29</a>
+            </div>
+          </div>
+
+          <div class="lineup-card">
+            <span class="lineup-kicker is-ios mono">Mobile · iOS &amp; Android App</span>
+            <div class="lineup-head">
+              <h3>Music Blueprint</h3>
+              <span class="lineup-price mono">Free<span class="lineup-price-note">/ $6.99 Premium</span></span>
+            </div>
+            <p class="lineup-desc">
+              Built for studying harmonies and sharing vertical videos anywhere on iPhone, iPad, or Android. No computer or DAW required, and everything runs on device.
+            </p>
+            <ul class="lineup-list">
+              <li>On-device vocal extraction from full mixes (keeps backing harmonies)</li>
+              <li>Up to 7-voice separation with pitch estimation and piano-roll editing</li>
+              <li>Chord visualization, Smart Tempo, and customizable layouts</li>
+              <li>Part Reels: watermark-free 720p/1080p vertical part videos</li>
+            </ul>
+            <div class="lineup-actions">
+              <a href="https://apps.apple.com/app/music-blueprint/id6804185025" class="lineup-link mono" target="_blank" rel="noopener noreferrer">
+                <span>App Store</span>
+                <svg class="ext-icon" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <path d="M5 2H2v8h8V7" />
+                  <path d="M7 2h3v3" />
+                  <path d="M10 2L5.5 6.5" />
+                </svg>
+              </a>
+              <a href="https://play.google.com/store/apps/details?id=jp.dim7.musicblueprint" class="lineup-link mono" target="_blank" rel="noopener noreferrer">
+                <span>Google Play</span>
+                <svg class="ext-icon" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                  <path d="M5 2H2v8h8V7" />
+                  <path d="M7 2h3v3" />
+                  <path d="M10 2L5.5 6.5" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Detailed 7-column comparison matrix -->
+        <div class="compare-table-wrap">
+          <div class="compare-table-head mono">
+            <span>Feature &amp; Price Comparison</span>
+            <span>Checked December 2026 · USD</span>
+          </div>
+          <div class="compare-scroll">
+            <table class="compare-table">
+              <colgroup>
+                <col class="col-feature" />
+                <col class="col-altview" />
+                <col class="col-altview" />
+                <col class="col-comp" />
+                <col class="col-comp" />
+                <col class="col-comp" />
+                <col class="col-comp" />
+              </colgroup>
+              <thead>
+                <tr class="compare-group-row">
+                  <th scope="col" class="mono">Category</th>
+                  <th scope="colgroup" colspan="2" class="is-group-altview mono">Altview Audio</th>
+                  <th scope="colgroup" colspan="4" class="mono">Other tools</th>
+                </tr>
+                <tr class="compare-prod-row">
+                  <th scope="col" class="mono">Feature</th>
+                  <th scope="col" class="is-altview">
+                    <span class="compare-prod-vendor mono">Desktop DAW</span>
+                    <span class="compare-prod-name">Choirprint v1</span>
+                  </th>
+                  <th scope="col" class="is-altview is-altview-end">
+                    <span class="compare-prod-vendor mono">iOS &amp; Android</span>
+                    <span class="compare-prod-name">Music Blueprint</span>
+                  </th>
+                  <th scope="col">
+                    <span class="compare-prod-vendor mono">Celemony</span>
+                    <span class="compare-prod-name">Melodyne 5 editor</span>
+                  </th>
+                  <th scope="col">
+                    <span class="compare-prod-vendor mono">Steinberg</span>
+                    <span class="compare-prod-name">SpectraLayers Pro 13</span>
+                  </th>
+                  <th scope="col">
+                    <span class="compare-prod-vendor mono">Hit'n'Mix</span>
+                    <span class="compare-prod-name">RipX DAW</span>
+                  </th>
+                  <th scope="col">
+                    <span class="compare-prod-vendor mono">OmniSale</span>
+                    <span class="compare-prod-name">LALAL.AI</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" class="mono">Price (USD)</th>
+                  <td class="is-altview mono">
+                    <span class="compare-price-main">$29</span><s class="compare-price-was">$59</s>
+                    <span class="compare-cell-sub">Launch · one-time</span>
+                  </td>
+                  <td class="is-altview is-altview-end mono">
+                    <span class="compare-price-main">$6.99</span>
+                    <span class="compare-cell-sub">One-time Premium (free tier)</span>
+                  </td>
+                  <td class="mono">
+                    <span class="compare-price-main">$399–$499</span>
+                    <span class="compare-cell-sub">One-time (studio: $699–$849)</span>
+                  </td>
+                  <td class="mono">
+                    <span class="compare-price-main">$359.99</span>
+                    <span class="compare-cell-sub">One-time</span>
+                  </td>
+                  <td class="mono">
+                    <span class="compare-price-main">$99</span>
+                    <span class="compare-cell-sub">One-time (PRO: $198)</span>
+                  </td>
+                  <td class="mono">
+                    <span class="compare-price-main">$7.50–$19.99/mo</span>
+                    <span class="compare-cell-sub">Subscription (Lite / Pro)</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" class="mono">Platform &amp; format</th>
+                  <td class="is-altview mono">
+                    VST3 · AU · Standalone
+                    <span class="compare-cell-sub">macOS 14+ · Win 10/11</span>
+                  </td>
+                  <td class="is-altview is-altview-end mono">
+                    iOS &amp; Android app
+                    <span class="compare-cell-sub">iPhone, iPad &amp; Android</span>
+                  </td>
+                  <td class="mono">VST3 · AU · AAX · ARA · Standalone</td>
+                  <td class="mono">VST3/AU (ARA 2) · AAX · Standalone</td>
+                  <td class="mono">Standalone · RipLink (VST3/ARA)</td>
+                  <td class="mono">Web / app (VST on Pro)</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="mono">Multi-singer separation</th>
+                  <td class="is-altview">
+                    <span class="st st-yes"><i class="st-dot" aria-hidden="true"></i>Up to 7 voices</span>
+                    <span class="compare-cell-sub">Automatic lane tracking</span>
+                  </td>
+                  <td class="is-altview is-altview-end">
+                    <span class="st st-yes"><i class="st-dot" aria-hidden="true"></i>Up to 7 voices</span>
+                    <span class="compare-cell-sub">On-device (Premium)</span>
+                  </td>
+                  <td>
+                    <span class="st st-part"><i class="st-dot" aria-hidden="true"></i>Manual</span>
+                    <span class="compare-cell-sub">Mute/copy notes per track (DNA)</span>
+                  </td>
+                  <td>
+                    <span class="st st-part"><i class="st-dot" aria-hidden="true"></i>2 vocal stems</span>
+                    <span class="compare-cell-sub">Unmix Chorus (lead vs. backing)</span>
+                  </td>
+                  <td>
+                    <span class="st st-part"><i class="st-dot" aria-hidden="true"></i>Note layers</span>
+                    <span class="compare-cell-sub">Manual grouping into parts</span>
+                  </td>
+                  <td>
+                    <span class="st st-part"><i class="st-dot" aria-hidden="true"></i>2 vocal stems</span>
+                    <span class="compare-cell-sub">Lead vs. backing only</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" class="mono">Per-voice WAV &amp; Residual</th>
+                  <td class="is-altview">
+                    <span class="st st-yes"><i class="st-dot" aria-hidden="true"></i>Null-test exact</span>
+                    <span class="compare-cell-sub">Voices + Residual = original</span>
+                  </td>
+                  <td class="is-altview is-altview-end">
+                    <span class="st st-no"><i class="st-dot" aria-hidden="true"></i>Video-focused</span>
+                    <span class="compare-cell-sub">Monitor per part in-app</span>
+                  </td>
+                  <td>
+                    <span class="st st-no"><i class="st-dot" aria-hidden="true"></i>No</span>
+                    <span class="compare-cell-sub">No dedicated Residual stem</span>
+                  </td>
+                  <td>
+                    <span class="st st-part"><i class="st-dot" aria-hidden="true"></i>Spectral layers</span>
+                    <span class="compare-cell-sub">No dedicated Residual stem</span>
+                  </td>
+                  <td>
+                    <span class="st st-no"><i class="st-dot" aria-hidden="true"></i>No</span>
+                  </td>
+                  <td>
+                    <span class="st st-no"><i class="st-dot" aria-hidden="true"></i>No</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" class="mono">Multi-track MIDI export</th>
+                  <td class="is-altview">
+                    <span class="st st-yes"><i class="st-dot" aria-hidden="true"></i>SMF Format 1</span>
+                    <span class="compare-cell-sub">1 track per singer</span>
+                  </td>
+                  <td class="is-altview is-altview-end">
+                    <span class="st st-no"><i class="st-dot" aria-hidden="true"></i>No</span>
+                    <span class="compare-cell-sub">In-app piano-roll editing</span>
+                  </td>
+                  <td>
+                    <span class="st st-part"><i class="st-dot" aria-hidden="true"></i>Polyphonic</span>
+                    <span class="compare-cell-sub">All detected notes together</span>
+                  </td>
+                  <td>
+                    <span class="st st-no"><i class="st-dot" aria-hidden="true"></i>No</span>
+                    <span class="compare-cell-sub">Audio output only</span>
+                  </td>
+                  <td>
+                    <span class="st st-yes"><i class="st-dot" aria-hidden="true"></i>Yes</span>
+                    <span class="compare-cell-sub">MIDI export from notes</span>
+                  </td>
+                  <td>
+                    <span class="st st-no"><i class="st-dot" aria-hidden="true"></i>No</span>
+                    <span class="compare-cell-sub">Audio output only</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" class="mono">Full-mix vocal extraction</th>
+                  <td class="is-altview">
+                    <span class="st st-no"><i class="st-dot" aria-hidden="true"></i>No</span>
+                    <span class="compare-cell-sub">Vocals-only input</span>
+                  </td>
+                  <td class="is-altview is-altview-end">
+                    <span class="st st-yes"><i class="st-dot" aria-hidden="true"></i>Yes</span>
+                    <span class="compare-cell-sub">Keeps backing harmonies</span>
+                  </td>
+                  <td>
+                    <span class="st st-no"><i class="st-dot" aria-hidden="true"></i>No</span>
+                  </td>
+                  <td>
+                    <span class="st st-yes"><i class="st-dot" aria-hidden="true"></i>Yes</span>
+                  </td>
+                  <td>
+                    <span class="st st-yes"><i class="st-dot" aria-hidden="true"></i>Yes</span>
+                  </td>
+                  <td>
+                    <span class="st st-yes"><i class="st-dot" aria-hidden="true"></i>Yes</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" class="mono">Voice-crossing / note repair</th>
+                  <td class="is-altview">
+                    <span class="st st-yes"><i class="st-dot" aria-hidden="true"></i>Built-in</span>
+                    <span class="compare-cell-sub">Paint, swap, re-run range</span>
+                  </td>
+                  <td class="is-altview is-altview-end">
+                    <span class="st st-yes"><i class="st-dot" aria-hidden="true"></i>Piano roll</span>
+                    <span class="compare-cell-sub">Edit estimated notes</span>
+                  </td>
+                  <td>
+                    <span class="st st-yes"><i class="st-dot" aria-hidden="true"></i>Blob editing</span>
+                  </td>
+                  <td>
+                    <span class="st st-part"><i class="st-dot" aria-hidden="true"></i>Manual</span>
+                    <span class="compare-cell-sub">Spectral selection</span>
+                  </td>
+                  <td>
+                    <span class="st st-yes"><i class="st-dot" aria-hidden="true"></i>Note editing</span>
+                  </td>
+                  <td>
+                    <span class="st st-no"><i class="st-dot" aria-hidden="true"></i>No</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" class="mono">Pitch &amp; time correction</th>
+                  <td class="is-altview">
+                    <span class="st st-no"><i class="st-dot" aria-hidden="true"></i>No</span>
+                    <span class="compare-cell-sub">Edit stems in your DAW</span>
+                  </td>
+                  <td class="is-altview is-altview-end">
+                    <span class="st st-no"><i class="st-dot" aria-hidden="true"></i>No</span>
+                    <span class="compare-cell-sub">Smart Tempo mapping only</span>
+                  </td>
+                  <td>
+                    <span class="st st-yes"><i class="st-dot" aria-hidden="true"></i>Yes</span>
+                  </td>
+                  <td>
+                    <span class="st st-no"><i class="st-dot" aria-hidden="true"></i>No</span>
+                  </td>
+                  <td>
+                    <span class="st st-yes"><i class="st-dot" aria-hidden="true"></i>Yes</span>
+                  </td>
+                  <td>
+                    <span class="st st-no"><i class="st-dot" aria-hidden="true"></i>No</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" class="mono">Vertical part videos</th>
+                  <td class="is-altview">
+                    <span class="st st-no"><i class="st-dot" aria-hidden="true"></i>No</span>
+                  </td>
+                  <td class="is-altview is-altview-end">
+                    <span class="st st-yes"><i class="st-dot" aria-hidden="true"></i>Part Reels</span>
+                    <span class="compare-cell-sub">720p / 1080p, no watermark</span>
+                  </td>
+                  <td>
+                    <span class="st st-no"><i class="st-dot" aria-hidden="true"></i>No</span>
+                  </td>
+                  <td>
+                    <span class="st st-no"><i class="st-dot" aria-hidden="true"></i>No</span>
+                  </td>
+                  <td>
+                    <span class="st st-no"><i class="st-dot" aria-hidden="true"></i>No</span>
+                  </td>
+                  <td>
+                    <span class="st st-no"><i class="st-dot" aria-hidden="true"></i>No</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" class="mono">Offline &amp; licensing</th>
+                  <td class="is-altview">
+                    <span class="st st-yes"><i class="st-dot" aria-hidden="true"></i>Offline key</span>
+                    <span class="compare-cell-sub">No account, no iLok, 2 computers</span>
+                  </td>
+                  <td class="is-altview is-altview-end">
+                    <span class="st st-yes"><i class="st-dot" aria-hidden="true"></i>On-device</span>
+                    <span class="compare-cell-sub">App Store / Google Play one-time</span>
+                  </td>
+                  <td>
+                    <span class="st st-part"><i class="st-dot" aria-hidden="true"></i>Local</span>
+                    <span class="compare-cell-sub">Account or iLok USB</span>
+                  </td>
+                  <td>
+                    <span class="st st-part"><i class="st-dot" aria-hidden="true"></i>Local</span>
+                    <span class="compare-cell-sub">Steinberg account</span>
+                  </td>
+                  <td>
+                    <span class="st st-part"><i class="st-dot" aria-hidden="true"></i>Local</span>
+                    <span class="compare-cell-sub">Account activation</span>
+                  </td>
+                  <td>
+                    <span class="st st-no"><i class="st-dot" aria-hidden="true"></i>Cloud</span>
+                    <span class="compare-cell-sub">Account req. (local on Pro)</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4. 3-column decision guide -->
+        <div class="choose-grid">
+          <div class="choose-box is-choirprint">
+            <div class="choose-head mono">Choose Choirprint</div>
+            <ul class="boundary-list">
+              <li>You already have an a cappella, choir, or backing-vocal stem in your DAW</li>
+              <li>You want up to 7 per-voice WAV stems plus a sample-accurate Residual WAV</li>
+              <li>You need multi-track MIDI with one clean track per singer for arranging or rehearsals</li>
+              <li>You want a $29 one-time offline plugin with no account or iLok</li>
+            </ul>
+          </div>
+
+          <div class="choose-box is-blueprint">
+            <div class="choose-head mono">Choose Music Blueprint</div>
+            <ul class="boundary-list">
+              <li>You work on iPhone, iPad, or Android and want to pull vocals and harmonies out of a full mix on-device</li>
+              <li>You want to visualize chords, edit estimated notes on a piano roll, and solo each part</li>
+              <li>You want Part Reels vertical videos (720p/1080p) ready to post or share with your choir</li>
+              <li>You want a free starter app with a $6.99 one-time Premium unlock</li>
+            </ul>
+          </div>
+
+          <div class="choose-box is-other">
+            <div class="choose-head mono">Choose Another Tool</div>
+            <ul class="boundary-list">
+              <li>You need pitch, vibrato, or timing correction on vocal takes (Melodyne 5 or RipX DAW)</li>
+              <li>You need desktop full-mix stem separation before bringing vocals into Choirprint (SpectraLayers Pro, RipX DAW, or LALAL.AI)</li>
+              <li>You need printable sheet music or MusicXML directly in a browser (e.g., Klangio Sing2Notes)</li>
+              <li>You already own one of the suites above and only separate harmonies occasionally</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="compare-footnote">
+          <p>
+            Note on Melodyne tiers: Melodyne 5 essential ($99 MSRP) and assistant ($299 MSRP) are monophonic/percussive only. Polyphonic DNA Direct Note Access starts at Melodyne 5 editor ($399 web shop / $499 MSRP); studio ($699 web shop / $849 MSRP) adds simultaneous multi-track editing.
+          </p>
+          <p>
+            Note on Music Blueprint pricing: Free download on the App Store and Google Play (up to 3 projects, watermarked 480×854 video export). The $6.99 one-time Premium unlock is the US store price; regional pricing varies by store.
+          </p>
+          <p>
+            Prices and features were checked in December 2026 from each vendor's public store and documentation (USD, standard list or web-shop prices excluding temporary promotions). Specifications and pricing may change without notice. All product names and trademarks belong to their respective owners; Altview Audio is not affiliated with Celemony, Steinberg, Hit'n'Mix, LALAL.AI, or Klangio.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Trial and purchase -->
     <section id="pricing" class="section">
       <div class="container">
         <div class="section-header">
@@ -425,7 +934,7 @@
       </div>
     </section>
 
-    <!-- 5. FAQ and maker note -->
+    <!-- 6. FAQ and maker note -->
     <section id="faq" class="section">
       <div class="container">
         <div class="section-header">
@@ -518,6 +1027,7 @@
           <a href="./terms.html">Terms</a>
           <a href="./privacy.html">Privacy</a>
           <a href="./refund.html">Refund Policy</a>
+          <a href="./lost-key.html">Lost License Key</a>
         </div>
       </div>
     </div>
@@ -525,6 +1035,6 @@
 
   <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./js/main.js?v=20261213a"></script>
+  <script type="module" src="./js/main.js?v=20261219a"></script>
 </body>
 </html>
