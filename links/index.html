@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-os="desktop">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Altview Audio — MusicBlueprint &amp; Choirprint</title>
+  <meta name="description" content="Vocal harmony visualizers and audio tools by Altview Audio. Download MusicBlueprint for iOS and Android, or try Choirprint for macOS and Windows." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="canonical" href="https://dim7.jp/links/" />
+  <link rel="icon" type="image/svg+xml" href="/choirprint/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/choirprint/favicon-32x32.png" />
+  <link rel="apple-touch-icon" href="/choirprint/apple-touch-icon.png" />
+
+  <!-- Open Graph & Social Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dim7.jp/links/" />
+  <meta property="og:site_name" content="Altview Audio" />
+  <meta property="og:title" content="Altview Audio — MusicBlueprint &amp; Choirprint" />
+  <meta property="og:description" content="Vocal harmony visualizers and audio tools. Get MusicBlueprint (iOS / Android) and Choirprint (macOS / Windows)." />
+  <meta property="og:image" content="https://dim7.jp/choirprint/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Altview Audio — MusicBlueprint &amp; Choirprint" />
+  <meta name="twitter:description" content="Vocal harmony visualizers and audio tools. Get MusicBlueprint (iOS / Android) and Choirprint (macOS / Windows)." />
+  <meta name="twitter:image" content="https://dim7.jp/choirprint/og-image.png" />
+
+  <!-- Pre-paint language & OS detection (avoids FOUC / wrong CTA highlight) -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var lang = 'en';
+      var params = new URLSearchParams(window.location.search);
+      var queryLang = (params.get('lang') || '').toLowerCase();
+      var stored = '';
+      try { stored = (window.localStorage.getItem('altview-links-lang') || '').toLowerCase(); } catch (e) {}
+
+      if (queryLang === 'ja' || queryLang === 'en') {
+        lang = queryLang;
+      } else if (stored === 'ja' || stored === 'en') {
+        lang = stored;
+      } else {
+        var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || navigator.userLanguage || ''];
+        var primary = (langs[0] || '').toLowerCase();
+        if (primary.indexOf('ja') === 0) lang = 'ja';
+      }
+
+      root.dataset.lang = lang;
+      root.lang = lang;
+
+      var ua = navigator.userAgent || '';
+      var isIPadOS = /Macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1;
+      var os = 'desktop';
+      if (/iPhone|iPad|iPod/i.test(ua) || isIPadOS) {
+        os = 'ios';
+      } else if (/Android/i.test(ua)) {
+        os = 'android';
+      }
+      root.dataset.os = os;
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Umami Cloud (cookieless analytics) -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="86235923-9d3f-4165-990f-37a9259ba37f" data-domains="dim7.jp"></script>
+
+  <style>
+    /* ==========================================================================
+       Altview Audio — Link Hub
+       Stoic Hardware Catalog / Swiss Industrial Grid
+       Matte black, 0px corners, zero shadows, single red accent.
+       ========================================================================== */
+
+    :root {
+      --bg: #000000;
+      --surface: #0b0c0e;
+      --surface-alt: #111317;
+      --surface-hover: #171a20;
+      --rule: rgba(241, 242, 242, 0.14);
+      --rule-strong: rgba(241, 242, 242, 0.28);
+
+      --ink: #f1f2f2;
+      --ink-sub: rgba(241, 242, 242, 0.68);
+      --ink-dim: rgba(241, 242, 242, 0.44);
+
+      --red: #fb3a32;
+      --red-hover: #e6322b;
+      --v1: #E85D4A;
+      --v2: #7EB6D9;
+      --v3: #E5B85B;
+
+      --font-brand: "Avenir Next", "Avenir", "IBM Plex Sans", "Helvetica Neue", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: "IBM Plex Sans", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0 auto;
+      padding: 20px 18px calc(40px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .header {
+      padding-top: 6px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .wordmark {
+      font-family: var(--font-brand);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      line-height: 1;
+      text-transform: uppercase;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      border: 1px solid var(--rule-strong);
+      background: var(--surface);
+      flex: none;
+    }
+
+    .lang-btn {
+      min-width: 38px;
+      height: 28px;
+      padding: 0 9px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--ink-dim);
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    .lang-btn + .lang-btn {
+      border-left: 1px solid var(--rule);
+    }
+
+    .lang-btn:hover {
+      color: var(--ink);
+      background: var(--surface-alt);
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: #000000;
+    }
+
+    .tagline {
+      margin-top: 12px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ink-sub);
+    }
+
+    /* Minimal 3-voice harmonic contour divider */
+    .trace-divider {
+      margin: 18px 0 22px;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      height: 24px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .trace-divider svg {
+      width: 100%;
+      height: 22px;
+      display: block;
+    }
+
+    /* Sections */
+    .section {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .section + .section {
+      margin-top: 28px;
+    }
+
+    .section-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      margin-bottom: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Product Cards */
+    .products {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-eyebrow {
+      color: var(--ink-dim);
+    }
+
+    .card-platform {
+      color: var(--ink-sub);
+      white-space: nowrap;
+    }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .card-title {
+      font-family: var(--font-brand);
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .card-desc {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ink-sub);
+    }
+
+    /* CTA Buttons */
+    .store-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .cta {
+      min-height: 48px;
+      padding: 0 14px;
+      border: 1px solid var(--rule-strong);
+      background: var(--surface-alt);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+      text-align: center;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+
+    .cta:hover {
+      background: var(--surface-hover);
+      border-color: rgba(241, 242, 242, 0.45);
+    }
+
+    .cta:active {
+      background: #1f232b;
+    }
+
+    .cta svg {
+      width: 16px;
+      height: 16px;
+      flex: none;
+    }
+
+    .cta-full {
+      width: 100%;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 14px;
+    }
+
+    .cta-left {
+      display: inline-flex;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .os-icons {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding-right: 10px;
+      margin-right: 10px;
+      border-right: 1px solid var(--rule-strong);
+      flex: none;
+    }
+
+    .os-icons svg.os-icon-mac {
+      width: 15px;
+      height: 15px;
+      display: block;
+    }
+
+    .os-icons svg.os-icon-windows {
+      width: 13px;
+      height: 13px;
+      display: block;
+    }
+
+    html[data-os="desktop"] #link-choirprint .os-icons {
+      border-right-color: rgba(255, 255, 255, 0.34);
+    }
+
+    .cta-full .cta-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    /* OS-aware primary red highlight (single focal CTA per platform) */
+    html[data-os="ios"] #link-ios,
+    html[data-os="android"] #link-android,
+    html[data-os="desktop"] #link-choirprint {
+      background: var(--red);
+      border-color: var(--red);
+      color: #ffffff;
+    }
+
+    html[data-os="ios"] #link-ios:hover,
+    html[data-os="android"] #link-android:hover,
+    html[data-os="desktop"] #link-choirprint:hover {
+      background: var(--red-hover);
+      border-color: var(--red-hover);
+    }
+
+    html[data-os="ios"] #link-ios:active,
+    html[data-os="android"] #link-android:active,
+    html[data-os="desktop"] #link-choirprint:active {
+      background: #cc2923;
+      border-color: #cc2923;
+    }
+
+    /* Hairline Lists (Channels & More) */
+    .link-list {
+      border-top: 1px solid var(--rule);
+      list-style: none;
+    }
+
+    .link-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 54px;
+      padding: 10px 4px;
+      border-bottom: 1px solid var(--rule);
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .link-row:hover {
+      background: var(--surface);
+      padding-left: 8px;
+      padding-right: 8px;
+    }
+
+    .link-row:active {
+      background: var(--surface-alt);
+    }
+
+    .link-row-compact {
+      min-height: 48px;
+      padding: 8px 4px;
+    }
+
+    .row-icon {
+      width: 18px;
+      height: 18px;
+      color: var(--ink-sub);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+    }
+
+    .row-icon svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+
+    .row-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .row-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .row-sub {
+      font-size: 11.5px;
+      color: var(--ink-dim);
+      line-height: 1.3;
+    }
+
+    .row-handle {
+      font-size: 12px;
+      color: var(--ink-sub);
+      white-space: nowrap;
+      flex: none;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .row-arrow {
+      width: 15px;
+      height: 15px;
+      color: var(--ink-dim);
+      flex: none;
+      transition: transform 140ms ease, color 140ms ease;
+    }
+
+    .link-row:hover .row-arrow {
+      color: var(--ink);
+      transform: translateX(2px);
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: auto;
+      padding-top: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 11.5px;
+      color: var(--ink-dim);
+      letter-spacing: 0.02em;
+    }
+
+    .footer a:hover {
+      color: var(--ink-sub);
+    }
+
+    @media (max-width: 375px) {
+      .cta-full {
+        padding: 0 12px;
+        gap: 6px;
+        font-size: 12px;
+      }
+      .os-icons {
+        padding-right: 8px;
+        margin-right: 8px;
+        gap: 5px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .store-grid {
+        grid-template-columns: 1fr;
+      }
+      .wordmark {
+        font-size: 14.5px;
+        letter-spacing: 0.12em;
+      }
+    }
+
+    @media (min-width: 640px) {
+      .page {
+        padding-top: 40px;
+        padding-bottom: 56px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <div class="top-bar">
+        <a href="/links/" class="wordmark" aria-label="Altview Audio">ALTVIEW AUDIO</a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="ja" aria-pressed="false">JA</button>
+        </div>
+      </div>
+      <p class="tagline" data-en="Vocal harmony visualizers &amp; audio tools." data-ja="声部のハーモニーを可視化するアプリとプラグイン。">Vocal harmony visualizers &amp; audio tools.</p>
+
+      <div class="trace-divider" aria-hidden="true">
+        <svg viewBox="0 0 444 22" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="0" y1="6" x2="444" y2="6" stroke="rgba(241,242,242,0.06)" stroke-width="1" />
+          <line x1="0" y1="11" x2="444" y2="11" stroke="rgba(241,242,242,0.08)" stroke-width="1" />
+          <line x1="0" y1="16" x2="444" y2="16" stroke="rgba(241,242,242,0.06)" stroke-width="1" />
+          <path d="M0 9 C54 9, 76 4, 134 5 C192 6, 224 10, 286 7 C344 4, 386 6, 444 6" stroke="var(--v1)" stroke-opacity="0.7" stroke-width="1.25" />
+          <path d="M0 13 C58 13, 86 9, 146 11 C206 13, 240 12, 298 11 C352 10, 392 12, 444 11" stroke="var(--v2)" stroke-opacity="0.7" stroke-width="1.25" />
+          <path d="M0 17 C62 17, 94 15, 152 16 C210 17, 252 15, 314 16 C366 17, 404 16, 444 16" stroke="var(--v3)" stroke-opacity="0.6" stroke-width="1.25" />
+        </svg>
+      </div>
+    </header>
+
+    <section class="section" aria-label="Products">
+      <div class="products">
+        <!-- 01 / MusicBlueprint -->
+        <article class="card">
+          <div class="card-meta">
+            <span class="card-eyebrow" data-en="01 / MOBILE APP" data-ja="01 / スマホアプリ">01 / MOBILE APP</span>
+            <span class="card-platform">iOS | Android</span>
+          </div>
+          <div class="card-body">
+            <h1 class="card-title">MusicBlueprint</h1>
+            <p class="card-desc" data-en="Visualize chord progressions and vocal harmonies right on your phone." data-ja="コード進行や声部のハーモニーをスマホで可視化して動画に書き出し。">Visualize chord progressions and vocal harmonies right on your phone.</p>
+          </div>
+          <div class="store-grid">
+            <a id="link-ios" class="cta" href="https://apps.apple.com/app/music-blueprint/id6804185025" target="_blank" rel="noopener" data-umami-event="links-musicblueprint-ios">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z" />
+              </svg>
+              <span>App Store</span>
+            </a>
+            <a id="link-android" class="cta" href="https://play.google.com/store/apps/details?id=jp.dim7.musicblueprint" target="_blank" rel="noopener" data-umami-event="links-musicblueprint-android">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3.609 1.814L13.792 12 3.61 22.186a1.98 1.98 0 0 1-.61-1.434V3.248c0-.55.224-1.064.609-1.434zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z" />
+              </svg>
+              <span>Google Play</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 02 / Choirprint -->
+        <article class="card">
+          <div class="card-meta">
+            <span class="card-eyebrow" data-en="02 / DAW PLUGIN &amp; STANDALONE" data-ja="02 / DAW プラグイン &amp; 単体アプリ">02 / DAW PLUGIN &amp; STANDALONE</span>
+            <span class="card-platform">macOS | Windows</span>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">Choirprint</h2>
+            <p class="card-desc" data-en="Separate a cappella and backing vocals into per-voice WAV stems &amp; MIDI. Offline, free trial." data-ja="アカペラやコーラスを声部ごとの WAV と MIDI に分離。完全オフライン、無料試用あり。">Separate a cappella and backing vocals into per-voice WAV stems &amp; MIDI. Offline, free trial.</p>
+          </div>
+          <a id="link-choirprint" class="cta cta-full" href="/choirprint/" data-umami-event="links-choirprint">
+            <span class="cta-left">
+              <span class="os-icons" aria-hidden="true">
+                <svg class="os-icon-mac" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2.5" y="2.5" width="19" height="19" rx="3.2" />
+                  <path d="M12.6 2.5C11.3 6.2 10.6 9.8 10.3 13.6h2.7c-.2 2.9-.1 5.6.2 7.9" />
+                  <path d="M7.5 8v2.4M16.5 8v2.4" />
+                  <path d="M6.8 15.6c1.5 1.8 3.4 2.7 5.4 2.7 2 0 3.8-.9 5.2-2.7" />
+                </svg>
+                <svg class="os-icon-windows" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M2 2h9.2v9.2H2V2zm10.8 0H22v9.2h-9.2V2zM2 12.8h9.2V22H2v-9.2zm10.8 0H22V22h-9.2v-9.2z" />
+                </svg>
+              </span>
+              <span class="cta-label" data-en="Explore Choirprint &amp; Free Trial" data-ja="Choirprint を見る | 無料試用">Explore Choirprint &amp; Free Trial</span>
+            </span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M2.5 8h10.5M9 4l4 4-4 4" />
+            </svg>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Channels">
+      <h2 class="section-label" data-en="CHANNELS" data-ja="SNS | 動画">CHANNELS</h2>
+      <ul class="link-list">
+        <li>
+          <a class="link-row" href="https://www.youtube.com/@1984dim7" target="_blank" rel="noopener" data-umami-event="links-youtube">
+            <span class="row-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M21.582 6.186a2.506 2.506 0 0 0-1.768-1.768C18.254 4 12 4 12 4s-6.254 0-7.814.418a2.506 2.506 0 0 0-1.768 1.768C2 7.746 2 12 2 12s0 4.254.418 5.814a2.506 2.506 0 0 0 1.768 1.768C5.746 20 12 20 12 20s6.254 0 7.814-.418a2.506 2.506 0 0 0 1.768-1.768C22 16.254 22 12 22 12s0-4.254-.418-5.814zM10 15.464V8.536L16 12l-6 3.464z" />
+              </svg>
+            </span>
+            <span class="row-main">
+              <span class="row-title">YouTube</span>
+              <span class="row-sub" data-en="Videos &amp; breakdowns" data-ja="解説 | デモ動画">Videos &amp; breakdowns</span>
+            </span>
+            <span class="row-handle">@1984dim7</span>
+            <svg class="row-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M6 3.5l4.5 4.5L6 12.5" />
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a class="link-row" href="https://www.instagram.com/music_blue_print/" target="_blank" rel="noopener" data-umami-event="links-ig-musicblueprint">
+            <span class="row-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="3" width="18" height="18" rx="4" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+            </span>
+            <span class="row-main">
+              <span class="row-title">Instagram</span>
+              <span class="row-sub" data-en="MusicBlueprint" data-ja="ハーモニー可視化">MusicBlueprint</span>
+            </span>
+            <span class="row-handle">@music_blue_print</span>
+            <svg class="row-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M6 3.5l4.5 4.5L6 12.5" />
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a class="link-row" href="https://www.instagram.com/altviewaudio/" target="_blank" rel="noopener" data-umami-event="links-ig-altview">
+            <span class="row-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="3" width="18" height="18" rx="4" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+            </span>
+            <span class="row-main">
+              <span class="row-title">Instagram</span>
+              <span class="row-sub" data-en="Altview Audio" data-ja="プラグイン | 開発">Altview Audio</span>
+            </span>
+            <span class="row-handle">@altviewaudio</span>
+            <svg class="row-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M6 3.5l4.5 4.5L6 12.5" />
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a class="link-row" href="https://www.tiktok.com/@altviewaudio" target="_blank" rel="noopener" data-umami-event="links-tiktok">
+            <span class="row-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V8.9a6.33 6.33 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.73a8.19 8.19 0 0 0 4.76 1.52V6.79a4.84 4.84 0 0 1-1-.1z" />
+              </svg>
+            </span>
+            <span class="row-main">
+              <span class="row-title">TikTok</span>
+              <span class="row-sub" data-en="Harmony clips" data-ja="ショート動画">Harmony clips</span>
+            </span>
+            <span class="row-handle">@altviewaudio</span>
+            <svg class="row-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M6 3.5l4.5 4.5L6 12.5" />
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section" aria-label="More">
+      <h2 class="section-label" data-en="MORE" data-ja="その他">MORE</h2>
+      <ul class="link-list">
+        <li>
+          <a class="link-row link-row-compact" href="https://dim7.base.shop/" target="_blank" rel="noopener" data-umami-event="links-base-pedals">
+            <span class="row-main">
+              <span class="row-title" data-en="Custom Transparent Pedals" data-ja="透明エフェクター (BASE)">Custom Transparent Pedals</span>
+            </span>
+            <span class="row-handle">dim7.base.shop</span>
+            <svg class="row-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M6 3.5l4.5 4.5L6 12.5" />
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a class="link-row link-row-compact" href="/altview/" data-umami-event="links-altview-about">
+            <span class="row-main">
+              <span class="row-title" data-en="Altview Audio" data-ja="会社情報 | サポート">Altview Audio</span>
+            </span>
+            <span class="row-handle">/altview/</span>
+            <svg class="row-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M6 3.5l4.5 4.5L6 12.5" />
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a class="link-row link-row-compact" href="/" data-umami-event="links-dim7-home">
+            <span class="row-main">
+              <span class="row-title" data-en="dim7.jp" data-ja="音楽とプログラムの実験室">dim7.jp</span>
+            </span>
+            <span class="row-handle">dim7.jp</span>
+            <svg class="row-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M6 3.5l4.5 4.5L6 12.5" />
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <footer class="footer">
+      <span>&copy; 2026 Altview Audio | Yokohama, Japan</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var IOS_URLS = {
+        en: 'https://apps.apple.com/app/music-blueprint/id6804185025',
+        ja: 'https://apps.apple.com/jp/app/music-blueprint/id6804185025'
+      };
+      var TITLES = {
+        en: 'Altview Audio — MusicBlueprint & Choirprint',
+        ja: 'Altview Audio — MusicBlueprint | Choirprint'
+      };
+
+      var root = document.documentElement;
+      var iosLink = document.getElementById('link-ios');
+      var langNodes = document.querySelectorAll('[data-en][data-ja]');
+      var langButtons = document.querySelectorAll('[data-set-lang]');
+
+      function applyLang(lang, persist) {
+        var next = lang === 'ja' ? 'ja' : 'en';
+        root.dataset.lang = next;
+        root.lang = next;
+        document.title = TITLES[next];
+
+        for (var i = 0; i < langNodes.length; i++) {
+          var el = langNodes[i];
+          var text = el.getAttribute('data-' + next);
+          if (text !== null) el.textContent = text;
+        }
+
+        if (iosLink) {
+          iosLink.setAttribute('href', IOS_URLS[next]);
+        }
+
+        for (var j = 0; j < langButtons.length; j++) {
+          var btn = langButtons[j];
+          var isActive = btn.getAttribute('data-set-lang') === next;
+          btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        }
+
+        if (persist) {
+          try { window.localStorage.setItem('altview-links-lang', next); } catch (e) {}
+        }
+      }
+
+      for (var k = 0; k < langButtons.length; k++) {
+        langButtons[k].addEventListener('click', function () {
+          applyLang(this.getAttribute('data-set-lang'), true);
+        });
+      }
+
+      applyLang(root.dataset.lang || 'en', false);
+    })();
+  </script>
+</body>
+</html>
